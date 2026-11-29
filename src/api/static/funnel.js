@@ -552,9 +552,19 @@ window.renderFlow = function (j) {
     el("b", {}, `[Hop ${(h.hop_index ?? 0) + 1}: ${h.relation_type}] `),
     `${nameOf.get(h.source) || short(h.source)} → ${nameOf.get(h.target) || short(h.target)}`));
 
-  // Block 1: User Query (clean question text only, no entity clutter)
-  const nQuery = fnode("f-query", 1, "User Query", `${questionText.length} chars`,
-    el("div", { class: "q-text-node" }, questionText), null, { center: true, active: true });
+  // Block 1: User Query (clean question text + subtle badge only when follow-up reference was resolved)
+  const coref = pt.coreference;
+  const queryBody = [el("div", { class: "q-text-node" }, questionText)];
+  if (coref && coref.rewritten && coref.resolved_question) {
+    queryBody.push(
+      el("div", { class: "coref-note" },
+        el("span", { class: "coref-pill", title: coref.reason || "Follow-up reference resolved" }, "Follow-up resolved"),
+        el("span", { class: "coref-txt" }, coref.resolved_question))
+    );
+  }
+  const nQuery = fnode("f-query", 1, "User Query",
+    coref && coref.rewritten ? `resolved · ${_ms(coref.latency_ms)}` : `${questionText.length} chars`,
+    queryBody, null, { center: true, active: true });
 
   // Block 2: Entity Resolver & Linker (BEFORE Agent Router)
   const dupNames = [...nameCounts.entries()].filter(([, cnt]) => cnt > 1).map(([k]) => k);

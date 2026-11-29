@@ -99,6 +99,75 @@ function archivePreviousTurn() {
   hist.append(card);
 }
 
+const COREF_DUMMY_IT_RE = /\bit\s+(?:is|was|becomes?|seems?|appears?|remains?|would\s+be|can\s+be|may\s+be|might\s+be)\s+(?:not\s+)?(?:so\s+|very\s+|quite\s+|too\s+)?(?:hard|difficult|important|necessary|essential|possible|impossible|easier|easy|faster|slower|better|worse|common|useful|critical|crucial|infeasible|expensive|cheap|clear|true)\b|\b(?:is|was|becomes?|seems?|appears?|remains?)\s+it\s+(?:not\s+)?(?:so\s+|very\s+|quite\s+|too\s+)?(?:hard|difficult|important|necessary|essential|possible|impossible|easier|easy|faster|slower|better|worse|common|useful|critical|crucial|infeasible|expensive|cheap|clear|true)\b|\bit\s+(?:takes|requires|helps|depends|seems|appears|means)\b/gi;
+const COREF_ELLIPTICAL_RE = /^\s*(?:(?:what|how)\s+about\b|(?:and\s+)?(?:what|how|why|when|where)\s+(?:does|do|did|is|are|was|were|can|could|would|should)\s+(?:it|its|they|them|their|this|that|these|those)\b|(?:and\s+)?(?:why\s+so|tell\s+me\s+more|explain\s+more|go\s+deeper|elaborate|more\s+details?)\b|(?:compare|contrast)\s+(?:it|them|this|that|these|those)\b)/i;
+const COREF_DEMONSTRATIVE_RE = /\b(?:the\s+previous|the\s+earlier|the\s+above|mentioned\s+(?:above|earlier|before)|in\s+the\s+previous|from\s+above|(?:that|this)\s+(?:method|model|paper|architecture|technique|mechanism|approach|equation|formula|attention|layer|bottleneck|system|framework|algorithm|variant|design)|(?:those|these)\s+(?:methods|models|papers|techniques|mechanisms|approaches|variants))\b/i;
+const COREF_CMP_PRON_RE = /\b(?:compare|compared|comparing|contrast|contrasted|versus|vs\.?|improve(?:s|d|ing)?\s+(?:on|upon|over)|build(?:s|ing)?\s+(?:on|upon)|built\s+(?:on|upon)|differ(?:s|ed|ing)?\s+from|extend(?:s|ed|ing)?|replace(?:s|d|ing)?|outperform(?:s|ed|ing)?|faster\s+than|better\s+than|similar\s+to|different\s+from)\s+(?:it|its|them|that|those|this|these)\b/i;
+const COREF_PRON_RE = /\b(it|its|they|them|their|the\s+former|the\s+latter)\b/gi;
+const COREF_TECH_RE = /(?<![A-Za-z0-9_])(?:FlashAttention(?:[-\s]?\d+)?|DeepSeek(?:-[A-Za-z0-9.]+)+|Llama(?:[-\s]?\d+)?|GPT-\S+|Gemma\s*\d+|RMSNorm|LayerNorm|Pre-LN|Post-LN|Pre-RMSNorm|SwiGLU|GeGLU|ReGLU|MLA|GQA|MQA|MHA|NSA|DSA|RoPE|YaRN|ProLong|ALiBi|RLHF|RLAIF|DPO|PPO|GRPO|DAPO|GSPO|OAPL|AWQ|PagedAttention|RadixAttention|vLLM|SGLang|EAGLE-?\d*|Chinchilla|InstructGPT|Transformer|mHC|AttnRes|Engram)(?![A-Za-z0-9_])/g;
+const COREF_WH_WORDS = new Set(["what", "how", "why", "which", "where", "when", "who", "does", "do", "did", "is", "are", "was", "were", "can", "could", "would", "should", "compare", "contrast", "explain", "describe", "list", "trace", "connect", "give", "show", "tell", "in", "on", "for", "with", "under", "across", "during", "while", "since", "although", "if"]);
+const COREF_CAP_RE = /\b[A-Z][A-Za-z0-9\-]{1,24}(?:\s+[A-Z0-9][A-Za-z0-9\-]{1,18})*\b/g;
+
+function extractQuestionEntitySpans(q) {
+  const raw = [];
+  for (const m of q.matchAll(COREF_TECH_RE)) raw.push([m.index, m.index + m[0].length, m[0].toLowerCase().replace(/[-_]/g, " ")]);
+  for (const m of q.matchAll(COREF_CAP_RE)) {
+    const first = m[0].split(/\s+/)[0].toLowerCase();
+    if (!COREF_WH_WORDS.has(first)) raw.push([m.index, m.index + m[0].length, m[0].toLowerCase().replace(/[-_]/g, " ")]);
+  }
+  raw.sort((a, b) => a[0] - b[0] || (b[1] - b[0]) - (a[1] - a[0]));
+  const merged = [];
+  for (const [s, e, lbl] of raw) {
+    if (merged.length && s < merged[merged.length - 1][1]) continue;
+    merged.push([s, e, lbl]);
+  }
+  return merged;
+}
+
+// Client-side gate: history is ONLY attached when the new question contains an unresolved follow-up reference.
+function looksLikeFollowUp(question) {
+  const q = String(question || "").trim();
+  if (!q) return false;
+  const dummy = [];
+  for (const dm of q.matchAll(COREF_DUMMY_IT_RE)) {
+    const mIt = dm[0].match(/\bit\b/i);
+    if (mIt) dummy.push([dm.index + mIt.index, dm.index + mIt.index + 2]);
+  }
+  const mLead = q.match(COREF_ELLIPTICAL_RE);
+  if (mLead) {
+    const mIt = mLead[0].match(/\bit\b/i);
+    if (!(mIt && dummy.some(([s, e]) => mLead.index + mIt.index >= s && mLead.index + mIt.index < e))) return true;
+  }
+  if (COREF_DEMONSTRATIVE_RE.test(q)) return true;
+  const spans = extractQuestionEntitySpans(q);
+  const distinct = new Set(spans.map((s) => s[2]));
+  if (COREF_CMP_PRON_RE.test(q) && distinct.size < 2) return true;
+  for (const m of q.matchAll(COREF_PRON_RE)) {
+    if (m[1].toLowerCase() === "it" && dummy.some(([s, e]) => m.index >= s && m.index < e)) continue;
+    if (!spans.some(([s]) => s < m.index)) return true;
+    return false;
+  }
+  return false;
+}
+
+function recentFollowUpHistory() {
+  return App.turns
+    .filter((t) => t && t.question && t.response && !t.response.refused)
+    .slice(-3)
+    .map((t) => {
+      const r = t.response || {};
+      const ents = (r.resolved_entities || [])
+        .filter((e) => e && e.entity_type !== "Paper" && e.canonical_name)
+        .map((e) => e.canonical_name);
+      return {
+        question: t.question,
+        answer_summary: String(r.answer || "").slice(0, 320),
+        resolved_entities: [...new Set(ents)].slice(0, 6),
+        refused: false,
+      };
+    });
+}
+
 async function ask(evt) {
   if (evt) evt.preventDefault();
   const qEl = $("question");
@@ -114,6 +183,8 @@ async function ask(evt) {
 
   if (App.setPage) App.setPage("ask");
   archivePreviousTurn();
+  const followUpHist = looksLikeFollowUp(question) ? recentFollowUpHistory() : [];
+  if (followUpHist.length) body.history = followUpHist;
   App.last = null; App.highlighted = null;
   document.body.classList.remove("is-landing", "is-refused");
   document.body.classList.add("is-active", "is-loading");

@@ -16,10 +16,28 @@ import re
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 # Anything that looks like a chunk citation, including malformed / invented ones.
-CITATION_RE = re.compile(r"\[([A-Za-z0-9_.\-]+::[A-Za-z0-9_.:\-]+)\]")
+_CHUNK_ID_PAT = r"[A-Za-z0-9_.\-]+::[A-Za-z0-9_.:\-]+"
+CITATION_RE = re.compile(rf"\[({_CHUNK_ID_PAT})\]")
+_SINGLE_ID_IN_GROUP_RE = re.compile(_CHUNK_ID_PAT)
+_PADDED_SINGLE_CITE_RE = re.compile(rf"\[\s*({_CHUNK_ID_PAT})\s*\]")
+GROUPED_CITATION_RE = re.compile(
+    rf"\[\s*({_CHUNK_ID_PAT}(?:\s*[,;]\s*(?:and\s+)?{_CHUNK_ID_PAT})+)\s*\]",
+    re.IGNORECASE,
+)
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\[\"(*$])")
 _BULLET_RE = re.compile(r"^\s*(?:[-*\u2022]|\d+[.)])\s+")
 _WORD_RE = re.compile(r"[A-Za-z]{2,}")
+
+
+def normalize_citation_brackets(text: str) -> str:
+    """Expand grouped multi-ID brackets (`[id1, id2]`) into `[id1] [id2]` and trim inner spacing."""
+    if not text or "::" not in text:
+        return text
+    out = GROUPED_CITATION_RE.sub(
+        lambda m: " ".join(f"[{cid}]" for cid in _SINGLE_ID_IN_GROUP_RE.findall(m.group(1))),
+        text,
+    )
+    return _PADDED_SINGLE_CITE_RE.sub(r"[\1]", out)
 
 ChunkResolver = Callable[[Sequence[str]], Mapping[str, Any]]
 
@@ -62,6 +80,7 @@ class ValidationResult:
 def split_units(answer: str) -> List[str]:
     """Bullet lines are single claims; prose lines are split into sentences. Citation-only
     fragments ('[id].') are merged into the preceding unit."""
+    answer = normalize_citation_brackets(answer)
     units: List[str] = []
     for line in answer.splitlines():
         line = line.strip()
@@ -78,7 +97,7 @@ def split_units(answer: str) -> List[str]:
 
 def is_claim(unit: str) -> bool:
     """Substantive claim = >= 4 words outside citations and not a heading/lead-in line ending in ':'."""
-    body = CITATION_RE.sub("", unit).strip()
+    body = CITATION_RE.sub("", normalize_citation_brackets(unit)).strip()
     if not body or body.endswith(":") or body.startswith("#"):
         return False
     return len(_WORD_RE.findall(body)) >= 4
@@ -88,6 +107,7 @@ def validate_citations(answer: str, allowed_chunk_ids: Iterable[str], resolve: O
     import time
 
     t0 = time.perf_counter()
+    answer = normalize_citation_brackets(answer)
     allowed: Set[str] = set(allowed_chunk_ids)
     units = split_units(answer)
     all_cited = list(dict.fromkeys(c for u in units for c in CITATION_RE.findall(u)))

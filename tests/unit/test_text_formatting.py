@@ -51,6 +51,32 @@ XIONG_RAW_CHUNK = (
     "_b_<sup>2</sup><sup>_,l_</sup> are parameters of the FFN sub-layer in the _l_ -th layer."
 )
 
+# Exact raw text from live Postgres chunk `deepseek_2024_v2::s07::c00`
+DEEPSEEK_V2_S07_RAW_CHUNK = (
+    "The core of MLA is the low-rank joint compression for keys and values to reduce KV cache:\n\n"
+    "<!-- Start of picture text -->\n"
+    "c 𝑡 𝐾𝑉 =  𝑊 𝐷𝐾𝑉 h 𝑡 , (9)<br>k 𝐶 𝑡 =  𝑊𝑈𝐾 c 𝑡 𝐾𝑉 , (10)<br><!-- End of picture text -->\n\n"
+    "<!-- Start of picture text -->\n"
+    "v 𝐶 𝑡 =  𝑊𝑈𝑉 c 𝑡 𝐾𝑉 , (11)<br><!-- End of picture text -->\n\n"
+    "where **c** _𝑡_<sup>_𝐾𝑉_</sup> ∈ **R**<sup>_𝑑𝑐_</sup> is the compressed latent vector for keys and values; "
+    "_𝑑𝑐_ (≪ _𝑑ℎ𝑛ℎ_ ) denotes the KV compression dimension; "
+    "_𝑊_<sup>_𝐷𝐾𝑉_</sup> ∈ **R**<sup>_𝑑𝑐_×</sup><sup>_𝑑_</sup> is the down-projection matrix; and "
+    "_𝑊_<sup>_𝑈𝐾_</sup> , _𝑊_<sup>_𝑈𝑉_</sup> ∈ **R**<sup>_𝑑ℎ𝑛ℎ_×</sup><sup>_𝑑𝑐_</sup> are the up-projection "
+    "matrices for keys and values, respectively. During inference, MLA only needs to cache "
+    "**c** _𝑡_<sup>_𝐾𝑉_, so its KV cache has only</sup><sup>_𝑑𝑐𝑙_elements, where</sup><sup>_𝑙_denotes the "
+    "number of layers.</sup> In addition, during inference, since _𝑊_<sup>_𝑈𝐾_</sup> can be absorbed into "
+    "_𝑊_<sup>_𝑄_</sup> , and _𝑊_<sup>_𝑈𝑉_</sup> can be absorbed into _𝑊_<sup>_𝑂_</sup> , we even do not need "
+    "to compute keys and values out for attention. Figure 3 intuitively illustrates how the KV joint compression "
+    "in MLA reduces the KV cache.\n\n"
+    "Moreover, in order to reduce the activation memory during training, we also perform\n\n"
+    "7\n\n"
+    "low-rank compression for the queries, even if it cannot reduce the KV cache:\n\n"
+    "<!-- Start of picture text -->\n"
+    "c 𝑡 𝑄 =  𝑊 𝐷𝑄 h 𝑡 , (12)<br><!-- End of picture text -->\n\n"
+    "<!-- Start of picture text -->\n"
+    "q 𝐶 𝑡 =  𝑊𝑈𝑄 c 𝑡 𝑄 , (13)<br><!-- End of picture text -->"
+)
+
 USER_BROKEN_EQUATION = "μ = (1)/(dk)∑_{k=1}^{dk}vk and σ2 = (1)/(dk)∑_{k=1}^{dk}(vk - μ)2)"
 
 
@@ -392,7 +418,7 @@ def test_synthesizer_and_panels_ui_contracts() -> None:
 
     corpus = build_offline_corpus(seed_only=True)
     router = QueryRouter(corpus.resolver, corpus.graph, corpus.vectors)
-    engine = GraphVectorEngine(router, corpus.graph, corpus.vectors)
+    engine = GraphVectorEngine(router)
     res = engine.retrieve("What is Multi-head Latent Attention W^{DKV}?")
     allowed = [c.chunk_id for c in res.vector_chunks] or ["deepseek_2024_v2::s02::c00"]
     cid = allowed[0]
@@ -484,6 +510,10 @@ def test_live_postgres_620_chunks_formatting_and_dom() -> None:
         assert "**" not in csp, f"{cid}: ** remained in section path"
         for line in ctxt.splitlines():
             assert line.count("**") % 2 == 0, f"{cid}: stray ** in {line!r}"
+        # Zero mid-prose standalone page numbers (chunks containing [A-Za-z] must not retain \n\nN\n\n)
+        if re.search(r"[A-Za-z]", ctxt):
+            for m_pg in re.finditer(r"(?:^|\n\n)([1-9]\d{0,2})(?=\n\n|$)", ctxt):
+                assert int(m_pg.group(1)) > 120, f"{cid}: standalone page number {m_pg.group(1)!r} remained"
 
         # Valid snake_case IDs and token tags inside raw_text must survive in cleaned text
         for tag in ("<eos>", "<bos>", "<pad>", "<resv>"):
@@ -506,3 +536,104 @@ def test_live_postgres_620_chunks_formatting_and_dom() -> None:
             for tag in ("<eos>", "<bos>", "<pad>", "<resv>"):
                 if tag in (raw_text or ""):
                     assert tag in item["text"], f"{cid} ({label}): DOM lost {tag}"
+
+
+def test_deepseek_v2_s07_mla_excerpt_formatting_and_dom() -> None:
+    cleaned = clean_passage_text(DEEPSEEK_V2_S07_RAW_CHUNK)
+    for bad in ("<!--", "<br>", "<sup>", "</sup>", "\n7\n", "W^{UK} ,", "dhnh", "dcl", "c t KV", "W DKV"):
+        assert bad not in cleaned, f"Unexpected {bad!r} in {cleaned}"
+    for good in (
+        "c_t^{KV} = W^{DKV} h_t, (9)",
+        "k_t^C = W^{UK} c_t^{KV}, (10)",
+        "v_t^C = W^{UV} c_t^{KV}, (11)",
+        "c_t^{KV} ∈ ℝ^{d_c}",
+        "d_c (≪ d_h n_h)",
+        "W^{DKV} ∈ ℝ^{d_c × d}",
+        "W^{UK}, W^{UV} ∈ ℝ^{d_h n_h × d_c}",
+        "KV cache has only d_c l elements",
+        "into W^Q, and W^{UV} can be absorbed into W^O,",
+        "we also perform low-rank compression for the queries",
+        "c_t^Q = W^{DQ} h_t, (12)",
+        "q_t^C = W^{UQ} c_t^Q, (13)",
+    ):
+        assert good in cleaned, f"Missing {good!r} in:\n{cleaned}"
+
+    dom = _run_node_vm({"excerpts": [cleaned, DEEPSEEK_V2_S07_RAW_CHUNK]})
+    for item in dom["excerpts"]:
+        html = item["html"]
+        _assert_clean_dom_text(item["text"], DEEPSEEK_V2_S07_RAW_CHUNK)
+        for frag in (
+            "c<sub>t</sub><sup>KV</sup>",
+            "W<sup>DKV</sup>",
+            "k<sub>t</sub><sup>C</sup>",
+            "W<sup>UK</sup>",
+            "v<sub>t</sub><sup>C</sup>",
+            "W<sup>UV</sup>",
+            "ℝ<sup>d<sub>c</sub></sup>",
+            "ℝ<sup>d<sub>c</sub> × d</sup>",
+            "ℝ<sup>d<sub>h</sub> n<sub>h</sub> × d<sub>c</sub></sup>",
+            "d<sub>c</sub> l elements",
+            "c<sub>t</sub><sup>Q</sup> = W<sup>DQ</sup> h<sub>t</sub>",
+            "q<sub>t</sub><sup>C</sup> = W<sup>UQ</sup> c<sub>t</sub><sup>Q</sup>",
+            "perform low-rank compression",
+        ):
+            assert frag in html, f"Missing DOM HTML fragment {frag!r}: {html}"
+
+
+def test_grouped_multi_id_citations_end_to_end() -> None:
+    from src.evaluation.faithfulness import evaluate_faithfulness
+    from src.generation.citation_validator import normalize_citation_brackets, validate_citations
+
+    grouped = (
+        "- Multi-Query Attention (MQA) and Grouped-Query Attention (GQA) reduce the KV cache "
+        "[deepseek_2024_v2::s03::c01, deepseek_2024_v2::s05::c00].\n"
+        "- DeepSeek-V2 and DeepSeek-V3 adopt Multi-head Latent Attention (MLA) "
+        "[deepseek_2024_v2::s01::c00, deepseek_2024_v2::s03::c01, deepseek_2024_v3::s01::c00]."
+    )
+    allowed = [
+        "deepseek_2024_v2::s01::c00",
+        "deepseek_2024_v2::s03::c01",
+        "deepseek_2024_v2::s05::c00",
+        "deepseek_2024_v3::s01::c00",
+    ]
+    norm = normalize_citation_brackets(grouped)
+    assert "[deepseek_2024_v2::s03::c01] [deepseek_2024_v2::s05::c00]" in norm
+    assert "[deepseek_2024_v2::s01::c00] [deepseek_2024_v2::s03::c01] [deepseek_2024_v3::s01::c00]" in norm
+
+    val = validate_citations(grouped, allowed)
+    assert val.valid and set(val.cited_ids) == set(allowed)
+
+    corpus = build_offline_corpus(seed_only=True)
+    router = QueryRouter(corpus.resolver, corpus.graph, corpus.vectors)
+    engine = GraphVectorEngine(router)
+    res = engine.retrieve("Compare MHA, GQA, and MLA for KV cache compression.")
+    cids = [c.chunk_id for c in (res.vector_chunks or res.supporting_chunks)][:3]
+    if len(cids) < 2:
+        cids = list(dict.fromkeys([c.chunk_id for c in corpus.report.chunks[:2]]))
+
+    class _MultiCiteGen:
+        name = "fake-gemini-grouped"
+
+        def generate(self, sys_prompt: str, prompt: str) -> str:
+            return f"Grouped-Query Attention and MLA both compress KV cache memory [{cids[0]}, {cids[1]}]."
+
+    assert "never comma-separated" in GENERATION_SYSTEM_PROMPT
+    ans = GroundedAnswerSynthesizer(_MultiCiteGen(), corpus.vectors).synthesize(
+        "Compare GQA and MLA KV cache.", res
+    )
+    assert ans.final_validation and ans.final_validation.valid
+    assert f"[{cids[0]}] [{cids[1]}]" in ans.answer
+    assert {c.chunk_id for c in ans.citations} >= {cids[0], cids[1]}
+
+    faith = evaluate_faithfulness(
+        f"MLA compresses key and value projections to reduce KV cache [{cids[0]}, {cids[1]}].",
+        {cids[0]: "MLA compresses keys and values to reduce KV cache.", cids[1]: "GQA reduces KV cache."},
+    )
+    assert not faith.refused_or_abstained and faith.total_claims == 1
+
+    # Verify panels.js renders EVERY grouped citation into separate clickable pills (both pre-cleaned & raw!)
+    dom = _run_node_vm({"answers": [grouped, ans.answer]})
+    for item in dom["answers"]:
+        assert "[" not in item["text"] and "]" not in item["text"], f"Raw bracket leaked: {item['text']}"
+    assert all(f'data-chunk="{cid}"' in dom["answers"][0]["html"] for cid in allowed)
+    assert all(f'data-chunk="{cid}"' in dom["answers"][1]["html"] for cid in cids[:2])

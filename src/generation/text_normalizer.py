@@ -13,7 +13,7 @@ import re
 import unicodedata
 from typing import List
 
-from src.generation.citation_validator import CITATION_RE
+from src.generation.citation_validator import CITATION_RE, normalize_citation_brackets
 
 _SENTINEL_LEFT = "\ue000"
 _SENTINEL_RIGHT = "\ue001"
@@ -159,13 +159,28 @@ _PERIOD_NO_SPACE_RE = re.compile(r"([0-9)\]])\.(?=[A-Z][a-z])")
 # OCR spacing and math variable normalization.
 _SPACE_IN_PARENS_BOTH_RE = re.compile(r"\(\s+([^()\n]{1,80}?)\s+\)")
 _SPACE_AFTER_OPEN_PAREN_RE = re.compile(r"\(\s+([A-Za-z0-9\u0370-\u03ff|])")
-_SPACE_BEFORE_CLOSE_PAREN_RE = re.compile(r"([A-Za-z0-9\u0370-\u03ff|])\s+\)")
-_SPACE_BEFORE_COMMA_RE = re.compile(r"([A-Za-z0-9)\]*_\u0370-\u03ff])\s+,")
-_SPACE_BEFORE_PERIOD_RE = re.compile(r"([A-Za-z0-9)\]\u0370-\u03ff])\s+\.(?=\s|$)")
+_SPACE_BEFORE_CLOSE_PAREN_RE = re.compile(r"([A-Za-z0-9\u0370-\u03ff|}])\s+\)")
+_SPACE_BEFORE_COMMA_RE = re.compile(r"([A-Za-z0-9)\]*_\u0370-\u03ff}])\s+,")
+_SPACE_BEFORE_PERIOD_RE = re.compile(r"([A-Za-z0-9)\]\u0370-\u03ff}])\s+\.(?=\s|$)")
 _OCR_W_SUB_RE = re.compile(r"(\bxW|(?<![A-Za-z0-9_])W)\s+([12]|Q|K|V|O|q|k|v|o)\b")
+_OCR_W_SUP_RE = re.compile(r"(?<![A-Za-z0-9_])W\s*(DKV|DQ|UK|UV|UQ|QR|KR)(?![A-Za-z0-9_])")
 _OCR_B_SUB_RE = re.compile(r"(?<![A-Za-z0-9_])b\s+([12])\b")
 _OCR_D_SUB_RE = re.compile(r"(?<![A-Za-z0-9_])d\s+(model|ff|k|v|q|h|c)\b")
 _OCR_PAREN_CLOSE_WORD_RE = re.compile(r"(\))([A-Z]_[12]|[A-Z]\b)")
+
+# MLA / Transformer vector & dimension OCR-split fixes (corpus-verified 0 false positives).
+_OCR_CT_KV_RE = re.compile(r"(?<![A-Za-z0-9_])c\s+t(?:\s+KV|\^\{?KV\}?)(?![A-Za-z0-9_])")
+_OCR_CT_Q_RE = re.compile(r"(?<![A-Za-z0-9_])c\s+t(?:\s+Q|\^\{?Q\}?)(?=\s*(?:[,;.)\]=\u2208]|$))")
+_OCR_VCT_RE = re.compile(r"(?<![A-Za-z0-9_])([kvq])\s+C\s+t(?![A-Za-z0-9_])")
+_OCR_VTR_RE = re.compile(r"(?<![A-Za-z0-9_])([qk])\s+t\s+R(?=\s*(?:[,;.)\]=\u2208]|$))")
+_OCR_VT_RE = re.compile(r"(?<![A-Za-z0-9_])([hqkvuo])\s+t(?=\s*(?:[,;.)\]=\u2208]|$))")
+_DIM_DHNH_RE = re.compile(r"(?<![A-Za-z0-9_])dhnh(?![A-Za-z0-9_])")
+_DIM_DCL_RE = re.compile(r"(?<![A-Za-z0-9_])dcl(?![A-Za-z0-9_])")
+_DIM_DC_RE = re.compile(r"(?<![A-Za-z0-9_])dc(?![A-Za-z0-9_])")
+_DIM_DH_RE = re.compile(r"(?<![A-Za-z0-9_])dh(?![A-Za-z0-9_])")
+_DIM_NH_RE = re.compile(r"(?<![A-Za-z0-9_])nh(?![A-Za-z0-9_])")
+_IN_REAL_SPACE_RE = re.compile(r"\u2208\s*R(?=\^)")
+_TIMES_SPACING_RE = re.compile(r"([A-Za-z0-9_}\u0370-\u03ff\u2032])\s*\u00d7\s*([A-Za-z0-9_\u0370-\u03ff])")
 
 # Math shorthand fixes (`σ2` -> `σ^2`, `(v_k - μ)2` -> `(v_k - μ)^2`, `dk` -> `d_k`, `vk` -> `v_k`).
 _SIGMA_SQ_RE = re.compile(r"(?<![A-Za-z0-9_])\u03c3\s*_?\s*2(?![0-9.])")
@@ -241,24 +256,75 @@ def _strip_unmatched_bold_per_line(text: str) -> str:
     return "\n".join(lines)
 
 
+def _merge_adjacent_sup_tags(text: str) -> str:
+    """Coalesce split adjacent math `<sup>A</sup><sup>B</sup>` pairs (e.g. `<sup>_dc_×</sup><sup>_d_</sup>`)."""
+    adj_re = re.compile(r"<sup>([^<\n]{1,24})</sup><sup>([^<\n]{1,24})</sup>", re.IGNORECASE)
+
+    def _can_merge(a: str, b: str) -> bool:
+        for part in (a, b):
+            if _PROSE_WORDS_RE.search(part) or re.search(r"[=<>]|∈|≪|≫|≤|≥|\n", part):
+                return False
+        ca = re.sub(r"[*_\s]+", "", a)
+        cb = re.sub(r"[*_\s]+", "", b)
+        if not ca or not cb or len(ca) + len(cb) > 14:
+            return False
+        if re.search(r"\.[A-Za-z]", a + b) or ca.startswith((")", "]")):
+            return False
+        if ca[-1] in {"×", "\u00d7", ",", "+", "-", "\u2212", "\u2032", "'"}:
+            return True
+        return len(ca) <= 6 and len(cb) <= 6 and " " not in a.strip() and " " not in b.strip()
+
+    def _repl(m: re.Match[str]) -> str:
+        a, b = m.group(1), m.group(2)
+        return f"<sup>{a}{b}</sup>" if _can_merge(a, b) else m.group(0)
+
+    out = text
+    for _ in range(3):
+        nxt = adj_re.sub(_repl, out)
+        if nxt == out:
+            break
+        out = nxt
+    return out
+
+
+_SUP_LEADING_PEEL_RE = re.compile(
+    r"^\s*(?:_([A-Za-z0-9\u0370-\u03ff\u2032*⊤]{1,4})_|([A-Z]{1,3}|[\u2032*⊤]))\s*([,;:]\s+.*|∈.*|\(≪.*)$",
+    re.DOTALL,
+)
+_VALID_COMPOUND_SUP_RE = re.compile(
+    r"(?:model|ff|attn|[A-Za-z0-9\u0370-\u03ff]{1,4})(?:[×,+\-\u2212′'*]{1,2}(?:model|ff|attn|[A-Za-z0-9\u0370-\u03ff′'*]{1,4}))*"
+)
+
+
+def _format_sup_token(clean_sup: str) -> str:
+    return f"^{clean_sup}" if len(clean_sup) == 1 and clean_sup.isalnum() else f"^{{{clean_sup}}}"
+
+
 def _replace_sup_tags(text: str) -> str:
     """Convert short mathematical `<sup>` tags to `^...` and unwrap prose-swallowing `<sup>`."""
+    text = _merge_adjacent_sup_tags(text)
 
     def _repl(m: re.Match[str]) -> str:
         inner = m.group(1)
         start = m.start()
         end = m.end()
-        before = text[max(0, start - 6) : start]
+        before = text[max(0, start - 9) : start]
         after = text[end : min(len(text), end + 6)]
 
         compact = re.sub(r"[*_\s]+", "", inner)
         if not compact:
             return " " if before and after and before[-1].isalnum() and after[0].isalnum() else ""
 
+        lone_mul = before.endswith("*") and not before.endswith("**")
+        multi_char_bold = before.endswith("**") and not re.search(
+            r"\*\*_?[A-Za-z0-9\u0370-\u03ff]{1,3}_?\*\*$", before
+        )
         has_valid_base = bool(
             before
             and not before[-1].isspace()
-            and not before.endswith(("=1", "=0", "</sup>", "\u2211", "\u220f", "(", "[", ",", ";", ":", "=", "+", "-", "*", "/"))
+            and not lone_mul
+            and not multi_char_bold
+            and not before.endswith(("=1", "=0", "</sup>", "\u2211", "\u220f", "(", "[", ",", ";", ":", "=", "+", "-", "/"))
             and (before[-1].isalnum() or before[-1] in {")", "]", "_", "*"})
         )
         if before.endswith((".", ",")) and compact.isdigit():
@@ -266,16 +332,27 @@ def _replace_sup_tags(text: str) -> str:
 
         is_prose = (
             not has_valid_base
-            or len(compact) > 10
+            or len(compact) > 12
             or bool(_PROSE_WORDS_RE.search(inner))
             or ("=" in inner)
             or (". " in inner)
             or bool(re.search(r"[A-Za-z]\.[A-Za-z]", inner))
-            or bool(re.search(r"[<>]", inner))
+            or bool(re.search(r"[<>∈≪≫≤≥]", inner))
             or compact in {"(", ")", "[", "]", ",", ".", ";", ":", "\u00b7", "\u00d7", "+", "-", "\u2212"}
-            or ("_" in inner and len(compact) > 4 and not re.fullmatch(r"_?[A-Za-z]{1,4}_?(?:model|ff|attn|DKV|KV)?", compact))
+            or ("_" in inner and len(compact) > 4 and not _VALID_COMPOUND_SUP_RE.fullmatch(compact))
         )
         if is_prose:
+            if has_valid_base:
+                peel = _SUP_LEADING_PEEL_RE.match(inner)
+                if peel:
+                    tok = (peel.group(1) or peel.group(2) or "").replace("_", "").strip()
+                    rest = peel.group(3)
+                    if tok and not _PROSE_WORDS_RE.search(tok):
+                        rest_clean = re.sub(r"([.,;:])(?=[A-Za-z])", r"\1 ", rest.strip())
+                        sup_str = _format_sup_token(tok)
+                        sep = " " if rest_clean.startswith(("∈", "(")) else ""
+                        pad_r = " " if (rest_clean.endswith("∈") or (after and after[0] not in " \n\t.,;:!?)]}<")) else ""
+                        return f"{sup_str}{sep}{rest_clean}{pad_r}"
             unwrapped = inner.strip()
             unwrapped = re.sub(r"([.,;:])(?=[A-Za-z])", r"\1 ", unwrapped)
             pad_l = " " if before and before[-1] not in " \n\t([{" and not before.endswith("<sup>") else ""
@@ -287,12 +364,19 @@ def _replace_sup_tags(text: str) -> str:
             return ""
         if clean_sup == "\u221a":
             return "\u221a"
-        if len(clean_sup) == 1 and clean_sup.isalnum():
-            out_sup = f"^{clean_sup}"
-        else:
-            out_sup = f"^{{{clean_sup}}}"
-        pad_r = " " if after and after[0].isalpha() and not clean_sup.endswith("(") else ""
-        return f"{out_sup}{pad_r}"
+        trail = ""
+        while clean_sup and clean_sup[-1] in {")", "]"}:
+            open_ch = "(" if clean_sup[-1] == ")" else "["
+            if clean_sup.count(clean_sup[-1]) > clean_sup.count(open_ch):
+                trail = clean_sup[-1] + trail
+                clean_sup = clean_sup[:-1].strip()
+            else:
+                break
+        if not clean_sup:
+            return trail
+        out_sup = _format_sup_token(clean_sup)
+        pad_r = " " if after and after[0].isalpha() and not clean_sup.endswith("(") and not trail else ""
+        return f"{out_sup}{trail}{pad_r}"
 
     return _SUP_TAG_RE.sub(_repl, text)
 
@@ -394,6 +478,59 @@ def _repair_pdf_fractions_and_fffd(text: str) -> str:
     return s
 
 
+_PDF_PAGE_HDR_AFTER_RE = re.compile(
+    r"^(?:Published as a conference paper at [A-Z]{2,12} \d{4}|RoFormer)\n\n"
+)
+_PDF_STANDALONE_PAGE_RE = re.compile(r"(?:^|\n\n)([1-9]\d{0,2})(?=\n\n|$)")
+
+
+def _strip_pdf_page_numbers(text: str) -> str:
+    """Remove standalone PDF page-number paragraphs and rejoin sentences/words split across page breaks."""
+    if not text or not re.search(r"[A-Za-z]", text):
+        return text
+
+    out = text
+    for _ in range(6):
+        m = _PDF_STANDALONE_PAGE_RE.search(out)
+        if not m or int(m.group(1)) > 120:
+            break
+        before_raw = out[: m.start()]
+        after_raw = out[m.end() :]
+        before_s = before_raw.rstrip()
+        after_s = after_raw.lstrip("\n")
+        hdr = _PDF_PAGE_HDR_AFTER_RE.match(after_s)
+        if hdr:
+            after_s = after_s[hdr.end() :].lstrip("\n")
+        if not before_s:
+            out = after_s
+            continue
+        if not after_s:
+            out = before_s
+            continue
+        last_line = before_s.rsplit("\n", 1)[-1].lstrip()
+        prev_ch = before_s[-1]
+        next_ch = after_s[0]
+        if (
+            len(before_s) >= 2
+            and before_s[-2].isalpha()
+            and prev_ch == "-"
+            and next_ch.islower()
+            and not last_line.startswith(("#", "|"))
+        ):
+            sep = ""
+            before_s = before_s[:-1]
+        elif (
+            prev_ch not in ".!?:;|)>\"'’”"
+            and not last_line.startswith(("#", "|", "- "))
+            and (next_ch.islower() or (next_ch == "(" and not re.match(r"^\(\d+\)", after_s)))
+        ):
+            sep = " "
+        else:
+            sep = "\n\n"
+        out = f"{before_s}{sep}{after_s}"
+    return out
+
+
 def _clean_ocr_and_math_spacing(text: str, *, latex_frac: bool) -> str:
     """Fix PDF/OCR spacing around parens, periods, subscripts, and broken inline equations."""
     s = _PERIOD_NO_SPACE_RE.sub(r"\1. ", text)
@@ -404,9 +541,23 @@ def _clean_ocr_and_math_spacing(text: str, *, latex_frac: bool) -> str:
     s = _SPACE_BEFORE_PERIOD_RE.sub(r"\1.", s)
 
     s = _OCR_W_SUB_RE.sub(r"\1_\2", s)
+    s = _OCR_W_SUP_RE.sub(r"W^{\1}", s)
     s = _OCR_B_SUB_RE.sub(r"b_\1", s)
     s = _OCR_D_SUB_RE.sub(r"d_\1", s)
     s = _OCR_PAREN_CLOSE_WORD_RE.sub(r"\1\2", s)
+
+    s = _OCR_CT_KV_RE.sub("c_t^{KV}", s)
+    s = _OCR_CT_Q_RE.sub("c_t^Q", s)
+    s = _OCR_VCT_RE.sub(r"\1_t^C", s)
+    s = _OCR_VTR_RE.sub(r"\1_t^R", s)
+    s = _OCR_VT_RE.sub(r"\1_t", s)
+    s = _DIM_DHNH_RE.sub("d_h n_h", s)
+    s = _DIM_DCL_RE.sub("d_c l", s)
+    s = _DIM_DC_RE.sub("d_c", s)
+    s = _DIM_DH_RE.sub("d_h", s)
+    s = _DIM_NH_RE.sub("n_h", s)
+    s = _IN_REAL_SPACE_RE.sub("\u2208 \u211d", s)
+    s = _TIMES_SPACING_RE.sub("\\1 \u00d7 \\2", s)
 
     s = _SIGMA_SQ_RE.sub("\u03c3^2", s)
     s = _LATEX_SIGMA_SQ_RE.sub(r"\\sigma^2" if latex_frac else "\u03c3^2", s)
@@ -501,7 +652,8 @@ def _clean_core(text: str, *, latex_frac: bool, strip_all_stray_bold: bool) -> s
     s = re.sub(r"\n[ \t]+", "\n", s)
     s = re.sub(r"[ \t]{2,}", " ", s)
     s = re.sub(r"\n{3,}", "\n\n", s)
-    return s.strip()
+    s = _strip_pdf_page_numbers(s)
+    return re.sub(r"\n{3,}", "\n\n", s).strip()
 
 
 def clean_passage_text(text: str) -> str:
@@ -511,4 +663,4 @@ def clean_passage_text(text: str) -> str:
 
 def clean_generated_answer(answer: str) -> str:
     """Safely normalize LLM answers without breaking `[chunk_id]` citations, `W^{DKV}`, or `snake_case`."""
-    return _clean_core(answer, latex_frac=True, strip_all_stray_bold=True)
+    return _clean_core(normalize_citation_brackets(answer), latex_frac=True, strip_all_stray_bold=True)

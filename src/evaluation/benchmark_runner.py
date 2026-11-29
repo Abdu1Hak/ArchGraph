@@ -29,7 +29,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from src.config import settings
 from src.evaluation.faithfulness import evaluate_faithfulness
-from src.generation.citation_validator import CITATION_RE
+from src.generation.citation_validator import CITATION_RE, normalize_citation_brackets
 from src.generation.synthesizer import (
     GENERATION_SYSTEM_PROMPT,
     GroundedAnswer,
@@ -124,7 +124,7 @@ def groups_satisfied(text: str, groups: Sequence[Sequence[str]]) -> List[bool]:
 
 def strip_citations(answer: str) -> str:
     """Citation ids contain words (e.g. 'peng_2023_yarn') that must never count as answer content."""
-    return CITATION_RE.sub(" ", answer)
+    return CITATION_RE.sub(" ", normalize_citation_brackets(answer))
 
 
 # ---------------------------------------------------------------------------
@@ -348,7 +348,13 @@ def grade(
 ) -> QuestionGrade:
     declined = out.refused or out.abstained
     answer_text = strip_citations(out.answer)
-    cited_and_ctx = list(dict.fromkeys(list(out.cited_ids) + list(out.context_chunk_ids) + CITATION_RE.findall(out.answer)))
+    cited_and_ctx = list(
+        dict.fromkeys(
+            list(out.cited_ids)
+            + list(out.context_chunk_ids)
+            + CITATION_RE.findall(normalize_citation_brackets(out.answer))
+        )
+    )
     chunks_by_id: Dict[str, Any] = {}
     for cid in cited_and_ctx:
         obj = chunk_lookup(cid) if chunk_lookup is not None else None

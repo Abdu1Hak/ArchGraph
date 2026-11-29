@@ -33,7 +33,7 @@ from src.config import settings
 from src.retrieval.cypher_templates import CypherTemplateCatalog, CypherTemplateId, TemplateResult, validate_params, verbalize_hop
 from src.retrieval.evidence_gap import EvidenceGapRefiner, _canonical_terms, split_question_clauses
 from src.retrieval.ppr import PersonalizedPageRankRetriever
-from src.retrieval.subject_gate import unverified_subjects
+from src.retrieval.subject_gate import unverified_mentioned_models, unverified_subjects
 from src.stores.pgvector_store import CrossEncoderReranker, RetrievedChunk, TokenInteractionReranker
 from src.stores.reranker import tokenize
 
@@ -86,6 +86,7 @@ class RouterLLMOutput(BaseModel):
     graph_subquery: Optional[str] = None
     vector_subquery: Optional[str] = None
     extracted_entities: List[str] = Field(default_factory=list)
+    mentioned_models: List[str] = Field(default_factory=list)
     cypher_template_id: Optional[CypherTemplateId] = None
     template_params: Dict[str, Any] = Field(default_factory=dict)
     metadata_filters: Dict[str, Any] = Field(default_factory=dict)
@@ -110,6 +111,9 @@ class RoutingDecision(BaseModel):
     structural_upgrade: bool = False  # VECTOR_ONLY -> HYBRID_PARALLEL because of bridge/caveat/multi-clause signals
     structural_signals: List[str] = Field(default_factory=list)
     unverified_subjects: List[str] = Field(default_factory=list)  # named subjects absent from the indexed corpus
+    mentioned_models: List[str] = Field(default_factory=list)
+    subject_gate_checked: bool = False
+    subject_gate_source: str = "none"  # "llm_mentioned_models" | "regex_fallback" | "none"
     cascade_template_ids: List[CypherTemplateId] = Field(default_factory=list)  # templates added at retrieval time
     cypher_template_id: Optional[CypherTemplateId] = None
     template_params: Dict[str, Any] = Field(default_factory=dict)
@@ -233,6 +237,21 @@ Return JSON matching the schema. Fields:
 - For HYBRID_PARALLEL split the question: graph_subquery = the relational part, vector_subquery = a focused
   search string for the detail part.
 - extracted_entities: technical names exactly as written (models, components, methods, bottlenecks).
+- mentioned_models: ALWAYS include this array (use [] if none). List ONLY specific named AI/LLM models or
+  model series explicitly named in the question (e.g. "GPT-4", "GPT-4o", "OpenAI o1", "OpenAI o3",
+  "Claude 3.5 Sonnet", "Claude 4 Opus", "Gemini 2.5 Pro", "Mixtral 8x22B", "Mamba-2", "Switch Transformer",
+  "Qwen 2.5 Max", "Llama 3.1", "BERT-Large", "DeepSeek-V3", "Gemma 3", "Chinchilla").
+  Split shorthand lists into separate model names (e.g. "OpenAI o1 / o3" -> ["OpenAI o1", "OpenAI o3"],
+  "DeepSeek (V2, V3, V4)" -> ["DeepSeek-V2", "DeepSeek-V3", "DeepSeek-V4"]).
+  NEVER include: organizations/labs/authors ("OpenAI", "Anthropic", "Google", "DeepMind", "Meta",
+  "Alibaba Qwen", "Moonshot/Kimi", bare "DeepSeek"), generic architectures ("Transformer"), components,
+  kernels, serving engines, or algorithms ("RoPE", "MLA", "GQA", "FlashAttention-3", "EAGLE-3", "AWQ",
+  "PagedAttention", "RadixAttention", "DPO", "GRPO", "DAPO", "GSPO", "OAPL", "mHC", "AttnRes", "Engram",
+  "ProLong", "YaRN"), numeric/precision formats ("FP8", "INT4", "BF16"), hardware ("H100", "B200"),
+  paper/pillar labels ("Pillar 3", "Table 2"), or models NOT explicitly named in the question.
+  IMPORTANT: Include named non-Transformer, state-space (SSM), encoder, or diffusion models (e.g. "Mamba-2",
+  "Switch Transformer", "BERT-Large", "RWKV", "Stable Diffusion 3") even when asked about their kernel or
+  equation or compared to a kernel like FlashAttention-3, and even when absent from RESOLVED_ENTITIES.
 - cypher_template_id: when route is GRAPH_ONLY or HYBRID_PARALLEL, pick one of T1_COMPONENT_LINEAGE,
   T2_MODEL_ARCHITECTURE_DIFF, T3_BOTTLENECK_SOLVERS, T4_BRIDGE_PATH_2_TO_3_HOP, T5_CORPUS_AGGREGATION,
   T6_DYNAMIC_SUBGRAPH_FALLBACK (or null for VECTOR_ONLY, OUT_OF_SCOPE, or if no resolved entities fit).
@@ -297,6 +316,7 @@ class GeminiRouterLLM:
                 model=model,
                 system_instruction=ROUTER_SYSTEM_PROMPT,
                 input=prompt_input,
+                generation_config={"temperature": 0.0},
                 response_format={"type": "text", "mime_type": "application/json",
                                  "schema": RouterLLMOutput.model_json_schema()},
                 store=False,
@@ -715,23 +735,35 @@ class QueryRouter:
         d = RoutingDecision(
             question=question, standalone_query=out.standalone_query, graph_subquery=out.graph_subquery,
             vector_subquery=out.vector_subquery, route=out.route, original_route=out.route, query_intent=out.query_intent,
-            confidence=out.confidence, extracted_entities=out.extracted_entities, resolved_entity_ids=ids,
+            confidence=out.confidence, extracted_entities=out.extracted_entities,
+            mentioned_models=list(out.mentioned_models), resolved_entity_ids=ids,
             resolved_entities=resolved_entities, entity_links=entity_links,
             metadata_filters=out.metadata_filters, router_model=router_model,
         )
 
         refused_at: Optional[str] = None
+        if "mentioned_models" in out.model_fields_set:
+            missing = unverified_mentioned_models(
+                question,
+                out.mentioned_models,
+                self.vectors,
+                resolver=self.resolver,
+                graph_store=self.graph,
+            )
+            d.subject_gate_source = "llm_mentioned_models"
+        else:
+            missing = unverified_subjects(question, self.vectors)  # offline / legacy stub fallback
+            d.subject_gate_source = "regex_fallback"
+        d.subject_gate_checked = True
+
         if d.route == RouteType.OUT_OF_SCOPE:
             refused_at = "router_llm"
-            missing_oos = unverified_subjects(question, self.vectors)
-            if missing_oos:
-                d.unverified_subjects = missing_oos
-        else:
-            missing = unverified_subjects(question, self.vectors)  # fix #5
             if missing:
-                d.route, d.query_intent, d.unverified_subjects = RouteType.OUT_OF_SCOPE, QueryIntent.UNSUPPORTED_DOMAIN, missing
-                refused_at = "subject_gate"
-                d.fallback_reasons.append(f"subject not in indexed corpus: {', '.join(missing)}")
+                d.unverified_subjects = missing
+        elif missing:
+            d.route, d.query_intent, d.unverified_subjects = RouteType.OUT_OF_SCOPE, QueryIntent.UNSUPPORTED_DOMAIN, missing
+            refused_at = "subject_gate"
+            d.fallback_reasons.append(f"subject not in indexed corpus: {', '.join(missing)}")
 
         borrowed_entities: List[Dict[str, str]] = []
         vs_reason = ""
@@ -810,6 +842,8 @@ class QueryRouter:
                 "cypher_template_id": d.cypher_template_id.value if d.cypher_template_id else None,
                 "refused_at": refused_at,
                 "unverified_subjects": list(d.unverified_subjects),
+                "mentioned_models": list(d.mentioned_models),
+                "subject_gate_source": d.subject_gate_source,
                 "structural_upgrade": d.structural_upgrade,
                 "structural_signals": list(d.structural_signals),
                 "confidence_upgrade": d.fallback_triggered,
@@ -848,6 +882,7 @@ class RetrievalResult:
     turns_used: int = 1
     ppr_paths_added: int = 0
     pipeline_trace: Dict[str, Any] = field(default_factory=dict)
+    vector_stage_trace: Optional[Any] = None
 
     @property
     def context_chunk_ids(self) -> List[str]:
@@ -872,7 +907,7 @@ class GraphVectorEngine:
         catalog: Optional[CypherTemplateCatalog] = None,
         enable_ppr: bool = True,
         enable_evidence_gap: bool = True,
-        enable_diverse_path_selection: bool = True,
+        enable_diverse_path_selection: bool = False,
         ppr_retriever: Optional[PersonalizedPageRankRetriever] = None,
         gap_refiner: Optional[EvidenceGapRefiner] = None,
     ) -> None:
@@ -1014,14 +1049,11 @@ class GraphVectorEngine:
         sorted_indices = sorted(range(len(texts)), key=lambda i: (-scores[i], len(result.paths[i]), i))
 
         gains: Dict[int, float] = {}
-        if self.enable_diverse_path_selection and len(sorted_indices) > 1:
-            pool = sorted_indices[:15]
-            pool_scores = [scores[i] for i in pool]
-            s_min, s_max = min(pool_scores), max(pool_scores)
-            norm_base = {
-                i: ((scores[i] - s_min) / (s_max - s_min) if s_max > s_min else (1.0 if s_max > 0 else 0.0))
-                for i in pool
-            }
+        top_candidates = sorted_indices[:15]
+        s_max = max((scores[i] for i in top_candidates), default=0.0)
+        pool = [i for i in top_candidates if scores[i] >= 0.35 * s_max and scores[i] > 0] if s_max > 0 else []
+        if self.enable_diverse_path_selection and s_max > 0 and len(pool) > 1:
+            norm_base = {i: scores[i] / s_max for i in pool}
             target_entities = {e for e in resolved_entity_ids if not str(e).startswith("paper::")} or set(resolved_entity_ids)
             clauses = split_question_clauses(query or "")
             clause_terms = {
@@ -1076,7 +1108,7 @@ class GraphVectorEngine:
                         ),
                         default=0.0,
                     )
-                    div_gain = 0.25 * ent_ratio + 0.15 * term_ratio - 0.30 * edge_jac - 0.20 * chunk_jac
+                    div_gain = 0.20 * ent_ratio + 0.12 * term_ratio - 0.20 * edge_jac - 0.15 * chunk_jac
                     total = norm_base[i] + div_gain
                     key = (total, scores[i], -len(result.paths[i]), -i)
                     if key > best_key:
@@ -1496,8 +1528,19 @@ class GraphVectorEngine:
         # Run vector channel first so its top chunks provide semantic Endpoint B seeds for graph bridging.
         vec_query = d.vector_subquery or question
         t_vp1 = time.perf_counter()
-        res.vector_chunks = self.router.vectors.search_hybrid_reranked(
-            vec_query, top_k=vector_top_k, filters=d.metadata_filters or None)
+        stage_holder: Dict[str, Any] = {}
+        try:
+            res.vector_chunks = self.router.vectors.search_hybrid_reranked(
+                vec_query,
+                top_k=vector_top_k,
+                filters=d.metadata_filters or None,
+                stage_trace=stage_holder,
+            )
+        except TypeError:
+            res.vector_chunks = self.router.vectors.search_hybrid_reranked(
+                vec_query, top_k=vector_top_k, filters=d.metadata_filters or None
+            )
+        res.vector_stage_trace = stage_holder.get("trace")
         vp1_ms = (time.perf_counter() - t_vp1) * 1000
         resolved_set = set(d.resolved_entity_ids)
         vp1_ep_b: List[Dict[str, str]] = []

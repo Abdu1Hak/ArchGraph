@@ -1,225 +1,392 @@
-# ArchGraph-RAG: Hybrid Knowledge-Graph + Vector RAG over LLM Architecture Papers (2017–2025)
+# ArchGraph-RAG: What Actually Works for Multi-Hop Questions over LLM Papers
 
-Built ArchGraph-RAG, a hybrid knowledge-graph + vector RAG system (Neo4j/pgvector, typed entity resolution, parameterized Cypher templates with cascade fallback, per-hop evidence selection, cross-encoder reranking, deterministic citation gate). On a frozen 60-question stress test over a 12-paper offline corpus, it reached **81.7% strict all-hops accuracy vs 63.3% for tuned hybrid vector RAG and 35.0% for plain dense RAG** (p = 0.003 vs tuned hybrid), and **75.0% vs 25.0% on corpus-wide aggregation**, with **100% valid citations**. On a separate 16-question held-out set it scored **81.2% vs 75.0%**. Given the same passage budget, hybrid RAG matches it (83.3%).
+I built a retrieval system over 35 LLM-architecture papers (2017–2026) that combines a Neo4j knowledge graph with a pgvector/BM25 index. I then ran it head-to-head against three modern approaches on the same live stack, the same model (`gemini-3.5-flash-lite`) and the same questions. This report covers what I found, what the data supports, and where it does not.
 
-> **Read this first.** All numbers come from the **offline** configuration: hand-written synthetic paper text, recorded (not live) LLM graph extraction, a deterministic mock embedder, a rule-based router and an extractive stand-in generator. The 60-question set was **frozen** (unchanged since Phase 5, verified by `git diff` and SHA-256). However, the fixes below were designed by reading its failure diagnostics, so it is now a **development set**. The 16-question **held-out set** was written and frozen *before* any fix and is the fairer estimate of generalization. Live mode (Gemini + Neo4j + pgvector) is wired up but has **not** been run end-to-end.
+**The short version.**
+- Multi-hop, cross-paper questions are where graph-guided retrieval pays off. ArchGraph-RAG answered **4 of 4** three-hop cross-paper questions correctly. The three baselines got 1–2 of 4.
+- Overall it scored **87.5% vs 75.0%** for each baseline.
+- It costs more per query than the cheapest baseline and still fails 3 of 24 questions. Those failures are documented in Section 3.
+- The benchmark is small (24 questions). Read the numbers as direction, not proof.
 
-## Headline: 3-System Benchmark (frozen 60 questions, strict all-hops accuracy)
+1. [Video & Architecture](#1-video--architecture)
+2. [The numbers](#2-the-numbers)
+3. [Honest failure notes](#3-honest-failure-notes)
+4. [Real data & worked examples](#4-real-data--worked-examples)
+5. [Engineering decisions & quickstart](#5-engineering-decisions--quickstart)
 
-Strict = the answer is not refused, passes the citation gate (every `[chunk_id]` valid), **and** covers 100% of the question's required concept groups, including any required caveat. Out-of-scope questions pass only if the system abstains. Routes and templates are never graded.
+---
 
-| Stratum (n) | Plain Dense RAG | Tuned Hybrid RAG (RRF + Reranker) | **ArchGraph-RAG** |
-|---|---:|---:|---:|
-| Single-hop (15) | 40.0% | 93.3% | **93.3%** |
-| Two-hop (15) | 40.0% | 66.7% | **80.0%** |
-| Three-hop (15) | 20.0% | 46.7% | **66.7%** |
-| Aggregation (8) | 0.0% | 25.0% | **75.0%** |
-| Out-of-scope (7) | 85.7% | 71.4% | **100.0%** |
-| **Multi-hop, 2+3 hop (30)** | 30.0% | 56.7% | **73.3%** |
-| **All answerable (53)** | 28.3% | 62.3% | **79.2%** |
-| **Overall (60)** | 35.0% | 63.3% | **81.7%** |
-| Wilson 95% CI (overall) | [24.2, 47.6] | [50.7, 74.4] | [70.1, 89.4] |
+## 1. Video & Architecture
 
-All three systems share the same corpus, embedder, reranker, generator, citation gate and subject-entity gate; only retrieval differs. Each uses `top_k=3`. ArchGraph-RAG takes 3 stratified graph-supporting chunks plus 3 vector chunks (deduplicated, at most 6 passages) and verbalized graph facts. Head-to-head against tuned hybrid RAG: 12 wins, 1 loss (exact paired sign test p = 0.003).
+> 🎬 **Walkthrough video: _coming soon_** (to be recorded last)
+> <!-- VIDEO: replace this block with the embedded walkthrough -->
 
-### Before vs after the five architectural fixes (same frozen 60 questions)
+This section describes the full retrieval flow, from question to verified `[chunk_id]` answer. It is merged from the earlier standalone reference, [docs/graph_flow_end_to_end.md](docs/graph_flow_end_to_end.md), which remains in the repo.
 
-| Strict accuracy | Plain Dense before → after | Tuned Hybrid before → after | **ArchGraph-RAG before → after** |
-|---|---:|---:|---:|
-| Single-hop | 40.0 → 40.0 | 86.7 → 93.3 | 86.7 → **93.3** |
-| Two-hop | 40.0 → 40.0 | 66.7 → 66.7 | 66.7 → **80.0** |
-| Three-hop | 13.3 → 20.0 | 40.0 → 46.7 | 40.0 → **66.7** |
-| Aggregation | 0.0 → 0.0 | 25.0 → 25.0 | 50.0 → **75.0** |
-| Out-of-scope | 42.9 → 85.7 | 28.6 → 71.4 | 57.1 → **100.0** |
-| All answerable | 26.4 → 28.3 | 58.5 → 62.3 | 62.3 → **79.2** |
-| **Overall** | 28.3 → 35.0 | 55.0 → 63.3 | **61.7 → 81.7** |
+### 1.1 The corpus and the shared key
 
-ArchGraph-RAG newly passes 13 questions (S01, T02, T07, H01, H02, H05, H07, H09, A02, A04, O04, O05, O06) and newly fails 1 (H06). The baselines also improved, because two fixes are shared by every system: the subject-entity gate (out-of-scope) and the score-ranked generator (single- and three-hop).
+The corpus is **35 curated arXiv papers (2017–2026)** across five tightly coupled layers of the LLM stack, where a breakthrough in one layer creates a bottleneck or design driver in the next:
 
-### Held-out check (16 questions written and frozen before any fix)
+1. **Core Transformer block & residuals:** Pre-LN, RMSNorm, SwiGLU, mHC, Engram, AttnRes
+2. **Attention & sparse compute:** MHA, MQA, GQA, MLA, NSA, Gemma 3, DSA, DeepSeek-V4
+3. **Scaling, context & pre-training:** Kaplan, RoPE, Chinchilla, YaRN, ProLong, DeepSeek-V3, architecture scaling
+4. **Post-training & RLVR reasoning:** InstructGPT/PPO, Constitutional AI/RLAIF, DPO, PRM, GRPO/R1, DAPO, GSPO, OAPL
+5. **Inference systems & GPU kernels:** PagedAttention, AWQ, RadixAttention/SGLang, FlashAttention-3, EAGLE-3, FlashAttention-4
 
-| Strict accuracy | Plain Dense before → after | Tuned Hybrid before → after | **ArchGraph-RAG before → after** |
-|---|---:|---:|---:|
-| All answerable (14) | 35.7 → 35.7 | 78.6 → 78.6 | 85.7 → 85.7 |
-| Out-of-scope (2) | 0.0 → 50.0 | 0.0 → 50.0 | 0.0 → 50.0 |
-| **Overall (16)** | 31.2 → 37.5 | 68.8 → 75.0 | **75.0 → 81.2** |
+Neo4j (graph) and PostgreSQL pgvector (text + vectors) are joined by one deterministic key from [chunker.py](src/ingestion/chunker.py), with no translation tables:
 
-**On held-out questions, the fixes changed no answerable result.** The only gain is HO1 ("Claude 3 Opus"), which the new subject gate now refuses, for all three systems. HO2 ("Switch Transformer") is still answered from unrelated chunks, because the gate only recognizes versioned names and a short list of known systems. ArchGraph-RAG's held-out lead over tuned hybrid RAG is 1 question (HT3, p = 1.0). So most of the jump from 61.7% to 81.7% on the 60-question development set should be read as fixes fitted to those 60 questions. The held-out set is too small (14 answerable) to measure generalization precisely.
+```text
+{paper_id}::s{section_idx:02d}::c{chunk_idx:02d}      e.g. deepseek_2024_v2::s02::c00
+```
 
-### Accuracy by stress type (frozen 60)
+- **Graph → text:** every Neo4j relationship stores `source_chunk_ids` and `evidence_quotes`. After graph traversal picks paths, `fetch_chunks_by_ids()` pulls those exact paragraphs from PostgreSQL in one primary-key query.
+- **Vector → graph:** every pgvector chunk row stores `entity_ids TEXT[]`. When vector search retrieves a chunk, its `entity_ids` become live entry seeds into Neo4j (*vector-seeded entry* and *Endpoint B* bridging, below).
 
-| Stress type (n) | Plain Dense | Tuned Hybrid | **ArchGraph-RAG** |
-|---|---:|---:|---:|
-| direct (6) | 50.0% | 83.3% | **100.0%** |
-| paraphrased (9) | 33.3% | 77.8% | **88.9%** |
-| implicit_bridge (13) | 7.7% | 38.5% | **61.5%** |
-| caveat_trap (12) | 41.7% | 75.0% | **83.3%** |
-| cross_pillar (13) | 23.1% | 53.8% | **76.9%** |
-| out_of_scope (7) | 85.7% | 71.4% | **100.0%** |
+**Ingestion** ([pipeline.py](src/ingestion/pipeline.py)) builds both stores paper by paper:
 
-| Secondary metric (answerable) | Plain Dense | Tuned Hybrid | **ArchGraph-RAG** |
-|---|---:|---:|---:|
-| Proportional concept recall | 43.4% | 77.7% | **90.6%** |
-| Evidence chunk recall (required chunks in context) | 34.6% | 70.8% | **89.3%** |
-| Citation gate validity | 100% | 100% | 100% |
-| Citation support precision | 38.6% | **55.7%** | 46.2% |
-| False refusal/abstention rate | 3.8% | 0.0% | 0.0% |
+1. **Core-body filtering.** PDFs are converted to Markdown (`pymupdf4llm`), equations and tables are kept atomic, trailing sections (References, Acknowledgments, Appendices, etc.) are dropped, and each paper is capped at 18 core chunks (**620 chunks** across the 35 papers).
+2. **Structured LLM extraction.** One chunk per call to `gemini-3.5-flash-lite` (SQLite-cached by content hash), constrained by Pydantic enums in [ontology.py](src/schema/ontology.py) (**8 entity types, 12 relation types**) plus a short verbatim `evidence_quote`.
+3. **3-tier entity resolution and graph commit.** Aliases are normalized with version/precision and contrastive-sibling guards ([entity_resolver.py](src/ingestion/entity_resolver.py)), then merged into Neo4j with `MENTIONED_IN` / `IN_PAPER` links.
+4. **Batched embedding and mention tagging.** One batch embedding call per paper (`gemini-embedding-001`, 768-dim). Text, HNSW vectors, `tsvector` and resolved `entity_ids` go into pgvector.
 
-### Is the graph advantage just more context? (sensitivity check)
+### 1.2 Runtime execution order
 
-| Strict accuracy | Tuned Hybrid top_k=3 | Tuned Hybrid top_k=6 | ArchGraph-RAG | ArchGraph-RAG, ≤3 passages |
+`GraphVectorEngine.retrieve()` runs the **vector lane first**, so its top hits can seed the graph lane. The two lanes are not independent parallel tubes.
+
+```mermaid
+flowchart TD
+    Q["1. User question"] --> EL["2. Entity resolver & linker (Tier 1 / 2 / 3 + gated paper link)"]
+    subgraph RoutePhase["Inside QueryRouter.route"]
+        EL --> LLM["3. GeminiRouterLLM: intent, route, subqueries, template + mentioned_models"]
+        LLM --> SG{"Safety, structural & slot guards"}
+        SG -->|"Unindexed subject / OOS"| OOS["Refusal short-circuit (0 DB, 0 generator calls)"]
+        SG -->|"Conf < 0.78, multi-clause, bridge, disconnected entities"| HYB["Upgrade VECTOR_ONLY -> HYBRID_PARALLEL"]
+        SG -->|"High-confidence single lookup"| VECMODE["Keep VECTOR_ONLY"]
+        HYB --> TVAL{"Validate LLM template + graph.has_entity()"}
+        TVAL -->|"Valid"| TREADY["template_assigned_by = llm"]
+        TVAL -->|"None / invalid"| TFALL["_select_template() / vector-seeded T6"]
+    end
+    TFALL --> VS{"0 concept entities or aggregating?"}
+    TREADY --> VLANE
+    VS -->|"Yes: borrow seeds"| VLANE
+    subgraph VectorLane["4a-4d. Vector + lexical lane (runs first)"]
+        VLANE["pgvector queries on vector_subquery"] --> DENSE["4a. Dense HNSW (top 20)"]
+        VLANE --> BM25["4b. BM25 tsvector (top 20)"]
+        DENSE --> RRF["4c. RRF (k=60) -> top 15"]
+        BM25 --> RRF
+        RRF --> CE["4d. Stage-2 reranker (top 3)"]
+    end
+    CE -.->|"0-entity / aggregation seeds"| T6SEED["Vector-seeded T6 entry"]
+    CE -.->|"Endpoint B: top-2 chunk entities"| BRIDGE
+    CE -.->|"Endpoint B: top-3 chunk entities"| PPR
+    subgraph GraphLane["3a-3d. Cypher, bridging, PPR, selection, chunk fetch"]
+        T6SEED --> GRAPHRUN["3a. Cypher template T1-T6 (Neo4j + params)"]
+        GRAPHRUN --> WEAK{"Empty or missed a question entity?"}
+        WEAK -->|"Yes"| T6CAS["Cascade into T6 dynamic subgraph"]
+        WEAK -->|"No / after T6"| T5CHK{"Template is T5 aggregation?"}
+        T6CAS --> T5CHK
+        T5CHK -->|"Yes: skip bridging + PPR"| RANK
+        T5CHK -->|"No"| BRIDGE["3b. Endpoint bridging (T4, 1..3 hops)"]
+        BRIDGE --> PPR["3c. HippoRAG PPR (alpha=0.85)"]
+        PPR --> RANK["3d. Diversity-aware top-3 path selection"]
+        RANK --> CHUNKS["Per-hop chunk fetch from pgvector"]
+    end
+    CE --> GAP{"4.5 Evidence-gap check (turn 1 of max 2)"}
+    CHUNKS --> GAP
+    GAP -->|"Gap found"| PASS2["Turn 2: 1 vector search + 1 PPR expansion"]
+    GAP -->|"Sufficient"| CTX
+    PASS2 --> CTX
+    subgraph Synthesis["5-6. Context merge & citation gate"]
+        CTX["5. Normalize scores, dedupe by chunk_id (max 6 passages)"] --> GEN["6a. Generator, neutral prompt"]
+        GEN --> GATE{"6b. Citation gate ladder"}
+        GATE -->|"Valid"| OK["PASS"]
+        GATE -->|"Invalid / uncited"| REP["Repair -> crop -> extractive fallback -> abstain"]
+    end
+```
+
+### 1.3 The six execution branches
+
+| Branch | Trigger | Graph work | Vector work | Max turn-2 loops |
+|---|---|---|---|:---:|
+| **1. Refusal** | Non-domain query, or a model named in the question is not in the corpus | None | Subject text check only | 0 |
+| **2. `VECTOR_ONLY`** | Confidence ≥ 0.78, no structural bridge/clause signals | None | Full 4a–4d | 0–1 |
+| **3. T5 corpus aggregation** | `CORPUS_AGGREGATION` intent + a mapped relation word | T5 global scan with optional anchor / year / min-sources (falls back to T6 if empty) | Always on (top_k=3) | 0–1 |
+| **4. Vector-seeded T6** | Graph/hybrid route with **0** resolved concept entities | Borrows `entity_ids` from 4d → T6 + bridging + PPR | Full 4a–4d | 0–1 |
+| **5. Full multi-hop (T1–T4)** | Graph/hybrid route with 1+ verified concept entities | T1–T4 (+T6 if weak) + bridging + PPR + path ranking | Full 4a–4d | 0–1 |
+| **6. Vector floor** | 3b finds zero graph paths even after T6, bridging and PPR | No chunks returned | Full 4a–4d answers alone | 0–1 |
+
+These branches are the *runtime* branches. The UI's `flow_pattern` label (1/6–6/6) is a separate tag on the response. The benchmark log shows pattern 6/6 is the refusal short-circuit. Pattern 5/6 in the original reference is "keep `VECTOR_ONLY`". I only observed patterns 1/6, 2/6, 4/6 and 6/6 in the live benchmark (Section 3).
+
+### 1.4 Block-by-block walkthrough
+
+#### Block 2: 3-tier entity resolver & linker
+Entity resolution runs **before** the router LLM, mapping question phrases to verified Neo4j nodes (`graph.has_entity(id)`) and disambiguating same-name entities of different types (for example `arch_component::transformer` vs `model_family::transformer`).
+
+1. **Tier 1, exact alias scan (0 API calls).** Scans the question against the normalized alias index (`"MLA"` → `arch_component::multi_head_latent_attention`), ordered by first appearance.
+2. **Gated paper expansion (`T1·paper`).** Paper titles such as *"Attention Is All You Need"* link `paper::vaswani_2017_transformer`. The `paper → INTRODUCES` concept expansion fires **only when fewer than 1 concrete concept was already resolved**. Otherwise 7+ unrelated introduced concepts (Scaled Dot-Product Attention, Positional Encoding, …) would pollute the downstream Cypher templates.
+3. **Tier 2, fuzzy lexical match (0 API calls).** Extracts up to 8 noun phrases and matches word overlap against entity names (`"pre normalization transformer"` → `arch_component::pre_ln`).
+4. **Tier 3, semantic match (1 batched embed call).** Cosine-matches remaining phrases to entity descriptions at a strict threshold of **≥ 0.78**.
+5. **Post-LLM check.** Extra entities emitted by the router LLM are also resolved before template slots are validated.
+
+Tiers 2 and 3 are protected by guards (`has_version_conflict`, dense-vs-MoE scale, `is_contrastive_sibling`) that prevent false merges across model versions or architectural opposites.
+
+#### Block 3: agent router & subject gate
+One structured JSON call to `GeminiRouterLLM.classify()` (`gemini-3.5-flash-lite`, no heuristic fallback in live mode), then three deterministic checks.
+
+- **Output contract (`RouterLLMOutput`):** `query_intent` (`SINGLE_FACT_DEFINITION`, `LINEAGE_MULTI_HOP`, `MODEL_OR_COMPONENT_COMPARISON`, `BOTTLENECK_TRACE`, `CORPUS_AGGREGATION`, `UNSTRUCTURED_GRAPH_EXPLORATION`, `UNSUPPORTED_DOMAIN`), `route` (`VECTOR_ONLY`, `GRAPH_ONLY`, `HYBRID_PARALLEL`, `OUT_OF_SCOPE`), `confidence`, `standalone_query`, `graph_subquery`, `vector_subquery`, `extracted_entities`, `metadata_filters`, `cypher_template_id` + `template_params`, and **`mentioned_models`** (used by the subject gate).
+- **Template validation.** An LLM-assigned `(template, params)` must pass `validate_params()` and every bound `entity_id` must exist in the graph. Otherwise `_select_template()` picks a template deterministically (`template_assigned_by` = `llm` | `heuristic_fallback` | `none`).
+- **Guardrails.** (1) **Subject gate** ([subject_gate.py](src/retrieval/subject_gate.py)): if any model in the LLM's `mentioned_models` list fails `vector_store.text_exists()`, the route is overridden to `OUT_OF_SCOPE`. (2) **Confidence floor** (`0.78`): lower confidence upgrades to `HYBRID_PARALLEL`. (3) **Structural upgrade:** implicit bridge cues, multi-clause questions, or entities in disconnected graph components (found with Union-Find) force `VECTOR_ONLY → HYBRID_PARALLEL`.
+
+**Parameterized Cypher templates.** All entity IDs, filters and limits travel as Neo4j `$params`. Raw LLM output never touches Cypher syntax.
+
+| ID | Name | Start nodes | Traversal | Hops / cap | Post-processing |
+|---|---|---|---|---|---|
+| **T1** | `COMPONENT_LINEAGE` | First component / technique / training-method entity, else `ids[0]` | Undirected over 9 semantic relations (excludes `INTRODUCES`, `IN_PAPER`, `MENTIONED_IN`, `CITES_INSPIRED_BY`) | 1..3, `LIMIT 50` | Ranked in 3d; cascades to T6 if empty or missing a named entity |
+| **T2** | `MODEL_ARCHITECTURE_DIFF` | First 2 `model_family::*` entities | Directed outgoing over 8 relations | 1, `LIMIT 50` | Computes `shared` / `only_a` / `only_b` in Python |
+| **T3** | `BOTTLENECK_SOLVERS` | First `bottleneck::*` entity, else `ids[0]` | Undirected over `MITIGATES`, `CAUSES_BOTTLENECK`, `ADOPTS_COMPONENT`, `REQUIRES`, `EXTENDS` | 1..3, `LIMIT 50` | Cascades to T6 if weak |
+| **T4** | `BRIDGE_PATH_2_TO_3_HOP` | `ids[0]` ↔ `ids[-1]` | Undirected `allShortestPaths`, excluding `IN_PAPER` / `MENTIONED_IN` | 1..3, `LIMIT 50` (direct) / `LIMIT 10` (per bridging pair) | Cascades to T6 if weak |
+| **T5** | `CORPUS_AGGREGATION` | Global scan by `$relation_type` (+ optional `$category`, `$min_year`); an anchor if exactly 1 non-paper entity | Directed outgoing, 1-hop global scan | limit 200 (max 500) | Python filter enforces anchor reachability and `min_sources ≥ 2`; computes counts |
+| **T6** | `DYNAMIC_SUBGRAPH_FALLBACK` | All resolved non-paper entities (cap 20), or vector-chunk `entity_ids` if none resolved | Undirected, excludes `IN_PAPER` / `MENTIONED_IN` | 1..2, `LIMIT 50` | `_rerank_hops()` keeps the top 2 hops per seed, capped at `max(8, seeds × 2)` |
+
+#### Blocks 4a–4d: vector + lexical lane (runs before 3b)
+The vector channel runs on **every in-scope query**, even `GRAPH_ONLY`.
+
+- **4a Dense:** embeds `vector_subquery` (`gemini-embedding-001`, SQLite-cached) and queries the pgvector HNSW index, top 20.
+- **4b BM25:** PostgreSQL `tsvector` GIN index with `ts_rank_cd`, top 20. This catches acronyms, hyperparameters and math tokens.
+- **4c RRF:** Reciprocal Rank Fusion (`rrf_k = 60`), top 15 candidates. Unweighted RRF alone suffers from cosine crowding in a uniform ML corpus, so reranking matters.
+- **4d Rerank:** in live mode, `GeminiApiReranker` scores all 15 passages jointly in **one batched JSON call** and returns the top 3. (Offline CI uses a deterministic `TokenInteractionReranker` that weights the `[Paper: Title]` segment at 0.20× so a title like "Attention Is All You Need" cannot flood the top 3.)
+
+**Cross-lane output (4d → 3b):** the top-2 chunks' stored `entity_ids` become **Endpoint B** for bridging, and the top-3 chunks' entities are used for PPR.
+
+#### Block 3b: graph traversal, bridging, PPR and path ranking
+For every template except T5, three complementary signals are merged into one path pool.
+
+**3b-i. Primary template + T6 cascade.** The selected template runs with `limit = 50`. T1–T4 execute a single query (T1 starts from one root; T4 bridges only `ids[0]` ↔ `ids[-1]`), so `_is_weak()` checks whether paths are empty or fail to cover any resolved non-paper entity. If so, T6 runs over all resolved seeds.
+
+**3b-ii. Goal-directed endpoint bridging.** T1–T4 only traverse between entities the user *named*. If the question implies an unnamed target (for example, "…which DeepSeek model was trained with GRPO without SFT?", never naming DeepSeek-R1-Zero), vector search's Endpoint B acts as a destination pin.
+
+- Example: question entities **A = [A, B, C]**, top-2 vector chunks carry **[A, D, E]**. `A` overlaps and is removed from Endpoint B, leaving **B = [D, E]**. Bridging runs T4 on 3 × 2 = 6 pairs.
+- Hard cap: `endpoints_a[:3] × endpoints_b[:4]` = at most **12 pairs**. Path signatures already found in 3b-i are deduplicated.
+- If a pair is unreachable within 3 hops, T4 returns zero paths without failing. Longer links are picked up by PPR.
+
+**3b-iii. HippoRAG personalized PageRank** ([ppr.py](src/retrieval/ppr.py)). PPR is a single sparse linear-algebra pass (`nx.pagerank`, about 2 ms in memory, cached while node/edge counts match). It is not a backtracking search.
+
+- **Edge weights:** `IN_PAPER` and `MENTIONED_IN` = 0 (excluded; otherwise any two concepts in one paper look 2 hops apart). `INTRODUCES` = 0.35 (damps paper-hub shortcuts). The other 10 architectural edges = 1.0 forward, 0.75 reverse.
+- **Personalization (`alpha = 0.85`):** all Endpoint A concepts seeded at 1.0, all Endpoint B concepts (from the top-3 vector chunks, excluding A) at 0.6. Each step passes 85% of a node's rank along weighted edges and teleports 15% back to the seeds.
+- **Why it works:** a node that sits between both endpoints (such as MLA between DeepSeek-V3 and the KV cache) receives mass from both sides and spikes. Large hubs lose mass to 1/N fan-out and the 0.35 damper. Dead ends decay toward zero.
+- **Path extraction:** takes the top 12 active nodes plus seeds, scores each edge `(u, rel, v)` by `weight × sqrt(score(u) × score(v))`, forms 1- and 2-hop bridge candidates (1.25× bonus when a 2-hop path links an Endpoint A node to an Endpoint B node, 1.15× when both ends are seeds), and merges the top **5** unique paths.
+
+*Design note: Louvain community summaries were deliberately excluded. Multi-document summaries blur exact formulas, precision qualifiers (FP8 vs BF16) and per-hop `[chunk_id]` provenance. PPR plus T5 provide global reach at the triple level instead.*
+
+**Funnel for a large query (4 user entities + 5 vector entities):**
+
+| Stage in 3b | Mechanics and hard cap | Ceiling | Typical unique paths | Max hops |
+|---|---|:---:|:---:|:---:|
+| Primary template | 1 Cypher query (T1–T4, `LIMIT 50`) | 50 | 5–20 | 3 |
+| Weak T6 cascade | Only if weak; `max(8, 4 seeds × 2)` | 8 | 0–8 | 1 |
+| Endpoint bridging | 3 × 4 = 12 pairs × `LIMIT 10` | 120 | 2–15 | 3 |
+| HippoRAG PPR | 1 pass over 9 seeds (`top_k = 5`, `max_hops = 2`) | 5 | 1–5 | 2 |
+| **Combined pool (deduped)** | Merged by exact edge-sequence signature | 183 | **15–45** | **1–3** |
+
+**3d. Path verbalizer, top-3 selection and per-hop chunk fetch.**
+
+- Each hop is verbalized as `"{source} {relation} {target}. {evidence_quotes}"`. Because evidence quotes are short, ranking 15–45 paths takes about 1–7 ms on CPU with zero LLM calls.
+- Path score: `raw_score(query, path) − 0.25 × max(one_hop_scores) × (len(path) − 1)`. The top 15 form the pool.
+- Greedy diversity-aware selection picks up to 3 paths maximizing `norm_base_score + 0.25 × uncovered_entity_ratio + 0.15 × uncovered_clause_term_ratio − 0.30 × max_edge_jaccard − 0.20 × max_chunk_jaccard`.
+- The top 3 paths' `source_chunk_ids` are fetched from PostgreSQL in one batch. The best-proving chunk per distinct hop is selected (scored against `question + verbalized hop`), then backfilled up to `graph_top_k = 3`.
+
+#### Step 4.5: bounded 2-turn evidence-gap refinement
+Before assembling context, `EvidenceGapRefiner` ([evidence_gap.py](src/retrieval/evidence_gap.py)) checks pass-1 evidence. It is hard-capped at `HARD_MAX_TURNS = 2`, meaning at most one pass-2 loop and none for refusals. Four gap triggers:
+
+1. **Missing symbol/equation:** verbatim math tokens or an "equation"/"formula" ask absent from pass-1 chunks.
+2. **Missing explicit entity:** an entity named in the question never appears in pass-1 text or `entity_ids`.
+3. **Unexplored bridge:** a cue such as "predecessor" or "distilled" plus a model mentioned only in passing whose spec was not retrieved.
+4. **Missing clause / quantitative ask:** a compound sub-clause or a "how many/much/long" question lacks coverage.
+
+If a gap is found, pass 2 runs **one focused hybrid search** on a synthesized `gap_query` (excluding pass-1 IDs) **plus one PPR pass** seeded with the gap entities, then merges new supporting chunks.
+
+#### Block 5: score-deduplicated context
+- Vector scores (already in [0,1]) and graph scores (min-max normalized) are put on one scale.
+- Chunks are merged by `chunk_id`. A chunk found by **both** lanes gets only a `+0.05` corroboration bonus, so dual retrieval breaks ties but never beats a clearly higher-scoring chunk. No biasing "high-priority" badges are emitted.
+- Up to **6 passages** are assembled with graph facts first (`=== GRAPH-DERIVED FACTS & LINEAGE PATHS ===`, direction-aware verbalization, per-hop quoted evidence, `Corpus aggregate:` bullets, each with inline `[chunk_id]`), then `=== RETRIEVED TEXT PASSAGES ===`.
+- The citation whitelist (`allowed_chunk_ids`) is the union of the passage IDs, graph-fact IDs and template source IDs.
+
+#### Block 6: generator and the citation gate ladder
+1. **Instant gatekeeper.** If the router or the synthesizer's re-check of unverified subjects triggers `OUT_OF_SCOPE`, it refuses immediately with zero generator calls. If `allowed_chunk_ids` is empty, it abstains (`INSUFFICIENT_TEXT`).
+2. **Generation.** `GeminiGeneratorLLM` must cite `[chunk_id]` on each substantive claim and may give honest partial answers with explicit caveats.
+3. **Gate ladder** (`generate → validate → repair → crop → fallback → deliver`):
+   - **validate:** no invented IDs, every cited ID resolves in PostgreSQL, no uncited claims.
+   - **repair** (max 1): feeds the exact sentence errors plus the allowed IDs back to Gemini.
+   - **crop:** drops only the offending sentences if at least one valid claim survives.
+   - **fallback:** if none survive, builds a safe extractive answer from cited graph facts plus the top passage sentence.
+   - **deliver:** emits `PASS`, `REPAIRED_PASS`, `CROPPED` or `EXTRACTIVE_FALLBACK`, or `Abstained` / `Refused`.
+
+### 1.5 Worked retrieval traces
+
+**Trace 1: compound question, endpoint bridging and PPR.**
+*"Which bottleneck connects PPO and GRPO, and which DeepSeek model was trained with GRPO without supervised fine-tuning?"*
+
+1. The router classifies `LINEAGE_MULTI_HOP` / `HYBRID_PARALLEL` (confidence 0.91) and splits graph and vector subqueries. Tier-1 links `training_method::ppo` and `training_method::grpo` ("DeepSeek" alone is intentionally not guessed). "connects" plus 2 entities selects **T4**.
+2. The vector lane runs first and returns `deepseek_2025_r1::s02::c00`, tagged with `model_family::deepseek_r1_zero`, `training_method::grpo` and `bottleneck::critic_model_memory_overhead`.
+3. `T4(ppo, grpo)` finds `PPO -[CAUSES_BOTTLENECK]-> Critic Model Memory Overhead <-[MITIGATES]- GRPO`. Endpoint bridging then fires `T4(grpo ↔ deepseek_r1_zero)` and pulls the edge to **DeepSeek-R1-Zero** even though "R1-Zero" was never typed. PPR reinforces both from either end.
+4. Stratified chunks cover the PPO critic overhead, GRPO critic removal and R1-Zero pure RL. The gate returns `PASS`.
+
+(This is the same question as benchmark item L13. In the live benchmark ArchGraph still missed the "critic / value model" concept on it. See Section 3. This trace is the design intent from the original reference, not a record of that run.)
+
+**Trace 2: paper-title linking, contrastive guards and title down-weighting.**
+*"How did the post-norm layer of Attention Is All You Need evolve into the pre-norm layer and LLaMA's Pre-RMSNorm, and why did Post-LN need a learning-rate warm-up?"*
+
+- Tiers 1/2 resolve `post_ln`, `pre_ln`, `llama_1` and `pre_rmsnorm`. The contrastive-sibling guard stops "pre-norm" blurring into "post-norm". Because concrete concepts are already resolved, `INTRODUCES` expansion is gated off.
+- Weighting the `[Paper: Attention Is All You Need]` segment at 1.0× let the 2017 Transformer paper flood the top-3 vector chunks, even though the warm-up explanation is in Xiong et al. (2020), `xiong_2020_preln::s01::c00`. Down-weighting the title to 0.20× lets the Pre-LN gradient chunk win.
+- Graph chain: `Transformer -[ADOPTS_COMPONENT]-> Post-LN <-[REPLACES_IN]- Pre-LN <-[EXTENDS]- Pre-RMSNorm <-[ADOPTS_COMPONENT]- LLaMA-1`.
+
+**Trace 3: zero entities resolved, vector-seeded T6 and the turn-2 gap loop.**
+*"The rotary extension method that needs 10x fewer tokens improves on which interpolation approach, which model family did it stretch to 128k tokens, and does it alter the architecture?"*
+
+- No concept is named, so 0 entities resolve. `search_hybrid_reranked(top_k=2)` returns `peng_2023_yarn` chunks tagged `yarn`, `position_interpolation` and `llama_2`. These seed T6 (`vector_seeded=True`).
+- Pass 1 covers YaRN, "10x fewer tokens" and Position Interpolation but misses the final yes/no clause. The gap refiner builds `gap_query="yarn alter architecture"`, runs turn 2, and pulls `peng_2023_yarn::s04::c00`, which states YaRN requires no architecture change (`turns_used = 2`).
+
+**Guardrail traces.**
+- *Unindexed subject:* "What context length does Gemini 1.5 Pro support, and which attention variant does it use?" The subject check finds "Gemini 1.5" is not in the indexed text, so the router refuses with 0 Neo4j hops, 0 vector calls and 0 generator calls.
+- *False-premise caveat:* "How many KV heads does LLaMA-1 use in its GQA layers?" The router may guess `VECTOR_ONLY`, but Union-Find finds `llama_1` and `gqa` have no direct edge (2 disconnected groups), so the structural upgrade forces `HYBRID_PARALLEL` and surfaces the paper stating LLaMA uses standard MHA.
+
+*The original reference also contains an offline 60-question ablation table. Its figures differ from the frozen-set figures in Section 2.2, so they are not duplicated here.*
+
+---
+
+## 2. The numbers
+
+### Setup
+
+I compared four systems on 96 live queries (4 systems × 24 questions). The questions are split evenly across six types (4 each): single-hop, two-hop, three-hop cross-paper, implicit bridge, aggregation/caveat, and out-of-scope. A question passes only if it is not refused, every citation is valid, and the answer covers **all** required concepts. Out-of-scope questions pass only on abstention.
+
+| System | What it is |
+|---|---|
+| **Hybrid Vector RAG** | Dense + BM25 → RRF → Gemini reranker, top 6 |
+| **HippoRAG 2** | Entity + passage graph, personalized PageRank, LLM triple filter |
+| **ReAct graph agent** | An LLM loop (up to 5 steps) with vector, neighbor, path and aggregate tools |
+| **ArchGraph-RAG** | This project |
+
+Everything ran on `gemini-3.5-flash-lite`. Data: [live_35p_results.json](data/benchmark/live_35p_results.json). Questions: [live_35p_eval_24.json](data/benchmark/live_35p_eval_24.json).
+
+### Finding 1: the gap is multi-hop, and it is specific
+
+On single-hop and two-hop questions all four systems are effectively tied. Hybrid RAG is already strong at 100% there, so the graph adds nothing on easy questions. The separation appears on **three-hop cross-paper** questions: ArchGraph-RAG scored 100%, Hybrid 50%, ReAct 50%, HippoRAG 2 25%. That single stratum is the whole 12.5-point overall gap (3 questions out of 24).
+
+Everything else is a tie or near-tie. Implicit-bridge questions are 75% for every system. Aggregation is the weak spot for all of them (25–50%).
+
+### Finding 2: ArchGraph retrieves the right papers more often
+
+| System | Strict | Concept recall | Evidence-paper recall@6 | Context precision |
 |---|---:|---:|---:|---:|
-| Two-hop | 66.7% | **100.0%** | 80.0% | 80.0% |
-| Three-hop | 46.7% | **80.0%** | 66.7% | 46.7% |
-| Aggregation | 25.0% | 50.0% | **75.0%** | **75.0%** |
-| All answerable | 62.3% | **84.9%** | 79.2% | 73.6% |
+| Hybrid k=6 | 75.0 | 77.1 | 77.5 | 81.7 |
+| HippoRAG 2 | 75.0 | 79.6 | 79.2 | 82.5 |
+| ReAct | 75.0 | 79.6 | 86.2 | **86.3** |
+| **ArchGraph-RAG** | **87.5** | **87.5** | **95.8** | 82.2 |
 
-**Most of ArchGraph-RAG's lead on 2–3 hop questions is passage budget.** Hybrid RAG at `top_k=6` scores 83.3% overall vs 81.7%, with 7 vs 6 discordant questions (p = 1.0). With ArchGraph-RAG capped at 3 passages, its lead over hybrid `top_k=3` falls to 11 vs 3 (p = 0.057). What survives budget matching is **aggregation**: 75.0% with 3 passages vs 25.0–50.0% for hybrid RAG. The verbalized `MITIGATES` / `ADOPTS_COMPONENT` / `EXTENDS` aggregates list every member of an answer set at once, which no single passage does.
+ArchGraph put a required paper in its six passages 95.8% of the time, against 77–86% for the others. That is consistent with the accuracy result. Better evidence recall leads to more complete multi-hop answers. It does not lead on precision: ReAct's context is cleaner (86.3 vs 82.2).
 
-### Latency and cost
+### Finding 3: it is not the cheapest, and ReAct is the most expensive
 
-| System | p50 latency | p95 latency | Projected $/query | One-time ingestion |
+| System | LLM calls (avg) | Tokens (avg) | p50 active latency | Projected $/1K queries |
 |---|---:|---:|---:|---:|
-| Plain Dense RAG | 2.27 ms | 4.57 ms | $0.00223 | $0.00104 (embeddings) |
-| Tuned Hybrid RAG | 3.22 ms | 5.46 ms | $0.00257 | $0.00104 (embeddings) |
-| **ArchGraph-RAG** | 17.95 ms | 46.91 ms | $0.00475 | $0.0236 (embeddings + LLM graph extraction) |
+| Hybrid k=6 | 2.08 | 4,850 | 13.00 s | 6.85 |
+| HippoRAG 2 | 2.08 | **3,840** | **3.56 s** | **6.34** |
+| ReAct | 5.96 (max 11) | 8,607 | 12.28 s | 7.00 |
+| **ArchGraph-RAG** | 3.08 (max 4) | 7,020 | 7.40 s | 7.68 |
 
-These are in-process offline timings and vary by a few ms between runs; accuracy is deterministic. **The fixes made ArchGraph-RAG about 3x slower than before** (p50 5.6 → 18 ms): it now always runs the vector channel, ranks every path, scores each hop's chunks separately, and cascades templates. Dollar costs are projected from measured prompt token counts at **assumed** rates set in `.env` (router $0.15/$0.60, generation $1.25/$10.00, embedding $0.15 per 1M tokens). ArchGraph-RAG costs about 1.8x per query, plus a one-time extraction pass about 22x the embedding cost. The 70 synthetic chunks are much shorter than real papers.
+ArchGraph sits between the fixed-pipeline systems and the free-form agent. It averaged 3.08 LLM calls with a hard cap of 4, while ReAct averaged 5.96 and reached 11 on a single-hop question. HippoRAG 2 is clearly the cheapest and fastest. ArchGraph's projected cost is the highest of the four.
 
-## The five architectural fixes
+Caveats: *active* latency excludes time the rate limiter spent sleeping (free tier, 13 requests per minute), so it is not production latency. Dollar figures are projections from measured tokens at the assumed rates in `.env`, not billed amounts.
 
-| Fix | What changed | Where |
+### Finding 4: safety behavior differs even when the score is the same
+
+All four systems pass 100% of the out-of-scope questions. But only ArchGraph does it with a **hard refusal** (pattern 6/6, 1 LLM call, about 1.5K tokens). The others abstain in generated text after running full retrieval. ArchGraph also had the lowest false-refusal rate (10.0% vs 15.0% for the others). Citation validity was 100% for every system.
+
+One metric went against ArchGraph: the claim-faithfulness judge scored ArchGraph lowest (43.9 vs 50.6–54.9). That judge scored a correct, fully cited one-line answer (L01) at 0.0, so I treat it as noisy. I report it rather than hide it, and I do not have an explanation for the ordering.
+
+### Where each question landed
+
+Per-question results (see Section 3 for the individual failures). Failures are scattered rather than shared, which is why overall scores tie at 75%. Hybrid and HippoRAG 2 fail on the three-hop block. ReAct fails on a single-hop question (L03) and one three-hop question (L11). ArchGraph's only failures are L13, L17 and L19, discussed next.
+
+### Supporting evidence from the earlier offline ablation
+
+An earlier offline setup (12 synthetic papers, mock embedder, rule-based router) is **not comparable** to the numbers above. In it, ArchGraph scored 81.7% vs 63.3% for tuned hybrid RAG (p = 0.003) on a 60-question set, and 75.0% vs 25.0% on aggregation. That set was later used for development. On a 16-question held-out set the result was 81.2% vs 75.0%. When hybrid RAG was given the same passage budget (`top_k=6`), it reached 83.3% overall. Much of the multi-hop lead there was budget, and what survived was aggregation. The live benchmark gives hybrid the same k=6 budget and the three-hop gap still appears.
+
+---
+
+## 3. Honest failure notes
+
+ArchGraph failed three questions. Two of them every system failed.
+
+| Question | Who failed | What happened |
 |---|---|---|
-| 1. Structural routing | A `VECTOR_ONLY` decision is upgraded to `HYBRID_PARALLEL` when the question contains a bridge phrase ("the predecessor", "first validated in", "started from"…), has 2+ clauses, or names entities with no direct graph edge between them (a possible false premise, such as LLaMA-1 + GQA). Entities that *are* directly linked (Llama 3 + RoPE) stay vector-only. Natural aggregation phrasings ("Across the indexed papers…", "Which models in…", "more than one model family") select T5, with an optional anchor entity (transitive, direction-preserving) and a minimum-sources filter. | `src/retrieval/router.py`, `cypher_templates.py` |
-| 2. Vector channel always on + cascade | Every in-scope route also runs `search_hybrid_reranked`. T1–T4 results that are empty or miss a resolved entity cascade into T6 over all resolved entities; an empty T5 cascades into T6. T1 and T3 now traverse `REQUIRES`, `CAUSES_BOTTLENECK` and `ADOPTS_COMPONENT` (T3 up to 3 hops). "Transformer" in an attention context also seeds Multi-Head Attention. | `router.py`, `cypher_templates.py` |
-| 3. Per-hop stratified chunks | Paths are ranked by query coverage minus a per-extra-hop cost (25% of the best 1-hop score), so detours don't beat direct answers. Supporting chunks are chosen as the best chunk per hop along the top paths, scored against `question + verbalized hop`, before any global fill. This fixes Phase 3 MH-03 (26/27 → 27/27). | `router.py` |
-| 4. Score-ranked generator | The offline generator drops the 2-sentences-per-passage cutoff. It keeps the top path and aggregate facts, then the best text sentence and the best graph fact per question clause, then fills by maximal marginal relevance. Scoring uses stemmed tokens. Shared by all systems. | `src/generation/synthesizer.py` |
-| 5. Subject-entity gate | Versioned model names (GPT-4, Gemini 1.5, Mixtral 8x22B, Claude 3) and a short list of known external systems must appear in the indexed corpus text, or the question is refused. It is checked in the router and again in the synthesizer, so it applies to all systems. It never refuses any of the 67 answerable development or held-out questions (unit-tested). | `src/retrieval/subject_gate.py` |
+| **L13** Which bottleneck connects PPO and GRPO, and which DeepSeek model was trained purely with GRPO? | All four | ArchGraph named DeepSeek-R1-Zero correctly but said the context did not mention a bottleneck, missing the "critic / value model" concept (recall 0.5). |
+| **L17 (Q058)** Which architectural components show up in more than one model family? | Hybrid, HippoRAG 2, **ArchGraph** | ArchGraph routed to the T5 aggregation template (pattern 4/6) and answered "not enough evidence". **ReAct got this one right**, listing DeepSeekMoE and other shared components. This is a real competitor win on the question type the graph should be best at. |
+| **L19 (Q082)** How many KV heads does Post-LN use in its Grouped-Query Attention layers? (false premise) | All four | The right answer corrects the premise (Post-LN is a normalization scheme). ArchGraph refused with "not enough evidence" instead. |
 
-**Tuned parameters to be aware of.** These were chosen while looking at the development set's failures:
+Other things the data shows:
 
-| Parameter | Value |
-|---|---:|
-| Per-hop cost (`HOP_GAIN_FRACTION`) | 0.25 |
-| Generator answer budget (`max_items`) | 10 |
-| MMR redundancy weight | 0.7 |
-| Clause context weight | 0.25 |
+- **ArchGraph does not win everywhere.** It ties on implicit bridges, trails ReAct on context precision, trails HippoRAG 2 on cost and latency, and ties the field on aggregation.
+- **The baselines fail in different places.** On L10 (three-hop) Hybrid and HippoRAG 2 missed all three concept groups. On L12 Hybrid, HippoRAG 2 and ReAct each missed one.
+- **Pattern coverage was uneven.** ArchGraph's 24 queries landed on patterns 1/6 (12), 2/6 (7), 6/6 (4) and 4/6 (1). Patterns 3/6 and 5/6 were never exercised.
+- **Sample size.** Each question type has 4 questions, so one question moves a type by 25 points. I did not run a significance test on this benchmark.
+- **Possible bias.** The benchmark questions were written by me, the same person who built ArchGraph, and the competitor baselines are my own re-implementations, not the original authors' code.
+- **Earlier offline failure modes still apply:** facts that exist only in text never reach the passage budget, bridge entities described but not named, and caveat chunks ranked below topical ones.
 
-## Honest failure notes (ArchGraph-RAG still misses 11 of 60)
+---
 
-| Failure mode | Questions | Why |
-|---|---|---|
-| A text-only fact never reached the 6-passage context | S10 (2,048-token context), H03 (MQA quality/speed), H11 (60% waste), H12 (RoPE long-term decay), H15 (no architecture change), A08 (Llama 3's six-stage extension) | The missing facts are not graph relations, so no edge carries them. The question's other clauses win the 3 vector slots. Hybrid RAG at `top_k=6` gets several of these, which is the passage-budget effect above. |
-| Bridge entity described, not named | T15 ("the predecessor that validated DeepSeek-V3's designs" → DeepSeek-V2's 236B/21B), A06 (LLaMA-13B beating GPT-3) | The graph has the `DeepSeek-V3 EXTENDS DeepSeek-V2` edge, but the parameter counts live only in text, and nothing triggers a second vector query for the bridge entity. A06's "beats" relation was never extracted as an edge. |
-| Caveat chunk out-ranked | T03 ("How many KV heads does LLaMA-1 use in its GQA layers?"), T14 | The structural upgrade fires (false-premise signal), but the correcting chunk ("LLaMA uses standard multi-head attention") ranks below GQA-heavy chunks for a GQA-heavy question. |
-| Generator dropped context evidence | H06 (newly failing) | The new clause-coverage selection picks a different sentence for "what does the interpolation approach do wrong". |
-| Out-of-corpus subject without a version | held-out HO2 ("Switch Transformer") | The gate only catches versioned names and a short list; a known-name registry does not scale. A real fix is an answerability check on the retrieved evidence. |
+## 4. Real data & worked examples
 
-## Live production mode
+**Live corpus:** 35 papers (2017–2026), 620 chunks in pgvector, 809 entities in Neo4j. HippoRAG 2's graph had 1,429 nodes and 559 unique semantic triples. All examples below are copied from [live_35p_results.json](data/benchmark/live_35p_results.json) (ArchGraph, `gemini-3.5-flash-lite`).
+
+**Pattern 1/6, single-hop (L01).** *"What is the exact scaled dot-product attention equation introduced in Attention Is All You Need?"* Route `HYBRID_PARALLEL`, template `T6_DYNAMIC_SUBGRAPH_FALLBACK`. Answer: Attention(Q,K,V) = softmax(QKᵀ/√d_k)V, cited to `vaswani_2017_transformer::s09::c00`. Cost: 5.46 s, 3 LLM calls, 6,006 tokens.
+
+**Pattern 2/6, two-hop lineage (L05).** *"How did LayerNorm evolve into Pre-LN and RMSNorm, and which stabilization problem did Pre-LN solve without a warm-up?"* Template `T1_COMPONENT_LINEAGE`. The answer cites both the Pre-LN paper (`xiong_2020_preln`) and the RMSNorm paper (`zhang_2019_rmsnorm`), which is the cross-paper link a single retrieval often misses. Cost: 7.61 s, 4 calls, 8,705 tokens.
+
+**Pattern 6/6, refusal (L21).** *"Describe the exact speculative decoding tree width and RLVR critic loss inside OpenAI o1 / o3."* Answer: "The indexed corpus does not cover OpenAI o3, so I can't answer this without guessing." Cost: 2.43 s, 1 call, 1,529 tokens, no retrieval answer generated.
+
+**Pattern 4/6, aggregation (L17), a failure.** The T5 corpus-aggregation template was selected but the answer was "The retrieved context does not contain enough evidence to answer this question." See Section 3.
+
+**Guarded coreference.** Follow-up handling is opt-in: the frontend sends chat history only when a message looks like a follow-up. In one live check, "How does FlashAttention-4 improve on it?" after a FlashAttention-3 turn was rewritten and linked both papers (pattern 1/6). Standalone queries pay no extra cost.
+
+---
+
+## 5. Engineering decisions & quickstart
+
+| Decision | Chose | Over | Why |
+|---|---|---|---|
+| Multi-hop strategy | Bounded Cypher templates + PPR + max-2-turn loop | Free-form ReAct loop | 3.08 avg calls (max 4) vs 5.96 (max 11) and higher strict accuracy here. ReAct won L17 and context precision. |
+| Subject gate | LLM-extracted `mentioned_models` checked against the corpus | Regex model-name rules | Regex needed a new caveat for each question set. An earlier regex fix cut false refusals on Q1–Q91 from 12 to 0, then the LLM list replaced it. |
+| Vector round trips | One SQL CTE (`funnel_trace`) | Separate dense / BM25 / RRF queries | Removed 4 redundant DB calls per query. |
+| Second-pass reranker | `GeminiApiReranker` | Local ONNX or token-interaction rerankers | In earlier tests the local reranker was slower (~2.7 s vs ~1.1 s) and the token-interaction one (~90 ms) missed evidence on Q18 and Q71. |
+| Coreference | Opt-in, frontend-gated | Always rewrite | Zero overhead for standalone queries. |
+| Citation gate | Ladder: validate, repair, crop, extractive fallback, deliver or abstain | Trust the generator | 100% valid citations across all four systems. |
+| Dropped competitor | LightRAG | Including it | Its retrieval is 1-hop dual-level, so I judged it not competitive on multi-hop and did not run it. |
+
+### Quickstart & reproducibility
 
 ```powershell
 docker compose up -d neo4j postgres          # Postgres is mapped to host port 5433
 # .env: GEMINI_API_KEY=...  (see .env.example)
-.\.venv\Scripts\python.exe scripts/ingest_phase1.py --dry-run-budget          # projected extraction + embedding cost
+.\.venv\Scripts\python.exe scripts/ingest_phase1.py --dry-run-budget
 .\.venv\Scripts\python.exe scripts/ingest_phase1.py --seed-only --index-vectors --max-budget-usd 1.00
-.\.venv\Scripts\python.exe scripts/play_phase4_rag.py --live -q "Which techniques mitigate the KV cache bottleneck?"
 $env:RAG_MODE="live"; .\.venv\Scripts\python.exe -m uvicorn src.api.main:app
-```
 
-**Free-tier operation:**
-- **Pacing.** A shared `RateLimitGovernor` keeps every live call under per-minute ceilings, using a 60 s sliding window per model. Cache hits never wait.
+# Live 4-way benchmark (about 27 minutes on the free tier)
+$env:PYTHONPATH=(Get-Location).Path
+.\.venv\Scripts\python.exe -u scripts/benchmark_live_4way.py --no-resume
+.\.venv\Scripts\python.exe scripts/benchmark_live_4way.py --summarize-only
 
-  | Model | Ceiling (RPM / TPM) | Free-tier limit |
-  |---|---|---|
-  | `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite` | 13 / 200K | 15 / 250K |
-  | `gemma-4-31b-it` | 25 / 13K | 30 / 16K |
-  | `gemini-embedding-001` | 80 / 24K | 100 / 30K |
-- **Fallback.** A per-minute 429 waits and retries. A daily-quota 429 steps through `FALLBACK_MODEL_1..3`.
-- **Resumable exit.** When every model is exhausted, ingestion exits with code 4 and prints a resume banner. Everything finished is already saved: every chunk extraction and embedding is cached in SQLite as it completes, and each paper is committed to Neo4j and pgvector when it finishes.
-- **One chunk per extraction call.** Reference lists are stripped before chunking.
-- **Seeding.** `--seed-from-fixtures` seeds live Neo4j and pgvector from the 12-paper fixtures, with 0 LLM calls and real Gemini embeddings.
-- **Live routing.** Live mode always uses the Gemini agent router. If the router fails, the query gets HTTP 503; it never falls back to the regex router.
-- **Telemetry.** Every response carries `usage_telemetry` with exact router and generator tokens from `interaction.usage`, plus estimated embedding tokens and request counts. `play_phase4_rag.py --live` prints it as a "PATH & QUOTA TELEMETRY" report.
-
-- **One ingestion command fills both stores.** `--index-vectors` makes ingestion write the graph to Neo4j and the chunks (with their resolved `entity_ids`) to pgvector. It connects to PostgreSQL *before* extraction, so an unreachable database never wastes extraction spend.
-- **What `RagService.live()` connects:** `Neo4jGraphStore`, `PgVectorStore` + `GeminiEmbedder`, `GeminiRouterLLM` and `GeminiGeneratorLLM`. It loads every Neo4j entity into the query-time resolver.
-- **Startup check:** it fails with one message listing every unmet dependency (API key, Neo4j, PostgreSQL, empty stores).
-- **Verification status:**
-
-  | Check | Status |
-  |---|---|
-  | Startup check with all three dependencies missing | Run on this machine (no key, Neo4j and Postgres down) |
-  | Neo4j Cypher for the expanded T1/T3/T6 templates (bench-namespaced data) | Integration test written; skipped here because Neo4j was not running |
-  | PostgreSQL `text_exists` SQL | Checked only against a recording connection |
-  | Live Gemini routing and generation | Not run anywhere |
-
-## Architecture & Graph Retrieval Flow
-
-```mermaid
-flowchart LR
-    subgraph Ingestion["Phase 1: Ingestion (35-Paper Spine, Core-Body Filtered)"]
-        A["arXiv PDFs (2017-2026)"] --> B["pymupdf4llm -> Markdown + Core-Body Filter (max 18 chunks)"]
-        B --> C["Structure-Aware Chunker (shared chunk_id)"]
-        C --> D{"Cost Budget Guard + SQLite Cache"}
-        D --> E["Gemini Flash Extraction (8 entity / 12 rel types)"]
-        E --> F["3-Tier Entity Resolver (version + contrast guards)"]
-    end
-    F --> G[("Neo4j Graph: MERGE + source_chunk_ids")]
-    C --> H[("PostgreSQL pgvector + tsvector: shared chunk_id")]
-    subgraph Query["Phases 2-6 + Agentic Upgrades: Query Time"]
-        Q["Question"] --> R["Agent Router + 3-Tier Entity Linker + Subject & Structural Gates"]
-        R -->|"runs first: vector_subquery"| V["Dense + BM25 RRF -> GeminiApiReranker (top 3)"]
-        V -.->|"Endpoint B + 0-Entity T6 Seeds"| T
-        R -->|"graph_subquery: T1-T6 + $params"| T["Cypher T1-T6 + Endpoint Bridging + HippoRAG PPR"]
-        T --> G
-        V --> H
-        T -->|"Top 3 paths -> per-hop stratified chunks"| S["Supporting Graph Chunks (max 3)"]
-        S --> EG{"2-Turn Evidence-Gap Check (max_turns = 2)"}
-        V --> EG
-        EG -->|"Pass 2 (1 loop max)"| V
-        EG --> M["Score-Driven Dedup (+0.05 tie-breaker, max 6)"]
-        M --> L["Gemini Generator + 4-Rung Citation Gate"]
-        L --> Y["Cited Answer + Claim Faithfulness + Traces"]
-    end
-```
-
-**How Graph Retrieval Connects to Vector Search ([full end-to-end breakdown -> `docs/graph_flow_end_to_end.md`](docs/graph_flow_end_to_end.md)):**
-- **Agent Router & 3-Tier Linker (`QueryRouter.route()`):** Runs Gemini classification alongside exact alias lookup, paper-title `INTRODUCES` expansion, fuzzy lexical overlap, and batched semantic embedding (`>= 0.78`), guarded by the Subject Gate, Confidence Floor (`< 0.78`), and Union-Find Structural Upgrade.
-- **Vector-First Endpoint B (`4a–4d → 3a/3b`):** The Vector + BM25 + RRF + `GeminiApiReranker` lane executes *before* graph traversal so top-2 chunks immediately feed **Vector-Seeded `T6` Entry** (when 0 question entities resolve) and **Endpoint B** targets (when concepts aren't named in the prompt).
-- **Multi-Strategy Graph Pool (`T1–T6` + Bridging + HippoRAG PPR):** On `T1`–`T4`/`T6`, Neo4j template paths (`+ T6` cascade if weak), `T4` Endpoint Bridging (`<= 3 × 4 = 12` pairs), and single-pass weighted NetworkX PageRank (`alpha = 0.85`, excluding `IN_PAPER`/`MENTIONED_IN`, damping `INTRODUCES = 0.35`) merge and rank with a `-0.25×` per-extra-hop penalty (`T5` Aggregation short-circuits bridging/PPR to preserve exact counts).
-- **Per-Hop Chunks, 2-Turn Gap Check & Verification:** Top-`3` paths yield `<= 3` hop-stratified chunks (`fetch_chunks_by_ids`); `EvidenceGapRefiner` optionally fires at most 1 Pass-2 loop (`HARD_MAX_TURNS = 2`); `assemble_context()` deduplicates with a bounded `+0.05` corroboration bonus before the 4-rung Citation Gate (`PASS` → 1 repair → crop → extractive fallback / abstention).
-- **Deep Dive & V2 Audit:** See [**`docs/graph_flow_end_to_end.md`**](docs/graph_flow_end_to_end.md) for all 6 traversal branches, funnel math (`4` user + `5` vector entities), worked examples, and V2 improvements (greedy diverse-coverage MMR path selection, UI flow sync).
-
-## Reproducibility
-
-```powershell
-python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# Phase 5 (offline, deterministic) -> data/benchmark/phase5_results.json (+ before/after vs phase5_results_before.json)
+# Earlier offline benchmark and tests
 .\.venv\Scripts\python.exe scripts/benchmark_phase5.py
-.\.venv\Scripts\python.exe scripts/benchmark_phase5.py --questions data/benchmark/phase5_heldout_questions.json --out data/benchmark/phase5_heldout_results.json
-
-# Earlier phase scorecards (all 100%: 53/53, 21/21, 24/24, 27/27, 21/21)
-.\.venv\Scripts\python.exe scripts/benchmark_phase1a.py
-.\.venv\Scripts\python.exe scripts/benchmark_phase1b.py
-.\.venv\Scripts\python.exe scripts/benchmark_phase2.py
-.\.venv\Scripts\python.exe scripts/benchmark_phase3.py
-.\.venv\Scripts\python.exe scripts/benchmark_phase4.py
-
-# Tests (Neo4j integration tests run only if Neo4j is reachable)
-.\.venv\Scripts\python.exe -m pytest -v
-
-# Frozen-set check
-git diff data/benchmark/phase5_eval_questions.json      # must be empty
+.\.venv\Scripts\python.exe -m pytest -q
 ```
-
-**Key files:**
 
 | What | File |
 |---|---|
-| Questions (frozen) | `data/benchmark/phase5_eval_questions.json` |
-| Held-out questions | `data/benchmark/phase5_heldout_questions.json` |
-| Runner and grading | `src/evaluation/benchmark_runner.py` |
-| Subject gate | `src/retrieval/subject_gate.py` |
-| Graph retrieval flow (end-to-end) | `docs/graph_flow_end_to_end.md` |
-| Offline corpus fixtures | `src/ingestion/offline_fixtures.py` |
+| Live benchmark runner | [scripts/benchmark_live_4way.py](scripts/benchmark_live_4way.py) |
+| Competitor baselines | [src/evaluation/competitor_baselines.py](src/evaluation/competitor_baselines.py) |
+| Subject gate | [src/retrieval/subject_gate.py](src/retrieval/subject_gate.py) |
+| Router / flow patterns | [src/retrieval/router.py](src/retrieval/router.py) |
+| Graph retrieval flow | [docs/graph_flow_end_to_end.md](docs/graph_flow_end_to_end.md) |

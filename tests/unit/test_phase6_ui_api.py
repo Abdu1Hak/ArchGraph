@@ -138,8 +138,10 @@ def test_ui_and_static_assets_are_served(full_svc) -> None:
 def test_examples_and_ui_config(full_svc) -> None:
     client = TestClient(create_app(full_svc))
     ex = client.get("/examples").json()
-    assert len(ex) == 6 and {"norm-placement", "critic-bridge", "mha-gqa-mla"} <= {e["id"] for e in ex}
-    assert all(e.get("tag") for e in ex)
+    assert len(ex) == 6 and {e["id"] for e in ex} == {
+        "norm-placement", "mha-gqa-mla", "vector-seeded-t6", "aggregation", "vector-fast", "refusal",
+    }
+    assert all(f"Pattern {i}/6" in ex[i - 1]["tag"] for i in range(1, 7))
     cfg = client.get("/ui-config").json()
     assert {m["id"] for m in cfg["modes"]} == {"offline", "gemini", "live"} and cfg["generation_models"]
     assert cfg["default_mode"] == "live" and cfg["default_generation_model"] == cfg["generation_models"][0]
@@ -338,7 +340,7 @@ def test_clean_section_and_passage_and_no_revisit_frames(full_svc) -> None:
 
     client = TestClient(create_app(full_svc))
     page = client.get("/")
-    assert page.status_code == 200 and "?v=9" in page.text
+    assert page.status_code == 200 and "?v=12" in page.text
     core_js = client.get("/static/core.js").text
     assert "Showing in frames below" not in core_js and "revisit-btn" not in core_js
 
@@ -371,12 +373,12 @@ def test_query_response_pipeline_trace_and_refusal_rungs(full_svc, tmp_path) -> 
     assert pt0["citation_gate"]["status"] == "PASS" and pt0["citation_gate"]["short_circuited_refusal"] is False
 
     # Aggregation short-circuit query
-    j4 = client.post("/query", json={"question": EXAMPLES[4]["question"]}).json()
+    j4 = client.post("/query", json={"question": EXAMPLES[3]["question"]}).json()
     pt4 = j4["pipeline_trace"]
     assert pt4["flow_pattern"]["code"] == "AGGREGATION_SHORT_CIRCUIT"
     assert pt4["floor_short_circuit"]["triggered"] is True
 
-    # Refusal short-circuit query (unverified subject Gemini 1.5 Pro)
+    # Refusal short-circuit query (unverified subject Llama 4 Maverick)
     j5 = client.post("/query", json={"question": EXAMPLES[5]["question"]}).json()
     assert j5["refused"] is True and j5["unverified_subjects"]
     pt5 = j5["pipeline_trace"]
@@ -389,3 +391,64 @@ def test_query_response_pipeline_trace_and_refusal_rungs(full_svc, tmp_path) -> 
     mini = tmp_path / "mini.yaml"
     mini.write_text("papers: []\npillars: []\n", encoding="utf-8")
     assert load_research_corpus(mini)["title"] == "Research Corpus"
+
+
+def test_funnel_trace_eliminates_redundant_vector_queries(full_svc, monkeypatch) -> None:
+    from src.config import settings
+
+    v = full_svc.corpus.vectors
+    legacy_calls = {"dense": 0, "bm25": 0, "rrf": 0}
+    orig_dense, orig_bm25, orig_rrf = v.search_dense, v.search_lexical_bm25, v.search_hybrid_rrf
+
+    def count_dense(*a, **kw):
+        legacy_calls["dense"] += 1
+        return orig_dense(*a, **kw)
+
+    def count_bm25(*a, **kw):
+        legacy_calls["bm25"] += 1
+        return orig_bm25(*a, **kw)
+
+    def count_rrf(*a, **kw):
+        legacy_calls["rrf"] += 1
+        return orig_rrf(*a, **kw)
+
+    monkeypatch.setattr(v, "search_dense", count_dense)
+    monkeypatch.setattr(v, "search_lexical_bm25", count_bm25)
+    monkeypatch.setattr(v, "search_hybrid_rrf", count_rrf)
+
+    resp = full_svc.query(QueryRequest(question=EXAMPLES[4]["question"]))
+    assert legacy_calls == {"dense": 0, "bm25": 0, "rrf": 0}
+
+    q = resp.funnel_trace.query
+    monkeypatch.undo()
+    assert [c.chunk_id for c in resp.funnel_trace.dense_top_k] == [c.chunk_id for c in v.search_dense(q, top_k=3)]
+    assert [c.chunk_id for c in resp.funnel_trace.bm25_top_k] == [c.chunk_id for c in v.search_lexical_bm25(q, top_k=3)]
+    assert [c.chunk_id for c in resp.funnel_trace.rrf_top_k] == [c.chunk_id for c in v.search_hybrid_rrf(q, top_k=3)]
+
+
+def test_pgvector_hybrid_trace_matches_legacy_queries() -> None:
+    import psycopg
+    from src.config import settings
+    from src.stores.pgvector_store import PgVectorStore
+
+    try:
+        conn = psycopg.connect(settings.postgres_dsn, connect_timeout=3)
+    except Exception as exc:
+        pytest.skip(f"Live Postgres unreachable: {exc}")
+
+    with conn:
+        pg = PgVectorStore(connection=conn)
+        if pg.count() == 0:
+            pytest.skip("Empty chunks table")
+        q = "How does Multi-head Latent Attention compress KV cache with W^{DKV}?"
+        qvec = pg.embedder.embed_query(q)
+        cands, trace = pg.search_hybrid_rrf_with_trace(q, top_k=15, stage_k=3, pool_k=20)
+        legacy_dense = pg._to_rows(pg._run(pg.dense_statements(qvec, 3, 80, None), fetch=True), "dense")
+        legacy_bm25 = pg._to_rows(pg._run([pg.lexical_statement(q, 3, None)], fetch=True), "bm25")
+        legacy_cands = pg._to_rows(pg._run(pg.hybrid_statements(q, qvec, 15, 60, 80, None), fetch=True), "hybrid_rrf")
+
+    assert [c.chunk_id for c in cands] == [c.chunk_id for c in legacy_cands]
+    assert [c.chunk_id for c in trace.dense_top_k] == [c.chunk_id for c in legacy_dense]
+    assert [c.chunk_id for c in trace.bm25_top_k] == [c.chunk_id for c in legacy_bm25]
+    assert [c.chunk_id for c in trace.rrf_top_k] == [c.chunk_id for c in legacy_cands[:3]]
+    assert len(trace.rrf_rank_by_chunk) == 20

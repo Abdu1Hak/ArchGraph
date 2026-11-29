@@ -62,6 +62,27 @@ def test_validator_rule3_unresolvable_id() -> None:
     assert not v.valid and v.unresolved_ids == [A]
 
 
+def test_validator_grouped_multi_id_brackets() -> None:
+    allowed = [A, B]
+    comma_v = validate_citations(f"MHA evolved toward lower KV cache [{A}, {B}].", allowed)
+    assert comma_v.valid and comma_v.cited_ids == [A, B]
+    semi_v = validate_citations(f"MHA evolved toward lower KV cache [{A}; {B}].", allowed)
+    assert semi_v.valid and semi_v.cited_ids == [A, B]
+    bad_v = validate_citations(f"MHA evolved toward lower KV cache [{A}, fake::s01::c00].", allowed)
+    assert not bad_v.valid and bad_v.invented_ids == ["fake::s01::c00"] and bad_v.cited_ids == [A, "fake::s01::c00"]
+    assert split_units(f"Lead in claim here.\n[{A}, {B}]") == [f"Lead in claim here. [{A}] [{B}]"]
+
+    svc = RagService.offline()
+    r = svc.engine.retrieve(COMPOUND)
+    a = GroundedAnswerSynthesizer(
+        _Gen([f"GQA and MLA reduce KV cache overhead [{A}, {B}]."]),
+        svc.corpus.vectors,
+    ).synthesize(COMPOUND, r)
+    assert a.final_validation and a.final_validation.valid
+    assert f"[{A}] [{B}]" in a.answer
+    assert {c.chunk_id for c in a.citations} >= {A, B}
+
+
 def test_merge_and_rank_bounded_tiebreaker() -> None:
     def rc(cid, s):
         return RetrievedChunk(cid, "p", "P", 2024, "x", "s", "t", "t", "h", (), s)

@@ -587,3 +587,43 @@ def test_pipeline_trace_covers_all_six_flow_patterns(corpus, tmp_path) -> None:
 
     r6b = eng.retrieve("Write me a recipe for chocolate cake.")
     assert r6b.pipeline_trace["flow_pattern"]["id"] == 6 and r6b.pipeline_trace["routing"]["refused_at"] == "router_llm"
+
+
+def test_diverse_path_selection_respects_relevance_floor(corpus, tmp_path) -> None:
+    from src.retrieval.cypher_templates import TemplateResult
+
+    def hop(s, sname, rel, t, tname, cid, q):
+        return {
+            "source": s, "source_name": sname, "relation_type": rel,
+            "target": t, "target_name": tname, "source_chunk_ids": [cid], "evidence_quotes": [q],
+        }
+
+    # Three relevant attention paths plus one completely off-topic AWQ path whose node happens
+    # to appear in resolved_entity_ids as noisy context; relevance floor must keep AWQ out of top 3.
+    paths = [
+        [hop(MHA, "Multi-Head Attention", "EXTENDS", GQA, "Grouped-Query Attention", "c1", "Multi-Head Attention scaling factor")],
+        [hop(MHA, "Multi-Head Attention", "REQUIRES", "arch_component::scaled_dot_product_attention", "Scaled Dot-Product Attention", "c2", "Scaled Dot-Product Attention scaling factor")],
+        [hop("paper::vaswani", "Attention Is All You Need", "INTRODUCES", MHA, "Multi-Head Attention", "c3", "Attention Is All You Need attention scaling")],
+        [hop("inference_technique::awq", "AWQ", "MODIFIES_HYPERPARAMETER", "hyperparam_metric::scale_factor", "scale factor", "c4", "unrelated quantization calibration bitwidth")],
+    ]
+    eng = GraphVectorEngine(
+        QueryRouter(corpus.resolver, corpus.graph, corpus.vectors, telemetry_path=tmp_path / "floor.jsonl"),
+        enable_diverse_path_selection=True,
+    )
+    tr = TemplateResult(T.T6_DYNAMIC_SUBGRAPH_FALLBACK, {}, list(paths))
+    eng._rank_paths(
+        tr,
+        "What scaling factor does Scaled Dot-Product Attention use in Multi-Head Attention?",
+        resolved_entity_ids=[MHA, "arch_component::scaled_dot_product_attention", "inference_technique::awq"],
+    )
+    top3_sources = {h["source"] for p in tr.paths[:3] for h in p}
+    assert "inference_technique::awq" not in top3_sources
+
+
+def test_subject_gate_ignores_bitwidth_suffixes_like_awq_4bit() -> None:
+    from src.retrieval.subject_gate import extract_subject_names
+
+    assert extract_subject_names("Connect PagedAttention, AWQ 4-bit weight quantization, and RadixAttention") == []
+    assert extract_subject_names("Compare AWQ 4-bit vs Int 8-bit quantization") == []
+    assert extract_subject_names("What context does Gemini 2.5 Pro use?") == ["Gemini 2.5", "Gemini"]
+    assert extract_subject_names("How many parameters does GPT-4 have?") == ["GPT 4"]

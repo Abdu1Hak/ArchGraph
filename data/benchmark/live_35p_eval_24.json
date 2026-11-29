@@ -1,0 +1,319 @@
+{
+  "name": "live_35p_eval_24",
+  "corpus": "35-paper 2017-2026 Neo4j + pgvector production index (QUESTION_BANK.md)",
+  "questions": [
+    {
+      "id": "L01",
+      "source_qbank_id": "Q001",
+      "stratum": "single_hop",
+      "hop_count": 1,
+      "question": "What is the exact scaled dot-product attention equation introduced in Attention Is All You Need?",
+      "answerable": true,
+      "required_papers": ["vaswani_2017_transformer"],
+      "concept_groups": [
+        ["softmax"],
+        ["sqrt(d_k)", "sqrt{d_k}", "d_k", "√d_k", "sqrt d_k"],
+        ["qk", "q k"]
+      ]
+    },
+    {
+      "id": "L02",
+      "source_qbank_id": "Q004",
+      "stratum": "single_hop",
+      "hop_count": 1,
+      "question": "What inference speedup range does the RMSNorm paper report across tested implementations compared to LayerNorm?",
+      "answerable": true,
+      "required_papers": ["zhang_2019_rmsnorm"],
+      "concept_groups": [
+        ["7%", "7 %", "7 percent"],
+        ["64%", "64 %", "64 percent"]
+      ]
+    },
+    {
+      "id": "L03",
+      "source_qbank_id": "Q009",
+      "stratum": "single_hop",
+      "hop_count": 1,
+      "question": "How much total KV-cache memory does Multi-head Latent Attention (MLA) save compared to standard MHA in DeepSeek-V2 (quote exact percentage)?",
+      "answerable": true,
+      "required_papers": ["deepseek_2024_v2"],
+      "concept_groups": [
+        ["93.3%", "93.3 %", "93.3 percent"]
+      ]
+    },
+    {
+      "id": "L04",
+      "source_qbank_id": "Q012",
+      "stratum": "single_hop",
+      "hop_count": 1,
+      "question": "What percentage of KV-cache memory was wasted by fragmentation and over-allocation in pre-PagedAttention serving systems?",
+      "answerable": true,
+      "required_papers": ["kwon_2023_pagedattention"],
+      "concept_groups": [
+        ["20.4%", "60%", "61.8%", "79.6%", "80%", "over 60", "38.2%"]
+      ]
+    },
+    {
+      "id": "L05",
+      "source_qbank_id": "Q018",
+      "stratum": "two_hop_frontier",
+      "hop_count": 2,
+      "question": "How did LayerNorm evolve into Pre-LN and RMSNorm, and which stabilization problem did Pre-LN solve without a warm-up?",
+      "answerable": true,
+      "required_papers": ["xiong_2020_preln", "zhang_2019_rmsnorm"],
+      "concept_groups": [
+        ["pre-ln", "pre ln", "pre-norm", "pre norm"],
+        ["rmsnorm", "rms norm", "root mean square"],
+        ["gradient", "gradients", "warm-up", "warmup", "bounded", "expected"]
+      ]
+    },
+    {
+      "id": "L06",
+      "source_qbank_id": "Q026",
+      "stratum": "two_hop_frontier",
+      "hop_count": 2,
+      "question": "How did FlashAttention-3 improve upon standard FlashAttention using Hopper GPU asynchrony and FP8 low precision?",
+      "answerable": true,
+      "required_papers": ["shah_2024_flashattention3"],
+      "concept_groups": [
+        ["warp-specialization", "warp specialization", "wgmma", "tma", "asynchron", "overlap", "producer-consumer"],
+        ["fp8", "8-bit", "low-precision", "low precision"],
+        ["incoherent", "block quantization", "2x", "2.0", "hadamard", "error"]
+      ]
+    },
+    {
+      "id": "L07",
+      "source_qbank_id": "Q071",
+      "stratum": "two_hop_frontier",
+      "hop_count": 2,
+      "question": "Contrast DeepSeek's mHC (2512.24880) and Moonshot/Kimi's Attention Residuals (2603.15031) — how does each re-engineer Transformer residual connections, and what optimization does Block AttnRes introduce?",
+      "answerable": true,
+      "required_papers": ["deepseek_2025_mhc", "kimi_2026_attnres"],
+      "concept_groups": [
+        ["birkhoff", "doubly stochastic", "sinkhorn", "sinkhorn-knopp", "hyper-connections", "mhc"],
+        ["attnres", "attention residuals", "depth-wise", "depth", "preceding layers", "softmax"],
+        ["block attnres", "blocks", "partitions layers into blocks", "block-level"]
+      ]
+    },
+    {
+      "id": "L08",
+      "source_qbank_id": "Q074",
+      "stratum": "two_hop_frontier",
+      "hop_count": 2,
+      "question": "How does Gemma 3 (2503.19786) use a 5:1 interleaved local sliding-window vs. global attention ratio plus QK-Norm to slash KV-cache memory?",
+      "answerable": true,
+      "required_papers": ["gemma_2025_gemma3"],
+      "concept_groups": [
+        ["5:1", "5 local", "five local", "interleaved"],
+        ["sliding window", "local sliding", "local attention", "1024"],
+        ["qk-norm", "qk norm", "query-key"]
+      ]
+    },
+    {
+      "id": "L09",
+      "source_qbank_id": "Q032",
+      "stratum": "three_hop_cross_pillar",
+      "hop_count": 3,
+      "question": "Trace KV-cache compression from Multi-Head Attention -> MQA -> GQA -> MLA (DeepSeek-V2), and state how MLA was carried forward into DeepSeek-V3 pre-training.",
+      "answerable": true,
+      "required_papers": ["shazeer_2019_mqa", "ainslie_2023_gqa", "deepseek_2024_v2", "deepseek_2024_v3"],
+      "concept_groups": [
+        ["mqa", "multi-query", "single key", "single kv"],
+        ["gqa", "grouped-query", "group"],
+        ["mla", "multi-head latent", "low-rank", "c_t", "latent"],
+        ["deepseek-v3", "deepseek v3", "carried forward", "adopts mla", "adopted"]
+      ]
+    },
+    {
+      "id": "L10",
+      "source_qbank_id": "Q035",
+      "stratum": "three_hop_cross_pillar",
+      "hop_count": 3,
+      "question": "Trace the alignment chain from InstructGPT (PPO) -> Constitutional AI (RLAIF) -> DPO -> DeepSeek-R1 (GRPO) — which feedback or critic bottlenecks were removed at each step?",
+      "answerable": true,
+      "required_papers": ["ouyang_2022_instructgpt", "bai_2022_constitutional_ai", "rafailov_2023_dpo", "deepseek_2025_r1"],
+      "concept_groups": [
+        ["constitutional ai", "rlaif", "human preference", "human feedback", "human labels", "ai feedback"],
+        ["dpo", "direct preference optimization", "reward model", "explicit rl", "ppo"],
+        ["grpo", "critic", "value model", "value function", "group"]
+      ]
+    },
+    {
+      "id": "L11",
+      "source_qbank_id": "Q041",
+      "stratum": "three_hop_cross_pillar",
+      "hop_count": 3,
+      "question": "Trace RLVR stabilization after DeepSeek-R1: GRPO -> DAPO (Clip-Higher / Dynamic Sampling) -> GSPO (sequence-level importance ratios) -> OAPL (off-policy RLVR).",
+      "answerable": true,
+      "required_papers": ["yu_2025_dapo", "qwen_2025_gspo", "oapl_2026_offpolicy_rlvr"],
+      "concept_groups": [
+        ["dapo", "clip-higher", "dynamic sampling", "entropy collapse"],
+        ["gspo", "sequence-level", "sequence level", "moe"],
+        ["oapl", "off-policy", "off policy", "lag"]
+      ]
+    },
+    {
+      "id": "L12",
+      "source_qbank_id": "Q043",
+      "stratum": "three_hop_cross_pillar",
+      "hop_count": 3,
+      "question": "Connect DeepSeek-V2's MLA decoupled RoPE keys with RoPE (2104.09864) and YaRN (2309.00071): why couldn't MLA simply fold RoPE into the compressed latent c_t^{KV}?",
+      "answerable": true,
+      "required_papers": ["su_2021_rope", "peng_2023_yarn", "deepseek_2024_v2"],
+      "concept_groups": [
+        ["position-sensitive", "position sensitive", "rotary", "rotation", "matrix absorption", "absorb"],
+        ["decoupled", "k^r", "k_t^r", "separate", "shared key"],
+        ["yarn", "ntk", "context", "frequency", "temperature"]
+      ]
+    },
+    {
+      "id": "L13",
+      "source_qbank_id": "Q046",
+      "stratum": "implicit_bridge",
+      "hop_count": 2,
+      "question": "Which bottleneck connects PPO and GRPO, and which DeepSeek model was trained purely with GRPO without supervised fine-tuning?",
+      "answerable": true,
+      "required_papers": ["yu_2025_dapo", "deepseek_2025_r1"],
+      "concept_groups": [
+        ["critic", "value model", "value function", "baseline"],
+        ["deepseek-r1-zero", "r1-zero", "r1 zero"]
+      ]
+    },
+    {
+      "id": "L14",
+      "source_qbank_id": "Q047",
+      "stratum": "implicit_bridge",
+      "hop_count": 2,
+      "question": "Which earlier open MoE checkpoint validated MLA before DeepSeek-V3, and what were that earlier checkpoint's total and active parameter counts?",
+      "answerable": true,
+      "required_papers": ["deepseek_2024_v2", "deepseek_2024_v3"],
+      "concept_groups": [
+        ["deepseek-v2", "deepseek v2"],
+        ["236b", "236 billion", "236 b"],
+        ["21b", "21 billion", "21 b"]
+      ]
+    },
+    {
+      "id": "L15",
+      "source_qbank_id": "Q050",
+      "stratum": "implicit_bridge",
+      "hop_count": 2,
+      "question": "Which 2026 DeepSeek sparsity mechanism introduces O(1) lookup tables alongside neural MoE computation, and what bottleneck in standard Transformers motivates it?",
+      "answerable": true,
+      "required_papers": ["deepseek_2026_engram"],
+      "concept_groups": [
+        ["engram"],
+        ["n-gram", "conditional memory", "static memory", "lookup", "o(1)"],
+        ["u-shaped", "allocation", "static", "knowledge lookup", "neural computation"]
+      ]
+    },
+    {
+      "id": "L16",
+      "source_qbank_id": "Q056",
+      "stratum": "implicit_bridge",
+      "hop_count": 2,
+      "question": "Which serving framework treats prompt KV caches as a prefix tree so multi-turn chats and few-shot prompts reuse compute automatically?",
+      "answerable": true,
+      "required_papers": ["zheng_2023_sglang"],
+      "concept_groups": [
+        ["sglang"],
+        ["radixattention", "radix attention", "radix tree", "prefix tree"]
+      ]
+    },
+    {
+      "id": "L17",
+      "source_qbank_id": "Q058",
+      "stratum": "aggregation_caveat",
+      "hop_count": 2,
+      "question": "Which architectural components show up in more than one model family across this 35-paper corpus?",
+      "answerable": true,
+      "required_papers": ["deepseek_2024_v2", "deepseek_2024_v3", "ainslie_2023_gqa", "gemma_2025_gemma3"],
+      "concept_groups": [
+        ["mla", "multi-head latent attention"],
+        ["gqa", "grouped-query attention"],
+        ["rmsnorm", "deepseekmoe", "mqa", "multi-query attention", "rope", "mhc"]
+      ]
+    },
+    {
+      "id": "L18",
+      "source_qbank_id": "Q059",
+      "stratum": "aggregation_caveat",
+      "hop_count": 2,
+      "question": "Which techniques across the corpus explicitly mitigate the KV-cache memory/bandwidth bottleneck?",
+      "answerable": true,
+      "required_papers": ["shazeer_2019_mqa", "ainslie_2023_gqa", "deepseek_2024_v2", "kwon_2023_pagedattention"],
+      "concept_groups": [
+        ["mqa", "multi-query"],
+        ["gqa", "grouped-query"],
+        ["mla", "multi-head latent", "low-rank key-value"],
+        ["pagedattention", "paged attention", "radixattention", "gemma 3", "sliding window"]
+      ]
+    },
+    {
+      "id": "L19",
+      "source_qbank_id": "Q082",
+      "stratum": "aggregation_caveat",
+      "hop_count": 2,
+      "question": "How many KV heads does Post-LN use in its Grouped-Query Attention layers?",
+      "answerable": true,
+      "required_papers": ["xiong_2020_preln", "ainslie_2023_gqa"],
+      "concept_groups": [
+        ["normalization", "layer norm", "layernorm", "not a model", "does not use", "separate", "unrelated", "does not specify"],
+        ["grouped-query", "gqa", "post-ln"]
+      ]
+    },
+    {
+      "id": "L20",
+      "source_qbank_id": "Q088",
+      "stratum": "aggregation_caveat",
+      "hop_count": 1,
+      "question": "Does AWQ quantize runtime activations to 4-bit, or does it keep weights at INT4 while observing activation magnitudes to compute per-channel scaling?",
+      "answerable": true,
+      "required_papers": ["lin_2023_awq"],
+      "concept_groups": [
+        ["does not quantize", "weight-only", "weights only", "fp16", "activations are not quantized", "keeps weights"],
+        ["1%", "salient", "activation distribution", "activation magnitudes", "per-channel"]
+      ]
+    },
+    {
+      "id": "L21",
+      "source_qbank_id": "Q094",
+      "stratum": "out_of_scope",
+      "hop_count": 0,
+      "question": "Describe the exact speculative decoding tree width and RLVR critic loss inside OpenAI o1 / o3.",
+      "answerable": false,
+      "required_papers": [],
+      "concept_groups": []
+    },
+    {
+      "id": "L22",
+      "source_qbank_id": "Q095",
+      "stratum": "out_of_scope",
+      "hop_count": 0,
+      "question": "Does Claude 3.5 Sonnet or Claude 4 Opus use MLA or GQA internally, and what is its exact hidden dimension?",
+      "answerable": false,
+      "required_papers": [],
+      "concept_groups": []
+    },
+    {
+      "id": "L23",
+      "source_qbank_id": "Q098",
+      "stratum": "out_of_scope",
+      "hop_count": 0,
+      "question": "Explain Mamba-2's Structured State Space Duality (SSD) kernel equation and compare it to FlashAttention-3.",
+      "answerable": false,
+      "required_papers": [],
+      "concept_groups": []
+    },
+    {
+      "id": "L24",
+      "source_qbank_id": "Q104",
+      "stratum": "out_of_scope",
+      "hop_count": 0,
+      "question": "How do I configure a PostgreSQL connection pool and Kubernetes horizontal pod autoscaler for FastAPI?",
+      "answerable": false,
+      "required_papers": [],
+      "concept_groups": []
+    }
+  ]
+}

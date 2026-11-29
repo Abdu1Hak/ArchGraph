@@ -89,6 +89,17 @@ class RetrievedChunk:
     stage_scores: Dict[str, Any] = field(default_factory=dict)
 
 
+@dataclass
+class VectorStageTrace:
+    """Stage-1 retrieval lists (Dense, BM25, RRF fusion) captured alongside hybrid RRF."""
+
+    query: str
+    dense_top_k: List[RetrievedChunk] = field(default_factory=list)
+    bm25_top_k: List[RetrievedChunk] = field(default_factory=list)
+    rrf_top_k: List[RetrievedChunk] = field(default_factory=list)
+    rrf_rank_by_chunk: Dict[str, int] = field(default_factory=dict)
+
+
 def _row_from_chunk(c: DocumentChunk, entity_ids: Sequence[str]) -> RetrievedChunk:
     return RetrievedChunk(c.chunk_id, c.paper_id, c.paper_title, c.pub_year, c.pillar, c.section_path,
                           c.raw_text, c.context_prefixed_text, c.content_hash, tuple(sorted(set(entity_ids))))
@@ -126,6 +137,28 @@ class _VectorStoreBase:
                           filters: Any = None) -> List[RetrievedChunk]:
         raise NotImplementedError
 
+    def search_hybrid_rrf_with_trace(
+        self,
+        query_text: str,
+        top_k: int = 5,
+        stage_k: int = 3,
+        pool_k: int = 20,
+        rrf_k: int = DEFAULT_RRF_K,
+        ef_search: int = 80,
+        filters: Any = None,
+    ) -> Tuple[List[RetrievedChunk], VectorStageTrace]:
+        """Fallback implementation for custom test subclasses; native stores compute all stages in 1 pass."""
+        eff_pool_k = max(1, int(pool_k), int(top_k))
+        pool = self.search_hybrid_rrf(query_text, top_k=eff_pool_k, rrf_k=rrf_k, ef_search=ef_search, filters=filters)
+        trace = VectorStageTrace(
+            query=query_text,
+            dense_top_k=self.search_dense(query_text, top_k=stage_k, ef_search=ef_search, filters=filters),
+            bm25_top_k=self.search_lexical_bm25(query_text, top_k=stage_k, filters=filters),
+            rrf_top_k=pool[:stage_k],
+            rrf_rank_by_chunk={c.chunk_id: i for i, c in enumerate(pool, start=1)},
+        )
+        return pool[:top_k], trace
+
     def search_hybrid_reranked(
         self,
         query_text: str,
@@ -135,6 +168,7 @@ class _VectorStoreBase:
         ef_search: int = 80,
         filters: Any = None,
         reranker: Optional[CrossEncoderReranker] = None,
+        stage_trace: Optional[Dict[str, Any]] = None,
     ) -> List[RetrievedChunk]:
         """Stage 1: hybrid RRF top `candidate_k`. Stage 2: rerank (query, context_prefixed_text) pairs."""
         if candidate_k < top_k:
@@ -142,7 +176,19 @@ class _VectorStoreBase:
         reranker = reranker or getattr(self, "default_reranker", None) or TokenInteractionReranker()
         cap = getattr(reranker, "max_candidates", None)
         eff_candidate_k = min(candidate_k, max(top_k, int(cap))) if cap is not None else candidate_k
-        cands = self.search_hybrid_rrf(query_text, top_k=eff_candidate_k, rrf_k=rrf_k, ef_search=ef_search, filters=filters)
+        if stage_trace is not None:
+            cands, trace = self.search_hybrid_rrf_with_trace(
+                query_text,
+                top_k=eff_candidate_k,
+                stage_k=top_k,
+                pool_k=max(eff_candidate_k, 20),
+                rrf_k=rrf_k,
+                ef_search=ef_search,
+                filters=filters,
+            )
+            stage_trace["trace"] = trace
+        else:
+            cands = self.search_hybrid_rrf(query_text, top_k=eff_candidate_k, rrf_k=rrf_k, ef_search=ef_search, filters=filters)
         scores = reranker.score(query_text, [c.context_prefixed_text for c in cands])
         order = sorted(range(len(cands)), key=lambda i: (-scores[i], cands[i].rank))
         return [
@@ -257,6 +303,37 @@ class InMemoryVectorStore(_VectorStoreBase):
             for i, (cid, s, ranks) in enumerate(rrf_fuse([dense, lexical], rrf_k)[:top_k], start=1)
         ]
 
+    def search_hybrid_rrf_with_trace(
+        self,
+        query_text: str,
+        top_k: int = 5,
+        stage_k: int = 3,
+        pool_k: int = 20,
+        rrf_k: int = DEFAULT_RRF_K,
+        ef_search: int = 80,
+        filters: Any = None,
+    ) -> Tuple[List[RetrievedChunk], VectorStageTrace]:
+        _check_params(top_k, ef_search, rrf_k)
+        eff_stage_k = max(1, int(stage_k))
+        eff_pool_k = max(1, int(pool_k), int(top_k))
+        depth = max(int(top_k) * 4, eff_stage_k, 20)
+        dense_all = self._dense_ranked(query_text, filters)
+        lex_all = self._lexical_ranked(query_text, filters)
+        fused = rrf_fuse([[r.chunk_id for r, _ in dense_all[:depth]], [r.chunk_id for r, _ in lex_all[:depth]]], rrf_k)
+        rrf_pool = [
+            replace(self.rows[cid], score=s, rank=i, mode="hybrid_rrf",
+                    stage_scores={"dense_rank": ranks[0], "lexical_rank": ranks[1]})
+            for i, (cid, s, ranks) in enumerate(fused[:eff_pool_k], start=1)
+        ]
+        trace = VectorStageTrace(
+            query=query_text,
+            dense_top_k=self._emit(dense_all, eff_stage_k, "dense"),
+            bm25_top_k=self._emit(lex_all, eff_stage_k, "bm25"),
+            rrf_top_k=rrf_pool[:eff_stage_k],
+            rrf_rank_by_chunk={c.chunk_id: i for i, c in enumerate(rrf_pool, start=1)},
+        )
+        return rrf_pool[:top_k], trace
+
     def fetch_chunks_by_ids(self, chunk_ids: Sequence[str]) -> List[RetrievedChunk]:
         """Graph -> Text bridge: rows in the requested order; unknown ids are skipped."""
         return [self.rows[c] for c in dict.fromkeys(chunk_ids) if c in self.rows]
@@ -265,7 +342,7 @@ class InMemoryVectorStore(_VectorStoreBase):
         """Whole-token phrase lookup over all indexed chunk text (lower-case, hyphens/underscores as spaces)."""
         if self._norm_text is None or len(self._norm_text) != len(self.rows):
             self._norm_text = {cid: _norm_for_lookup(r.context_prefixed_text) for cid, r in self.rows.items()}
-        pat = re.compile(r"(?<![a-z0-9])" + re.escape(normalized_phrase) + r"(?![a-z0-9])")
+        pat = re.compile(r"(?<![a-z0-9])" + re.escape(normalized_phrase) + r"(?![a-z0-9]|\.[0-9])")
         return any(pat.search(t) for t in self._norm_text.values())
 
 
@@ -463,6 +540,60 @@ FROM fused f JOIN chunks c ON c.chunk_id = f.chunk_id
 ORDER BY f.score DESC, c.chunk_id LIMIT %(k)s"""
         return [(f"SET LOCAL hnsw.ef_search = {int(ef_search)}", None), (sql, params)]
 
+    def hybrid_trace_statements(
+        self,
+        query_text: str,
+        query_vec: np.ndarray,
+        top_k: int,
+        stage_k: int = 3,
+        pool_k: int = 20,
+        rrf_k: int = DEFAULT_RRF_K,
+        ef_search: int = 80,
+        filters: Any = None,
+    ) -> List[Tuple[str, Optional[Dict[str, Any]]]]:
+        """Single SQL CTE computing Dense, BM25, and RRF pool together to avoid 4 redundant queries."""
+        _check_params(top_k, ef_search, rrf_k)
+        eff_stage_k = max(1, int(stage_k))
+        eff_pool_k = max(1, int(pool_k), int(top_k))
+        depth = max(int(top_k) * 4, eff_stage_k, 20)
+        fsql, params = filter_sql(filters)
+        params.update({
+            "q": query_text,
+            "qvec": _vec_literal(query_vec),
+            "depth": depth,
+            "rrf_k": int(rrf_k),
+            "stage_k": eff_stage_k,
+            "pool_k": eff_pool_k,
+        })
+        sql = f"""
+WITH q AS (SELECT {_TSQUERY} AS tsq),
+dense AS (
+    SELECT chunk_id, (1.0 - dist) AS dense_score, row_number() OVER (ORDER BY dist, chunk_id) AS r FROM (
+        SELECT c.chunk_id, c.embedding <=> %(qvec)s::vector AS dist FROM chunks c
+        WHERE TRUE{fsql} ORDER BY dist LIMIT %(depth)s) d
+),
+lex AS (
+    SELECT chunk_id, rank_cd AS lexical_score, row_number() OVER (ORDER BY rank_cd DESC, chunk_id) AS r FROM (
+        SELECT c.chunk_id, ts_rank_cd(c.tsv, q.tsq) AS rank_cd FROM chunks c, q
+        WHERE c.tsv @@ q.tsq{fsql} ORDER BY rank_cd DESC LIMIT %(depth)s) l
+),
+fused AS (
+    SELECT coalesce(d.chunk_id, l.chunk_id) AS chunk_id,
+           coalesce(1.0 / (%(rrf_k)s + d.r), 0) + coalesce(1.0 / (%(rrf_k)s + l.r), 0) AS score,
+           d.r AS dense_rank, d.dense_score, l.r AS lexical_rank, l.lexical_score
+    FROM dense d FULL OUTER JOIN lex l ON d.chunk_id = l.chunk_id
+),
+ranked AS (
+    SELECT chunk_id, score, dense_rank, dense_score, lexical_rank, lexical_score,
+           row_number() OVER (ORDER BY score DESC, chunk_id) AS rrf_rank
+    FROM fused
+)
+SELECT {_SELECT_COLS}, r.score, r.dense_rank, r.dense_score, r.lexical_rank, r.lexical_score, r.rrf_rank
+FROM ranked r JOIN chunks c ON c.chunk_id = r.chunk_id
+WHERE r.rrf_rank <= %(pool_k)s OR r.dense_rank <= %(stage_k)s OR r.lexical_rank <= %(stage_k)s
+ORDER BY r.rrf_rank"""
+        return [(f"SET LOCAL hnsw.ef_search = {int(ef_search)}", None), (sql, params)]
+
     def search_dense(self, query_text: str, top_k: int = 5, ef_search: int = 80, filters: Any = None) -> List[RetrievedChunk]:
         stmts = self.dense_statements(self.embedder.embed_query(query_text), top_k, ef_search, filters)
         return self._to_rows(self._run(stmts, fetch=True), "dense")
@@ -475,9 +606,55 @@ ORDER BY f.score DESC, c.chunk_id LIMIT %(k)s"""
         stmts = self.hybrid_statements(query_text, self.embedder.embed_query(query_text), top_k, rrf_k, ef_search, filters)
         return self._to_rows(self._run(stmts, fetch=True), "hybrid_rrf")
 
+    def search_hybrid_rrf_with_trace(
+        self,
+        query_text: str,
+        top_k: int = 5,
+        stage_k: int = 3,
+        pool_k: int = 20,
+        rrf_k: int = DEFAULT_RRF_K,
+        ef_search: int = 80,
+        filters: Any = None,
+    ) -> Tuple[List[RetrievedChunk], VectorStageTrace]:
+        eff_stage_k = max(1, int(stage_k))
+        eff_pool_k = max(1, int(pool_k), int(top_k))
+        stmts = self.hybrid_trace_statements(
+            query_text,
+            self.embedder.embed_query(query_text),
+            top_k,
+            stage_k=eff_stage_k,
+            pool_k=eff_pool_k,
+            rrf_k=rrf_k,
+            ef_search=ef_search,
+            filters=filters,
+        )
+        rows = self._run(stmts, fetch=True)
+        base_chunks = self._to_rows(rows, "hybrid_rrf")
+        rrf_pool = [
+            replace(ch, rank=int(r["rrf_rank"]))
+            for ch, r in zip(base_chunks, rows)
+            if int(r["rrf_rank"]) <= eff_pool_k
+        ]
+        dense_rows = sorted(
+            [(int(r["dense_rank"]), float(r["dense_score"]), ch) for ch, r in zip(base_chunks, rows) if r.get("dense_rank") is not None],
+            key=lambda x: x[0],
+        )[:eff_stage_k]
+        lex_rows = sorted(
+            [(int(r["lexical_rank"]), float(r["lexical_score"]), ch) for ch, r in zip(base_chunks, rows) if r.get("lexical_rank") is not None],
+            key=lambda x: x[0],
+        )[:eff_stage_k]
+        trace = VectorStageTrace(
+            query=query_text,
+            dense_top_k=[replace(ch, score=sc, rank=i, mode="dense", stage_scores={}) for i, (_, sc, ch) in enumerate(dense_rows, start=1)],
+            bm25_top_k=[replace(ch, score=sc, rank=i, mode="bm25", stage_scores={}) for i, (_, sc, ch) in enumerate(lex_rows, start=1)],
+            rrf_top_k=rrf_pool[:eff_stage_k],
+            rrf_rank_by_chunk={c.chunk_id: i for i, c in enumerate(rrf_pool, start=1)},
+        )
+        return rrf_pool[:top_k], trace
+
     def text_exists(self, normalized_phrase: str) -> bool:
         """Whole-token phrase lookup over all indexed chunk text, done in SQL (value bound as a parameter)."""
-        pattern = "(^|[^a-z0-9])" + re.escape(normalized_phrase) + "([^a-z0-9]|$)"
+        pattern = "(^|[^a-z0-9])" + re.escape(normalized_phrase) + r"($|[^a-z0-9.]|\.(?![0-9]))"
         rows = self._run([("SELECT 1 AS hit FROM chunks WHERE regexp_replace(lower(context_prefixed_text), '[-_[:space:]]+', ' ', 'g') "
                            "~ %(pat)s LIMIT 1", {"pat": pattern})], fetch=True)
         return bool(rows)

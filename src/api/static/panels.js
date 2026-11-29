@@ -1,7 +1,24 @@
 // Answer card: recursive math/markdown renderer, grounded answer with citation pills, verbatim PDF excerpt card, telemetry footer.
 "use strict";
 
+const CHUNK_ID_PAT_SRC = "[A-Za-z0-9_.\\-]+::[A-Za-z0-9_.:\\-]+";
 const CITE_RE = /\[([A-Za-z0-9_.\-]+::[A-Za-z0-9_.:\-]+)\]/g;
+const SINGLE_ID_IN_GROUP_RE = /[A-Za-z0-9_.\-]+::[A-Za-z0-9_.:\-]+/g;
+const PADDED_SINGLE_CITE_RE = new RegExp(`\\[\\s*(${CHUNK_ID_PAT_SRC})\\s*\\]`, "g");
+const GROUPED_CITE_RE = new RegExp(
+  `\\[\\s*(${CHUNK_ID_PAT_SRC}(?:\\s*[,;]\\s*(?:and\\s+)?${CHUNK_ID_PAT_SRC})+)\\s*\\]`,
+  "gi"
+);
+function normalizeCitationBrackets(raw) {
+  const s = String(raw || "");
+  if (!s || !s.includes("::")) return s;
+  return s
+    .replace(GROUPED_CITE_RE, (_, inner) => {
+      const ids = inner.match(SINGLE_ID_IN_GROUP_RE) || [];
+      return ids.map((cid) => `[${cid}]`).join(" ");
+    })
+    .replace(PADDED_SINGLE_CITE_RE, "[$1]");
+}
 const gateClass = (s) => ({ PASS: "ok", REPAIRED_PASS: "ok", CROPPED: "warn", EXTRACTIVE_FALLBACK: "warn", ABSTAINED: "warn", REFUSED: "bad" }[s] || "warn");
 const gateLabel = (s) => ({ PASS: "✓ 100% Verified", REPAIRED_PASS: "✓ Verified after repair", CROPPED: "Cropped", EXTRACTIVE_FALLBACK: "Extractive fallback",
   ABSTAINED: "Abstained", REFUSED: "Refused", UNVALIDATED: "Unvalidated" }[s] || s || "-");
@@ -97,50 +114,154 @@ function makeProtector() {
   };
 }
 
-function replaceSupTags(text) {
+function mergeAdjacentSupTags(text) {
+  const adjRe = /<sup>([^<\n]{1,24})<\/sup><sup>([^<\n]{1,24})<\/sup>/gi;
+  const canMerge = (a, b) => {
+    for (const part of [a, b]) {
+      if (PROSE_WORDS_RE.test(part) || /[=<>∈≪≫≤≥\n]/.test(part)) return false;
+    }
+    const ca = a.replace(/[*_\s]+/g, "");
+    const cb = b.replace(/[*_\s]+/g, "");
+    if (!ca || !cb || ca.length + cb.length > 14) return false;
+    if (/\.[A-Za-z]/.test(a + b) || /^[)\]]/.test(ca)) return false;
+    if ("×,+-−′'".includes(ca[ca.length - 1])) return true;
+    return ca.length <= 6 && cb.length <= 6 && !a.trim().includes(" ") && !b.trim().includes(" ");
+  };
+  let out = text;
+  for (let pass = 0; pass < 3; pass++) {
+    const nxt = out.replace(adjRe, (full, a, b) => (canMerge(a, b) ? `<sup>${a}${b}</sup>` : full));
+    if (nxt === out) break;
+    out = nxt;
+  }
+  return out;
+}
+
+const SUP_LEADING_PEEL_RE = /^\s*(?:_([A-Za-z0-9\u0370-\u03ff\u2032*⊤]{1,4})_|([A-Z]{1,3}|[\u2032*⊤]))\s*([,;:]\s+.*|∈.*|\(≪.*)$/s;
+const VALID_COMPOUND_SUP_RE = /^(?:model|ff|attn|[A-Za-z0-9\u0370-\u03ff]{1,4})(?:[×,+\-\u2212′'*]{1,2}(?:model|ff|attn|[A-Za-z0-9\u0370-\u03ff′'*]{1,4}))*$/;
+const formatSupToken = (s) => (s.length === 1 && /^[A-Za-z0-9]$/.test(s) ? `^${s}` : `^{${s}}`);
+
+function replaceSupTags(rawText) {
+  const text = mergeAdjacentSupTags(rawText);
   return text.replace(/<sup>([\s\S]*?)<\/sup>/gi, (full, inner, offset) => {
-    const before = text.slice(Math.max(0, offset - 6), offset);
+    const before = text.slice(Math.max(0, offset - 9), offset);
     const after = text.slice(offset + full.length, offset + full.length + 6);
     const compact = inner.replace(/[*_\s]+/g, "");
     if (!compact) return before && after && /\w/.test(before.slice(-1)) && /\w/.test(after[0]) ? " " : "";
 
+    const loneMul = before.endsWith("*") && !before.endsWith("**");
+    const multiCharBold = before.endsWith("**") && !/\*\*_?[A-Za-z0-9\u0370-\u03ff]{1,3}_?\*\*$/.test(before);
     let hasValidBase = Boolean(
       before &&
       !/\s/.test(before.slice(-1)) &&
-      !/(?:=1|=0|<\/sup>|[\u2211\u220f(\[,;:=+\-*/])$/.test(before) &&
+      !loneMul &&
+      !multiCharBold &&
+      !/(?:=1|=0|<\/sup>|[\u2211\u220f(\[,;:=+\-/])$/.test(before) &&
       /[A-Za-z0-9)\]_*\u0370-\u03ff]$/.test(before)
     );
     if (/[.,]$/.test(before) && /^\d+$/.test(compact)) hasValidBase = true;
 
     const isProse =
       !hasValidBase ||
-      compact.length > 10 ||
+      compact.length > 12 ||
       PROSE_WORDS_RE.test(inner) ||
       inner.includes("=") ||
       inner.includes(". ") ||
       /[A-Za-z]\.[A-Za-z]/.test(inner) ||
-      /[<>]/.test(inner) ||
+      /[<>∈≪≫≤≥]/.test(inner) ||
       /^[()[\],.;:\u00b7\u00d7+\-\u2212]$/.test(compact) ||
-      (compact.includes("_") && compact.length > 4 && !/^_?[A-Za-z]{1,4}_?(?:model|ff|attn|DKV|KV)?$/.test(compact));
+      (inner.includes("_") && compact.length > 4 && !VALID_COMPOUND_SUP_RE.test(compact));
 
     if (isProse) {
+      if (hasValidBase) {
+        const peel = inner.match(SUP_LEADING_PEEL_RE);
+        if (peel) {
+          const tok = (peel[1] || peel[2] || "").replace(/_/g, "").trim();
+          const rest = peel[3];
+          if (tok && !PROSE_WORDS_RE.test(tok)) {
+            const restClean = rest.trim().replace(/([.,;:])(?=[A-Za-z])/g, "$1 ");
+            const supStr = formatSupToken(tok);
+            const sep = restClean.startsWith("∈") || restClean.startsWith("(") ? " " : "";
+            const padR = restClean.endsWith("∈") || (after && !/^[ \n\t.,;:!?)\]}<]/.test(after)) ? " " : "";
+            return `${supStr}${sep}${restClean}${padR}`;
+          }
+        }
+      }
       const unwrapped = inner.trim().replace(/([.,;:])(?=[A-Za-z])/g, "$1 ");
       const padL = before && !/[ \n\t([{]$/.test(before) && !before.endsWith("<sup>") ? " " : "";
       const padR = after && !/^[ \n\t.,;:!?)\]}<]/.test(after) ? " " : "";
       return `${padL}${unwrapped}${padR}`;
     }
 
-    const cleanSup = inner.replace(/_/g, "").replace(/\*\*/g, "").trim();
+    let cleanSup = inner.replace(/_/g, "").replace(/\*\*/g, "").trim();
     if (!cleanSup) return "";
     if (cleanSup === "√") return "√";
-    const outSup = cleanSup.length === 1 && /^[A-Za-z0-9]$/.test(cleanSup) ? `^${cleanSup}` : `^{${cleanSup}}`;
-    const padR = after && /^[A-Za-z]/.test(after[0]) && !cleanSup.endsWith("(") ? " " : "";
-    return `${outSup}${padR}`;
+    let trail = "";
+    while (cleanSup && (cleanSup.endsWith(")") || cleanSup.endsWith("]"))) {
+      const closeCh = cleanSup[cleanSup.length - 1];
+      const openCh = closeCh === ")" ? "(" : "[";
+      const closeCnt = cleanSup.split(closeCh).length - 1;
+      const openCnt = cleanSup.split(openCh).length - 1;
+      if (closeCnt > openCnt) {
+        trail = closeCh + trail;
+        cleanSup = cleanSup.slice(0, -1).trim();
+      } else {
+        break;
+      }
+    }
+    if (!cleanSup) return trail;
+    const outSup = formatSupToken(cleanSup);
+    const padR = after && /^[A-Za-z]/.test(after[0]) && !cleanSup.endsWith("(") && !trail ? " " : "";
+    return `${outSup}${trail}${padR}`;
   });
 }
 
+function stripPdfPageNumbers(text) {
+  if (!text || !/[A-Za-z]/.test(text)) return text;
+  const pageRe = /(?:^|\n\n)([1-9]\d{0,2})(?=\n\n|$)/;
+  const hdrRe = /^(?:Published as a conference paper at [A-Z]{2,12} \d{4}|RoFormer)\n\n/;
+  const isLowerCh = (c) => Boolean(c) && c === c.toLowerCase() && c !== c.toUpperCase();
+  const isAlphaCh = (c) => Boolean(c) && /[A-Za-z\u0370-\u03ff]/.test(c);
+  let out = text;
+  for (let pass = 0; pass < 6; pass++) {
+    const m = pageRe.exec(out);
+    if (!m || Number(m[1]) > 120) break;
+    let beforeS = out.slice(0, m.index).replace(/\s+$/, "");
+    let afterS = out.slice(m.index + m[0].length).replace(/^\n+/, "");
+    const hdr = afterS.match(hdrRe);
+    if (hdr) afterS = afterS.slice(hdr[0].length).replace(/^\n+/, "");
+    if (!beforeS) { out = afterS; continue; }
+    if (!afterS) { out = beforeS; continue; }
+    const lastNl = beforeS.lastIndexOf("\n");
+    const lastLine = (lastNl === -1 ? beforeS : beforeS.slice(lastNl + 1)).trimStart();
+    const prevCh = beforeS[beforeS.length - 1];
+    const nextCh = afterS[0];
+    let sep = "\n\n";
+    if (
+      beforeS.length >= 2 &&
+      isAlphaCh(beforeS[beforeS.length - 2]) &&
+      prevCh === "-" &&
+      isLowerCh(nextCh) &&
+      !lastLine.startsWith("#") &&
+      !lastLine.startsWith("|")
+    ) {
+      sep = "";
+      beforeS = beforeS.slice(0, -1);
+    } else if (
+      !".!?:;|)>\"'’”".includes(prevCh) &&
+      !lastLine.startsWith("#") &&
+      !lastLine.startsWith("|") &&
+      !lastLine.startsWith("- ") &&
+      (isLowerCh(nextCh) || (nextCh === "(" && !/^\(\d+\)/.test(afterS)))
+    ) {
+      sep = " ";
+    }
+    out = `${beforeS}${sep}${afterS}`;
+  }
+  return out;
+}
+
 function cleanDisplayText(raw) {
-  let s = String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  let s = normalizeCitationBrackets(String(raw || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n"));
   if (!s) return "";
 
   s = s.replace(/<_?\s*([A-Za-z0-9_.+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})\s*_?>/g, "<$1>");
@@ -244,12 +365,25 @@ function cleanDisplayText(raw) {
   s = s.replace(/([0-9)\]])\.(?=[A-Z][a-z])/g, "$1. ")
     .replace(/\(\s+([^()\n]{1,80}?)\s+\)/g, "($1)")
     .replace(/\(\s+([A-Za-z0-9\u0370-\u03ff|])/g, "($1")
-    .replace(/([A-Za-z0-9\u0370-\u03ff|])\s+\)/g, "$1)")
-    .replace(/([A-Za-z0-9)\]*_\u0370-\u03ff])\s+,/g, "$1,")
-    .replace(/([A-Za-z0-9)\]\u0370-\u03ff])\s+\.(?=\s|$)/g, "$1.")
+    .replace(/([A-Za-z0-9\u0370-\u03ff|}])\s+\)/g, "$1)")
+    .replace(/([A-Za-z0-9)\]*_\u0370-\u03ff}])\s+,/g, "$1,")
+    .replace(/([A-Za-z0-9)\]\u0370-\u03ff}])\s+\.(?=\s|$)/g, "$1.")
     .replace(/(\bxW|(?<![A-Za-z0-9_])W)\s+([12]|Q|K|V|O|q|k|v|o)\b/g, "$1_$2")
+    .replace(/(?<![A-Za-z0-9_])W\s*(DKV|DQ|UK|UV|UQ|QR|KR)(?![A-Za-z0-9_])/g, "W^{$1}")
     .replace(/(?<![A-Za-z0-9_])b\s+([12])\b/g, "b_$1")
     .replace(/(?<![A-Za-z0-9_])d\s+(model|ff|k|v|q|h|c)\b/g, "d_$1")
+    .replace(/(?<![A-Za-z0-9_])c\s+t(?:\s+KV|\^\{?KV\}?)(?![A-Za-z0-9_])/g, "c_t^{KV}")
+    .replace(/(?<![A-Za-z0-9_])c\s+t(?:\s+Q|\^\{?Q\}?)(?=\s*(?:[,;.)\]=\u2208]|$))/g, "c_t^Q")
+    .replace(/(?<![A-Za-z0-9_])([kvq])\s+C\s+t(?![A-Za-z0-9_])/g, "$1_t^C")
+    .replace(/(?<![A-Za-z0-9_])([qk])\s+t\s+R(?=\s*(?:[,;.)\]=\u2208]|$))/g, "$1_t^R")
+    .replace(/(?<![A-Za-z0-9_])([hqkvuo])\s+t(?=\s*(?:[,;.)\]=\u2208]|$))/g, "$1_t")
+    .replace(/(?<![A-Za-z0-9_])dhnh(?![A-Za-z0-9_])/g, "d_h n_h")
+    .replace(/(?<![A-Za-z0-9_])dcl(?![A-Za-z0-9_])/g, "d_c l")
+    .replace(/(?<![A-Za-z0-9_])dc(?![A-Za-z0-9_])/g, "d_c")
+    .replace(/(?<![A-Za-z0-9_])dh(?![A-Za-z0-9_])/g, "d_h")
+    .replace(/(?<![A-Za-z0-9_])nh(?![A-Za-z0-9_])/g, "n_h")
+    .replace(/\u2208\s*R(?=\^)/g, "∈ ℝ")
+    .replace(/([A-Za-z0-9_}\u0370-\u03ff\u2032])\s*\u00d7\s*([A-Za-z0-9_\u0370-\u03ff])/g, "$1 × $2")
     .replace(/(?<![A-Za-z0-9_])\u03c3\s*_?\s*2(?![0-9.])/g, "σ^2")
     .replace(/\\sigma\s*_?\s*2(?![0-9.])/g, "\\sigma^2")
     .replace(/(\([^()\n]{1,64}\))2(?![0-9A-Za-z])/g, "$1^2")
@@ -264,7 +398,10 @@ function cleanDisplayText(raw) {
     .replace(/((?:\u2211|\\sum)(?:_\{[^{}]+\}|\^\{[^{}]+\}|_[A-Za-z0-9]|\^[A-Za-z0-9]){1,2})(?=[A-Za-z\u0370-\u03ff(])/g, "$1 ");
 
   s = prot2.restore(s);
-  return s.replace(/[ \t]+\n/g, "\n").replace(/\n[ \t]+/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  s = stripPdfPageNumbers(
+    s.replace(/[ \t]+\n/g, "\n").replace(/\n[ \t]+/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n")
+  );
+  return s.replace(/\n{3,}/g, "\n\n").trim();
 }
 
 // ---------------------------------------------------------------------------
@@ -617,7 +754,7 @@ function citePill(id, opts = {}) {
 }
 
 const INLINE_TOKEN_RE = new RegExp([
-  "(\\[[A-Za-z0-9_.\\-]+::[A-Za-z0-9_.:\\-]+\\])",
+  `(\\[\\s*${CHUNK_ID_PAT_SRC}(?:\\s*[,;]\\s*(?:and\\s+)?${CHUNK_ID_PAT_SRC})*\\s*\\])`,
   "(\\${2}[\\s\\S]+?\\${2})",
   "(\\\\\\[[\\s\\S]+?\\\\\\])",
   "(\\$[^$\\n]+?\\$)",
@@ -642,8 +779,15 @@ function inline(text, opts = {}) {
     const tok = m[0];
     if (m.index > last) out.push(...renderMathTokens(src.slice(last, m.index).replace(/\*\*/g, ""), false));
     if (tok.startsWith("[") && tok.endsWith("]")) {
-      const cid = tok.slice(1, -1);
-      out.push(opts.citations === false ? tok : citePill(cid, opts));
+      if (opts.citations === false) {
+        out.push(tok);
+      } else {
+        const ids = tok.slice(1, -1).match(SINGLE_ID_IN_GROUP_RE) || [tok.slice(1, -1).trim()];
+        ids.forEach((cid, idx) => {
+          if (idx > 0) out.push(" ");
+          out.push(citePill(cid, opts));
+        });
+      }
     } else if (tok.startsWith("$$") || tok.startsWith("\\[")) {
       const expr = tok.slice(2, -2).trim();
       out.push(el("div", { class: "math-block" }, ...renderMathTokens(expr, true)));

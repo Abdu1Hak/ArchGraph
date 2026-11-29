@@ -39,7 +39,8 @@ from src.generation.synthesizer import (
     OfflineGroundedGeneratorLLM,
     clean_section_path,
 )
-from src.retrieval.router import GraphVectorEngine, QueryRouter, RetrievalResult, RouterUnavailableError, RouteType
+from src.retrieval.coreference import ConversationTurn, GeminiCoreferenceRewriter, resolve_follow_up
+from src.retrieval.router import GeminiRouterLLM, GraphVectorEngine, QueryRouter, RetrievalResult, RouterUnavailableError, RouteType
 from src.retrieval.subject_gate import unverified_subjects
 from src.stores.pgvector_store import RetrievedChunk
 
@@ -69,6 +70,7 @@ class QueryRequest(BaseModel):
     vector_top_k: int = Field(default=3, ge=1, le=20)
     mode: Optional[Literal["offline", "gemini", "live"]] = None  # None: the app's default service
     generation_model: Optional[str] = Field(default=None, pattern=_MODEL_NAME_RE)  # Gemini modes only
+    history: List[ConversationTurn] = Field(default_factory=list, max_length=6)
 
 
 class CitationOut(BaseModel):
@@ -136,6 +138,7 @@ class FunnelTrace(BaseModel):
 
 class QueryResponse(BaseModel):
     answer: str
+    resolved_question: Optional[str] = None
     refused: bool
     route: str
     query_intent: str
@@ -457,15 +460,27 @@ class RagService:
 
     def query(self, req: QueryRequest, mode: str = "") -> QueryResponse:
         synth = self.synthesizer_for(req)
-        # The UI traces re-run vector searches (possibly embedding queries), so they share the usage scope.
         with usage_scope() as meter:
             t0 = time.perf_counter()
-            result = self.engine.retrieve(req.question, graph_top_k=req.graph_top_k, vector_top_k=req.vector_top_k)
+            coref = None
+            effective_question = req.question
+            if req.history:
+                rewriter = GeminiCoreferenceRewriter() if isinstance(getattr(self.engine.router, "llm", None), GeminiRouterLLM) else None
+                coref = resolve_follow_up(
+                    req.question,
+                    req.history,
+                    resolver=self.corpus.resolver,
+                    rewriter=rewriter,
+                )
+                if coref.rewritten:
+                    effective_question = coref.resolved_question
+            result = self.engine.retrieve(effective_question, graph_top_k=req.graph_top_k, vector_top_k=req.vector_top_k)
             t1 = time.perf_counter()
-            g = synth.synthesize(req.question, result)
+            g = synth.synthesize(effective_question, result)
             t2 = time.perf_counter()
             ms = (t2 - t0) * 1000
-            graph_trace, funnel_trace = self.graph_trace(result), self.funnel_trace(req, result, g)
+            req_for_trace = req.model_copy(update={"question": effective_question}) if effective_question != req.question else req
+            graph_trace, funnel_trace = self.graph_trace(result), self.funnel_trace(req_for_trace, result, g)
         usage = self._usage(meter)
         if synth is not self.synthesizer and not usage.generator_requests:
             usage.generator_model = synth.generator.name
@@ -473,8 +488,8 @@ class RagService:
         links_by_paper = _paper_links_by_id()
         gate = citation_gate_status(g)
         unverified_list = list(getattr(d, "unverified_subjects", None) or ())
-        if g.refused and not unverified_list:
-            unverified_list = unverified_subjects(req.question, self.corpus.vectors)
+        if g.refused and not unverified_list and not getattr(d, "subject_gate_checked", False):
+            unverified_list = unverified_subjects(effective_question, self.corpus.vectors)
         resolved_entities = list(getattr(d, "resolved_entities", None) or ())
         if not resolved_entities and d.resolved_entity_ids:
             resolved_entities = [
@@ -489,6 +504,15 @@ class RagService:
                 for n in (self._node_meta(eid, "seed") for eid in d.resolved_entity_ids)
             ]
         ptrace = dict(getattr(result, "pipeline_trace", None) or {})
+        if coref and coref.rewritten:
+            ptrace["coreference"] = {
+                "rewritten": True,
+                "original_question": req.question,
+                "resolved_question": effective_question,
+                "reason": coref.reason,
+                "antecedent_entities": coref.antecedent_entities,
+                "latency_ms": round(coref.latency_ms, 3),
+            }
         ptrace["citation_gate"] = build_citation_gate_trace(g, d, base_gate=gate, unverified=unverified_list)
         if g.context is not None:
             vec_ids = {c.chunk_id for c in result.vector_chunks}
@@ -507,7 +531,9 @@ class RagService:
                 "label": "Refusal Short-Circuit",
             }
         return QueryResponse(
-            answer=g.answer, refused=g.refused, route=d.route.value, query_intent=d.query_intent.value,
+            answer=g.answer,
+            resolved_question=effective_question if (coref and coref.rewritten) else None,
+            refused=g.refused, route=d.route.value, query_intent=d.query_intent.value,
             confidence=d.confidence, fallback_triggered=d.fallback_triggered, graph_subquery=d.graph_subquery,
             vector_subquery=d.vector_subquery,
             cypher_template_id=d.cypher_template_id.value if d.cypher_template_id else None,
@@ -595,10 +621,16 @@ class RagService:
             return FunnelTrace()
         ft = FunnelTrace(reranked_vector_top_k=_summ(result.vector_chunks),
                          reranked_graph_supporting_top_k=_summ(result.supporting_chunks))
-        if True:  # the vector channel runs on every in-scope route
-            q, v, k = d.vector_subquery or req.question, self.corpus.vectors, req.vector_top_k
-            filters = d.metadata_filters or None
-            ft.query = q
+        q, v, k = d.vector_subquery or req.question, self.corpus.vectors, req.vector_top_k
+        filters = d.metadata_filters or None
+        ft.query = q
+        st = getattr(result, "vector_stage_trace", None)
+        if st is not None and st.query == q:
+            ft.dense_top_k = _summ(st.dense_top_k[:k])
+            ft.bm25_top_k = _summ(st.bm25_top_k[:k])
+            ft.rrf_top_k = _summ(st.rrf_top_k[:k])
+            ft.rrf_rank_by_chunk = dict(st.rrf_rank_by_chunk)
+        else:
             ft.dense_top_k = _summ(v.search_dense(q, top_k=k, filters=filters))
             ft.bm25_top_k = _summ(v.search_lexical_bm25(q, top_k=k, filters=filters))
             ft.rrf_top_k = _summ(v.search_hybrid_rrf(q, top_k=k, filters=filters))
@@ -730,21 +762,21 @@ MODES: Dict[str, str] = {
 }
 
 EXAMPLES: List[Dict[str, str]] = [
-    {"id": "norm-placement", "tag": "Pre-LN vs Post-LN", "label": "Post-LN -> Pre-LN -> Pre-RMSNorm",
+    {"id": "norm-placement", "tag": "Pattern 1/6 · Hybrid 1-Turn", "label": "Post-LN -> Pre-LN -> Pre-RMSNorm",
      "question": "How did the post-norm layer of Attention Is All You Need evolve into the pre-norm layer, "
                  "RMSNorm, and Pre-RMSNorm, and why did Post-LN need a learning-rate warm-up?"},
-    {"id": "critic-bridge", "tag": "Implicit Bridge", "label": "PPO -> Critic -> GRPO -> R1-Zero",
-     "question": "Which bottleneck connects PPO and GRPO, and which DeepSeek model was trained with GRPO "
-                 "without supervised fine-tuning?"},
-    {"id": "mha-gqa-mla", "tag": "3-Hop Lineage", "label": "MHA -> GQA -> MLA + W^{DKV}",
+    {"id": "mha-gqa-mla", "tag": "Pattern 2/6 · 2-Turn Gap Re-Flow", "label": "MHA -> GQA -> MLA + W^{DKV}",
      "question": "Trace the lineage of attention from Multi-Head Attention through GQA to MLA, and what does "
                  "the W^{DKV} projection compress?"},
-    {"id": "kv-cache", "tag": "Bottleneck Trace", "label": "KV-cache mitigations",
-     "question": "Which techniques mitigate the KV cache bottleneck?"},
-    {"id": "aggregation", "tag": "Aggregation", "label": "Components shared across model families",
+    {"id": "vector-seeded-t6", "tag": "Pattern 3/6 · Vector-Seeded T6", "label": "Prefix-tree KV caching & eviction",
+     "question": "How does keeping a tree of shared prompt openings work across conversations, and what "
+                 "eviction policy does it use?"},
+    {"id": "aggregation", "tag": "Pattern 4/6 · T5 Aggregation", "label": "Components shared across model families",
      "question": "Which architectural components show up in more than one model family in this corpus?"},
-    {"id": "refusal", "tag": "Refusal Gate", "label": "Unindexed subject (Gemini 1.5 Pro)",
-     "question": "What context length does Gemini 1.5 Pro support, and which attention variant does it use?"},
+    {"id": "vector-fast", "tag": "Pattern 5/6 · Vector-Only Fast", "label": "Scaled dot-product attention equation",
+     "question": "What is the exact scaled dot-product attention equation?"},
+    {"id": "refusal", "tag": "Pattern 6/6 · Refusal Gate", "label": "Unindexed model (Llama 4 Maverick)",
+     "question": "How many active experts does Llama 4 Maverick use?"},
 ]
 
 

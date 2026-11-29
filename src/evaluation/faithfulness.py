@@ -20,7 +20,7 @@ import math
 import re
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
-from src.generation.citation_validator import CITATION_RE, is_claim, split_units
+from src.generation.citation_validator import CITATION_RE, is_claim, normalize_citation_brackets, split_units
 from src.generation.synthesizer import is_abstention
 from src.retrieval.subject_gate import extract_subject_names, normalize_phrase
 
@@ -241,15 +241,16 @@ def _extract_chunk_texts(chunk_obj: Any) -> Tuple[str, str]:
 
 def _is_factual_claim(unit: str) -> bool:
     """True when `unit` asserts a factual statement rather than headings/boilerplate."""
-    body = CITATION_RE.sub("", unit).strip()
+    norm_unit = normalize_citation_brackets(unit)
+    body = CITATION_RE.sub("", norm_unit).strip()
     if not body or body.endswith(":") or body.startswith("#") or set(body) <= set("-=*|$` "):
         return False
-    if is_claim(unit):
+    if is_claim(norm_unit):
         return True
     alnum = _WORD_TOKEN_RE.findall(body)
     alpha = _ALPHA_WORD_RE.findall(body)
     has_quant_or_sym = bool(_NUM_RE.search(body) or _SYMBOL_RE.search(body))
-    if len(alnum) >= 3 and (has_quant_or_sym or (CITATION_RE.search(unit) and len(alpha) >= 2)):
+    if len(alnum) >= 3 and (has_quant_or_sym or (CITATION_RE.search(norm_unit) and len(alpha) >= 2)):
         return True
     return False
 
@@ -611,9 +612,11 @@ def evaluate_faithfulness(
             refused_or_abstained=True,
         )
 
-    normalized_answer = _DISPLAY_MATH_MULTILINE_RE.sub(
-        lambda m: "$$ " + " ".join(m.group(1).splitlines()) + " $$",
-        answer,
+    normalized_answer = normalize_citation_brackets(
+        _DISPLAY_MATH_MULTILINE_RE.sub(
+            lambda m: "$$ " + " ".join(m.group(1).splitlines()) + " $$",
+            answer,
+        )
     )
     units = split_units(normalized_answer)
 

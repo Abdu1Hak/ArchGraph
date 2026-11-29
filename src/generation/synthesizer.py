@@ -24,6 +24,7 @@ from src.generation.citation_validator import (
     build_repair_prompt,
     crop_invalid_sentences,
     extractive_fallback,
+    normalize_citation_brackets,
     validate_citations,
 )
 from src.generation.text_normalizer import (
@@ -47,7 +48,8 @@ REFUSAL_TEXT = ("I can only answer questions about the LLM architecture research
 GENERATION_SYSTEM_PROMPT = r"""You answer questions about LLM architecture research using ONLY the provided context.
 Rules:
 1. Every factual sentence or bullet must end with one or more citations in the form [chunk_id],
-   copied exactly from the context headers or graph facts. Never invent or alter an id.
+   copied exactly from the context headers or graph facts. For multiple citations, write separate
+   brackets like [chunk_a] [chunk_b] — never comma-separated [chunk_a, chunk_b]. Never invent or alter an id.
 2. If the context contains relevant partial evidence (for example, explaining how a model or paper in the corpus implements a mechanism, even if the context does not confirm a chronological superlative like 'which paper was the very first'), state what the retrieved evidence DOES show with [chunk_id] citations and explicitly note the caveat/limitation within that cited sentence.
 3. Only if nothing in the context is relevant to the topic of the question at all, reply: "The retrieved context does not contain enough evidence to answer this question."
 4. Preserve exact numerical values and mathematical meaning from the passages, writing equations cleanly (fixing broken PDF/OCR spacing like FFN( x ) = max(0 , xW 1 + b 1) W 2 + b 2 into FFN(x) = max(0, xW_1 + b_1)W_2 + b_2) and never copying extraction artifacts (<!-- Start of picture text -->, <br>, <u>, <sup>, <sub>, \ufffd, _d_ model, glued underscores like _vk_and_σ_2=, or stray asterisks **).
@@ -64,7 +66,8 @@ clean_passage_for_prompt = clean_passage_text
 
 def is_abstention(answer: str) -> bool:
     """An answer that declines without making any cited claim (exact INSUFFICIENT_TEXT or equivalent)."""
-    return bool(answer.strip()) and not CITATION_RE.search(answer) and bool(_ABSTAIN_RE.search(answer))
+    norm = normalize_citation_brackets(answer)
+    return bool(norm.strip()) and not CITATION_RE.search(norm) and bool(_ABSTAIN_RE.search(norm))
 
 
 @dataclass
@@ -370,11 +373,11 @@ class GroundedAnswerSynthesizer:
         if result.decision.route == RouteType.OUT_OF_SCOPE:
             gate = [r for r in result.decision.fallback_reasons if r.startswith("subject not in indexed corpus")]
             return GroundedAnswer(answer=refusal_for(result.decision.unverified_subjects) if gate else REFUSAL_TEXT, refused=True)
-        # Subject-entity verification gate (all systems): refuse questions about a named model/system the
-        # indexed corpus does not contain, instead of answering from related-but-wrong chunks.
-        missing = unverified_subjects(question, self.vectors)
-        if missing:
-            return GroundedAnswer(answer=refusal_for(missing), refused=True)
+        # Subject-entity verification gate (offline/no-router baselines; skipped when router already verified subjects).
+        if not getattr(result.decision, "subject_gate_checked", False):
+            missing = unverified_subjects(question, self.vectors)
+            if missing:
+                return GroundedAnswer(answer=refusal_for(missing), refused=True)
 
         ctx = assemble_context(question, result, max_passages=self.max_passages)
         out = GroundedAnswer(answer="", refused=False, context=ctx, verbalized_graph_facts=[f.text for f in ctx.facts])

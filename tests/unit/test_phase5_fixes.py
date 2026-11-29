@@ -10,8 +10,8 @@ from src.evaluation.benchmark_runner import load_questions
 from src.generation.synthesizer import GroundedAnswerSynthesizer, OfflineGroundedGeneratorLLM, question_clauses
 from src.ingestion.offline_demo import build_offline_corpus
 from src.retrieval.cypher_templates import CypherTemplateCatalog, CypherTemplateId as T
-from src.retrieval.router import GraphVectorEngine, QueryRouter, RouteType as R
-from src.retrieval.subject_gate import extract_subject_names, unverified_subjects
+from src.retrieval.router import GraphVectorEngine, QueryIntent, QueryRouter, RouterLLMOutput, RouteType as R
+from src.retrieval.subject_gate import extract_subject_names, unverified_mentioned_models, unverified_subjects
 
 HELDOUT = Path(__file__).resolve().parents[2] / "data" / "benchmark" / "phase5_heldout_questions.json"
 
@@ -160,6 +160,144 @@ def test_pgvector_text_exists_binds_pattern() -> None:
     assert PgVectorStore(connection=Conn()).text_exists(evil) is False
     sql, params = log[0]
     assert evil not in sql and "%(pat)s" in sql and r"drop\ table" in params["pat"]
+
+
+def test_subject_gate_extracts_extended_external_models(corpus) -> None:
+    assert extract_subject_names("How does GPT-4o handle multimodal tokens?") == ["GPT 4o"]
+    assert extract_subject_names("Compare OpenAI o1 / o3 on AIME.") == ["OpenAI o1", "OpenAI o3"]
+    assert extract_subject_names("How does o3-mini compare to DeepSeek-R1?") == ["DeepSeek R1", "o3-mini"]
+    assert extract_subject_names("How many experts does a Switch Transformer layer send each token to?") == [
+        "Switch Transformer"
+    ]
+    assert extract_subject_names("Explain Mamba-2's SSD kernel.") == ["Mamba 2"]
+    assert extract_subject_names("How does Mamba use selective state spaces?") == ["Mamba"]
+    assert extract_subject_names("What is BERT-Large's masking probability?") == ["BERT-Large"]
+    assert extract_subject_names("How does Stable Diffusion 3 work?") == ["Stable Diffusion 3", "Stable Diffusion"]
+    assert unverified_subjects(
+        "How many experts does a Switch Transformer layer send each token to?", corpus.vectors
+    ) == ["Switch Transformer"]
+
+
+def test_subject_gate_avoids_sentence_prefix_and_non_model_false_refusals() -> None:
+    assert extract_subject_names("In Gemma 3, are all layers local sliding-window attention?") == ["Gemma 3", "Gemma"]
+    assert extract_subject_names("Does Claude 3.5 Sonnet or Claude 4 Opus use MLA?") == [
+        "Claude 3.5",
+        "Claude 4",
+        "Claude",
+    ]
+    assert extract_subject_names("Explain Mamba-2 vs FlashAttention-3.") == ["Mamba 2", "FlashAttention 3"]
+    assert extract_subject_names("Compare Qwen 2.5 Max vs Llama 3.1 405B FP8 quantization.") == [
+        "Qwen 2.5",
+        "Llama 3.1",
+    ]
+    assert extract_subject_names("Compare Flash Attention 3 to Flash Attention 4.") == [
+        "FlashAttention 3",
+        "FlashAttention 4",
+    ]
+    assert (
+        extract_subject_names("Which papers in Pillars 1, 2, and 3 use FP8, BF16, INT4, or Top-1 routing on GB200/SM90?")
+        == []
+    )
+    assert extract_subject_names("Connect Pillar 3 and Pillar 5 across Table 2, Section 4, and WMT14.") == []
+
+
+def test_text_exists_respects_decimal_version_boundary() -> None:
+    from src.ingestion.chunker import DocumentChunk
+    from src.stores.pgvector_store import InMemoryVectorStore
+
+    store = InMemoryVectorStore()
+    text = "DeepSeek-V3.2 rivals Claude-4.5-Sonnet and GPT-4."
+    store.index_chunks([
+        DocumentChunk(
+            chunk_id="demo::s00::c00",
+            paper_id="demo",
+            paper_title="Demo",
+            pub_year=2025,
+            pillar="attention",
+            section_path="Intro",
+            section_index=0,
+            chunk_index=0,
+            raw_text=text,
+            context_prefixed_text=text,
+            content_hash="h0",
+            approx_token_count=12,
+        )
+    ])
+    assert store.text_exists("claude 4") is False
+    assert store.text_exists("claude 4.5") is True
+    assert store.text_exists("deepseek v3") is False
+    assert store.text_exists("deepseek v3.2") is True
+    assert store.text_exists("gpt 4") is True
+
+
+def test_llm_mentioned_models_gate_refuses_unseen_models_without_regex(corpus, tmp_path) -> None:
+    q = "How many active experts does Llama 4 Maverick use?"
+
+    class _StubRouter:
+        name = "stub-llm-router"
+
+        def classify(self, question: str, resolved_entities=()):
+            return RouterLLMOutput(
+                query_intent=QueryIntent.SINGLE_FACT_DEFINITION,
+                route=R.VECTOR_ONLY,
+                confidence=0.92,
+                standalone_query=question,
+                vector_subquery=question,
+                mentioned_models=["Llama 4 Maverick"],
+            )
+
+    eng = GraphVectorEngine(
+        QueryRouter(corpus.resolver, corpus.graph, corpus.vectors, llm=_StubRouter(), telemetry_path=tmp_path / "t1.jsonl")
+    )
+    d = eng.router.route(q)
+    assert d.route == R.OUT_OF_SCOPE
+    assert d.subject_gate_checked is True
+    assert d.subject_gate_source == "llm_mentioned_models"
+    assert d.unverified_subjects == ["Llama 4 Maverick"]
+    assert d.routing_trace["routing"]["refused_at"] == "subject_gate"
+    ans = GroundedAnswerSynthesizer(OfflineGroundedGeneratorLLM(), corpus.vectors).synthesize(q, eng.retrieve(q))
+    assert ans.refused is True and "Llama 4 Maverick" in ans.answer and not ans.citations
+
+
+def test_llm_mentioned_models_gate_skips_regex_and_guards_hallucinations(corpus, tmp_path) -> None:
+    q = "How does RoPE work in TurboX-99 experiments?"
+
+    class _EmptyModelsRouter:
+        name = "stub-llm-router"
+
+        def classify(self, question: str, resolved_entities=()):
+            return RouterLLMOutput(
+                query_intent=QueryIntent.SINGLE_FACT_DEFINITION,
+                route=R.VECTOR_ONLY,
+                confidence=0.95,
+                standalone_query=question,
+                vector_subquery=question,
+                mentioned_models=[],
+            )
+
+    eng = GraphVectorEngine(
+        QueryRouter(
+            corpus.resolver, corpus.graph, corpus.vectors, llm=_EmptyModelsRouter(), telemetry_path=tmp_path / "t2.jsonl"
+        )
+    )
+    d = eng.router.route(q)
+    assert d.route != R.OUT_OF_SCOPE
+    assert d.subject_gate_checked is True
+    assert d.subject_gate_source == "llm_mentioned_models"
+    ans = GroundedAnswerSynthesizer(OfflineGroundedGeneratorLLM(), corpus.vectors).synthesize(q, eng.retrieve(q))
+    assert ans.refused is False
+
+    # Case B: surface-grounding guard + org/generic filter + parameter-size suffix fallback
+    assert unverified_mentioned_models("How does DeepSeek-V3 train?", ["GPT-9"], corpus.vectors) == []
+    assert (
+        unverified_mentioned_models("How did OpenAI build the Transformer?", ["OpenAI", "Transformer"], corpus.vectors)
+        == []
+    )
+    assert unverified_mentioned_models("Why was Llama 3 8B over-trained?", ["Llama 3 8B"], corpus.vectors) == []
+    assert (
+        unverified_mentioned_models("Compare Phi-4 to DeepSeek-V3.", ["Phi-4", "DeepSeek-V3"], corpus.vectors)
+        == ["Phi-4"]
+    )
 
 
 # Live mode -----------------------------------------------------------------

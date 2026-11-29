@@ -161,7 +161,7 @@ body.is-corpus .corpus-view { display: block; animation: rise .28s ease both; }
 
 /* Question + answer card + multi-turn history */
 .history { max-width: 1100px; margin: 0 auto 10px; display: flex; flex-direction: column; gap: 14px; }
-.turn { max-width: 1100px; margin: 0 auto 18px; }
+.turn { width: 100%; max-width: 1100px; margin: 0 auto 18px; }
 .turn.archived { opacity: .9; }
 .turn.archived .answer-card { border-color: rgba(42, 47, 58, .75); }
 .q-row { display: flex; justify-content: flex-end; margin-bottom: 10px; }
