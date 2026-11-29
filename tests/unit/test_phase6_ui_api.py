@@ -141,7 +141,7 @@ def test_examples_and_ui_config(full_svc) -> None:
     assert len(ex) == 6 and {e["id"] for e in ex} == {
         "norm-placement", "mha-gqa-mla", "vector-seeded-t6", "aggregation", "vector-fast", "refusal",
     }
-    assert all(f"Pattern {i}/6" in ex[i - 1]["tag"] for i in range(1, 7))
+    assert [e["tag"] for e in ex] == ["Hybrid 1-Turn", "2-Turn Gap Re-Flow", "Vector-Seeded T6", "T5 Aggregation", "Vector-Only Fast", "Refusal Gate"]
     cfg = client.get("/ui-config").json()
     assert {m["id"] for m in cfg["modes"]} == {"offline", "gemini", "live"} and cfg["generation_models"]
     assert cfg["default_mode"] == "live" and cfg["default_generation_model"] == cfg["generation_models"][0]
@@ -340,7 +340,7 @@ def test_clean_section_and_passage_and_no_revisit_frames(full_svc) -> None:
 
     client = TestClient(create_app(full_svc))
     page = client.get("/")
-    assert page.status_code == 200 and "?v=12" in page.text
+    assert page.status_code == 200 and "?v=14" in page.text
     core_js = client.get("/static/core.js").text
     assert "Showing in frames below" not in core_js and "revisit-btn" not in core_js
 

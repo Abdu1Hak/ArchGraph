@@ -387,7 +387,7 @@ function normalizeTrace(j) {
   ];
   const nameCounts = buildNameCollisions(allEntities);
 
-  return { f, gt, u, gate, fallbacks, oos, fp, er, rt, vp, vs, ct, eb, ppr, fl, ps, gcf, eg, cm, cg, nameCounts, vecTop, graphTop, finalCtx };
+  return { f, gt, u, gate, pt, fallbacks, oos, fp, er, rt, vp, vs, ct, eb, ppr, fl, ps, gcf, eg, cm, cg, nameCounts, vecTop, graphTop, finalCtx };
 }
 
 function renderTemplateParams(j, ct, nameCounts) {
@@ -504,7 +504,7 @@ window.renderFlow = function (j) {
   syncFlowButtons();
   const isFull = Flow.view === "full";
   const T = normalizeTrace(j || {});
-  const { f, gt, u, gate, oos, fp, er, rt, vp, vs, ct, eb, ppr, fl, ps, gcf, eg, cm, cg, nameCounts, vecTop, graphTop, finalCtx } = T;
+  const { f, gt, u, gate, pt, oos, fp, er, rt, vp, vs, ct, eb, ppr, fl, ps, gcf, eg, cm, cg, nameCounts, vecTop, graphTop, finalCtx } = T;
   const gClass = typeof gateClass === "function" ? gateClass : _fallbackGateClass;
   const gLabel = typeof gateLabel === "function" ? gateLabel : _fallbackGateLabel;
 

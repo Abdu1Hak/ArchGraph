@@ -1,0 +1,84 @@
+{
+    "captured_at":  "2026-11-29T20:37:58+00:00",
+    "commit":  "c93e3a7",
+    "base_url":  "http://127.0.0.1:8000",
+    "viewport_width":  1440,
+    "device_scale_factor":  2.0,
+    "captures":  [
+                     {
+                         "qid":  "L21",
+                         "question":  "Describe the exact speculative decoding tree width and RLVR critic loss inside OpenAI o1 / o3.",
+                         "flow_pattern":  "Refusal Short-Circuit",
+                         "files":  [
+                                       "l21_answer.png",
+                                       "l21_graph.png",
+                                       "l21_flow.png",
+                                       "l21_response.json"
+                                   ]
+                     },
+                     {
+                         "qid":  "L05",
+                         "question":  "How did LayerNorm evolve into Pre-LN and RMSNorm, and which stabilization problem did Pre-LN solve without a warm-up?",
+                         "flow_pattern":  "Bounded 2-Turn Evidence-Gap Re-Flow",
+                         "files":  [
+                                       "l05_answer.png",
+                                       "l05_graph.png",
+                                       "l05_flow.png",
+                                       "l05_response.json"
+                                   ]
+                     },
+                     {
+                         "qid":  "L17",
+                         "question":  "Which architectural components show up in more than one model family across this 35-paper corpus?",
+                         "flow_pattern":  "T5 Aggregation (Short-Circuited)",
+                         "files":  [
+                                       "l17_answer.png",
+                                       "l17_graph.png",
+                                       "l17_flow.png",
+                                       "l17_response.json"
+                                   ]
+                     },
+                     {
+                         "qid":  "L10",
+                         "question":  "Trace the alignment chain from InstructGPT (PPO) -\u003e Constitutional AI (RLAIF) -\u003e DPO -\u003e DeepSeek-R1 (GRPO) — which feedback or critic bottlenecks were removed at each step?",
+                         "flow_pattern":  "Bounded 2-Turn Evidence-Gap Re-Flow",
+                         "files":  [
+                                       "l10_answer.png",
+                                       "l10_graph.png",
+                                       "l10_flow.png",
+                                       "l10_flow_1_query_router.png",
+                                       "l10_flow_2_lanes.png",
+                                       "l10_flow_3_gap_context.png",
+                                       "l10_flow_4_generator.png",
+                                       "l10_flow_full.png",
+                                       "l10_graph_full.png",
+                                       "l10_answer_cite.png",
+                                       "l10_response.json"
+                                   ],
+                         "selection":  "Best of 3 live captures (all GRAPH_ONLY, pattern 2/6). Router template varied: T1_COMPONENT_LINEAGE x2, T3_BOTTLENECK_SOLVERS x1. The T3 run was kept because its answer is the most complete. The benchmark run used T1 and passed strict.",
+                         "captured_at":  "2026-11-29T20:28:40+00:00"
+                     },
+                     {
+                         "qid":  "ex_norm_placement",
+                         "question":  "How did the post-norm layer of Attention Is All You Need evolve into the pre-norm layer, RMSNorm, and Pre-RMSNorm, and why did Post-LN need a learning-rate warm-up?",
+                         "flow_pattern":  "Full Hybrid Graph + Vector (1-Turn)",
+                         "files":  [
+                                       "ex_norm_placement_answer.png",
+                                       "ex_norm_placement_graph.png",
+                                       "ex_norm_placement_flow.png",
+                                       "ex_norm_placement_response.json"
+                                   ]
+                     },
+                     {
+                         "qid":  "ex_vector_fast",
+                         "question":  "What is the exact scaled dot-product attention equation?",
+                         "flow_pattern":  "Vector-Only Fast Path",
+                         "files":  [
+                                       "ex_vector_fast_answer.png",
+                                       "ex_vector_fast_graph.png",
+                                       "ex_vector_fast_flow.png",
+                                       "ex_vector_fast_response.json"
+                                   ]
+                     }
+                 ]
+}

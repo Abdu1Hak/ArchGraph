@@ -762,20 +762,20 @@ MODES: Dict[str, str] = {
 }
 
 EXAMPLES: List[Dict[str, str]] = [
-    {"id": "norm-placement", "tag": "Pattern 1/6 · Hybrid 1-Turn", "label": "Post-LN -> Pre-LN -> Pre-RMSNorm",
+    {"id": "norm-placement", "tag": "Hybrid 1-Turn", "label": "Post-LN -> Pre-LN -> Pre-RMSNorm",
      "question": "How did the post-norm layer of Attention Is All You Need evolve into the pre-norm layer, "
                  "RMSNorm, and Pre-RMSNorm, and why did Post-LN need a learning-rate warm-up?"},
-    {"id": "mha-gqa-mla", "tag": "Pattern 2/6 · 2-Turn Gap Re-Flow", "label": "MHA -> GQA -> MLA + W^{DKV}",
+    {"id": "mha-gqa-mla", "tag": "2-Turn Gap Re-Flow", "label": "MHA -> GQA -> MLA + W^{DKV}",
      "question": "Trace the lineage of attention from Multi-Head Attention through GQA to MLA, and what does "
                  "the W^{DKV} projection compress?"},
-    {"id": "vector-seeded-t6", "tag": "Pattern 3/6 · Vector-Seeded T6", "label": "Prefix-tree KV caching & eviction",
+    {"id": "vector-seeded-t6", "tag": "Vector-Seeded T6", "label": "Prefix-tree KV caching & eviction",
      "question": "How does keeping a tree of shared prompt openings work across conversations, and what "
                  "eviction policy does it use?"},
-    {"id": "aggregation", "tag": "Pattern 4/6 · T5 Aggregation", "label": "Components shared across model families",
+    {"id": "aggregation", "tag": "T5 Aggregation", "label": "Components shared across model families",
      "question": "Which architectural components show up in more than one model family in this corpus?"},
-    {"id": "vector-fast", "tag": "Pattern 5/6 · Vector-Only Fast", "label": "Scaled dot-product attention equation",
+    {"id": "vector-fast", "tag": "Vector-Only Fast", "label": "Scaled dot-product attention equation",
      "question": "What is the exact scaled dot-product attention equation?"},
-    {"id": "refusal", "tag": "Pattern 6/6 · Refusal Gate", "label": "Unindexed model (Llama 4 Maverick)",
+    {"id": "refusal", "tag": "Refusal Gate", "label": "Unindexed model (Llama 4 Maverick)",
      "question": "How many active experts does Llama 4 Maverick use?"},
 ]
 

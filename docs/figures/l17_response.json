@@ -1,0 +1,2726 @@
+{
+  "answer": "Based on the retrieved context and corpus aggregate facts, the following architectural components are adopted by multiple sources across the corpus:\n\n* **DeepSeekMoE** is adopted by 7 sources (including DeepSeek-V2, DeepSeek-V3, DeepSeek-V3.2, DeepSeek-V4, and DeepSeekMoE) [deepseek_2025_v32_dsa::s01::c00] [deepseek_2025_v32_dsa::s03::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s04::c00] [deepseek_2024_v2::s01::c00] [deepseek_2024_v2::s03::c03] [deepseek_2024_v2::s03::c04] [deepseek_2024_v2::s03::c01] [deepseek_2024_v2::s04::c00] [deepseek_2024_v3::s01::c00] [deepseek_2024_v3::s03::c01] [deepseek_2024_v3::s08::c00] [deepseek_2024_v3::s02::c00] [deepseek_2026_v4::s05::c00] [deepseek_2026_v4::s06::c00].\n* **Grouped-Query Attention (GQA)** is adopted by 4 sources (including FlashAttention-3, GQA, Gemma 3, and Scaling Laws Meet Model Architecture) [bian_2025_arch_scaling::s02::c00] [bian_2025_arch_scaling::s05::c01] [gemma_2025_gemma3::s03::c00] [ainslie_2023_gqa::s05::c00] [shah_2024_flashattention3::s07::c03].\n* **Multi-head Latent Attention (MLA)** is adopted by 4 sources (including DeepSeek-V2, DeepSeek-V3, and DeepSeekMoE) [deepseek_2024_v2::s01::c00] [deepseek_2024_v2::s03::c03] [deepseek_2024_v2::s03::c04] [deepseek_2024_v3::s01::c00] [deepseek_2024_v3::s03::c01] [deepseek_2024_v3::s08::c00] [deepseek_2025_v32_dsa::s03::c01] [deepseek_2024_v3::s02::c00].\n* **Multi-Query Attention (MQA)** is adopted by 3 sources (including DeepSeekMoE, FlashAttention-3, and GQA) [deepseek_2025_v32_dsa::s03::c01] [ainslie_2023_gqa::s05::c00] [shah_2024_flashattention3::s07::c03].\n* **RMSNorm** is adopted by 3 sources (including Attention Residuals, Gemma 3, and mHC) [deepseek_2025_mhc::s07::c00] [kimi_2026_attnres::s08::c00] [gemma_2025_gemma3::s03::c00].\n* **Causal self-attention mechanism** is adopted by 2 sources (associated with DeepSeek-V4) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s03::c04] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s05::c00].\n* **Heavily Compressed Attention** is adopted by 2 sources (associated with DeepSeek-V4) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s03::c04] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s05::c00].\n* **Manifold-Constrained Hyper-Connections** is adopted by 2 sources (including Engram and DeepSeek-V4) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s07::c00] [deepseek_2026_engram::s06::c01].\n* **Sparse Attention** is adopted by 2 sources (including DeepSeek-V3.2 and DeepSeek-V3.2-Exp) [deepseek_2025_v32_dsa::s05::c00] [deepseek_2025_v32_dsa::s07::c00].\n* **Transformer** is adopted by 2 sources (including DeepSeek-V4 and Scaling Laws for Neural Language Models) [deepseek_2026_v4::s05::c00] [kaplan_2020_scaling::s03::c00].\n* **Continued Pre-Training** is adopted by 2 sources (including Jamba and Llama-3.1) [gao_2024_prolong::s04::c00].\n* **Knowledge Distillation** is adopted by 2 sources (including Gemma 3) [gemma_2025_gemma3::s02::c01] [gemma_2025_gemma3::s08::c00].",
+  "resolved_question": null,
+  "refused": false,
+  "route": "GRAPH_ONLY",
+  "query_intent": "CORPUS_AGGREGATION",
+  "confidence": 0.95,
+  "fallback_triggered": false,
+  "graph_subquery": "MATCH (c:Component)<-[:ADOPTS_COMPONENT]-(m:Model)-[:BELONGS_TO]->(f:ModelFamily) WITH c, COLLECT(DISTINCT f) AS families WHERE SIZE(families) > 1 RETURN c, families",
+  "vector_subquery": "Which architectural components show up in more than one model family across this 35-paper corpus?",
+  "cypher_template_id": "T5_CORPUS_AGGREGATION",
+  "template_params": {
+    "relation_type": "ADOPTS_COMPONENT",
+    "category": null,
+    "min_year": null,
+    "anchor_entity_id": null,
+    "min_sources": 2
+  },
+  "verbalized_graph_facts": [
+    "Corpus aggregate: DeepSeekMoE is adopted by 7 sources (DeepSeek-V2, DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA), DeepSeek-V3, DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training), DeepSeek-V3.2, DeepSeek-V4, DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)) [deepseek_2025_v32_dsa::s01::c00] [deepseek_2025_v32_dsa::s03::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s04::c00] [deepseek_2024_v2::s01::c00] [deepseek_2024_v2::s03::c03] [deepseek_2024_v2::s03::c04] [deepseek_2024_v2::s03::c01] [deepseek_2024_v2::s04::c00] [deepseek_2024_v3::s01::c00] [deepseek_2024_v3::s03::c01] [deepseek_2024_v3::s08::c00] [deepseek_2024_v3::s02::c00] [deepseek_2026_v4::s05::c00] [deepseek_2026_v4::s06::c00].",
+    "Corpus aggregate: Grouped-Query Attention is adopted by 4 sources (FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision, GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints, Gemma 3, Scaling Laws Meet Model Architecture: Toward Inference-Efficient LLMs) [bian_2025_arch_scaling::s02::c00] [bian_2025_arch_scaling::s05::c01] [gemma_2025_gemma3::s03::c00] [ainslie_2023_gqa::s05::c00] [shah_2024_flashattention3::s07::c03].",
+    "Corpus aggregate: Multi-head Latent Attention is adopted by 4 sources (DeepSeek-V2, DeepSeek-V3, DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training), DeepSeekMoE) [deepseek_2024_v2::s01::c00] [deepseek_2024_v2::s03::c03] [deepseek_2024_v2::s03::c04] [deepseek_2024_v3::s01::c00] [deepseek_2024_v3::s03::c01] [deepseek_2024_v3::s08::c00] [deepseek_2025_v32_dsa::s03::c01] [deepseek_2024_v3::s02::c00].",
+    "Corpus aggregate: Multi-Query Attention is adopted by 3 sources (DeepSeekMoE, FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision, GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints) [deepseek_2025_v32_dsa::s03::c01] [ainslie_2023_gqa::s05::c00] [shah_2024_flashattention3::s07::c03].",
+    "Corpus aggregate: RMSNorm is adopted by 3 sources (Attention Residuals, Gemma 3, mHC: Manifold-Constrained Hyper-Connections) [deepseek_2025_mhc::s07::c00] [kimi_2026_attnres::s08::c00] [gemma_2025_gemma3::s03::c00].",
+    "Corpus aggregate: causal self-attention mechanism is adopted by 2 sources (DeepSeek-V4, DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s03::c04] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s05::c00].",
+    "Corpus aggregate: Heavily Compressed Attention is adopted by 2 sources (DeepSeek-V4, DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s03::c04] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s05::c00].",
+    "Corpus aggregate: Manifold-Constrained Hyper-Connections is adopted by 2 sources (Conditional Memory via Scalable Lookup: A New Axis of Sparsity for LLMs (Engram), DeepSeek-V4) [deepseek_2026_v4::s01::c00] [deepseek_2026_v4::s03::c02] [deepseek_2026_v4::s04::c00] [deepseek_2026_v4::s07::c00] [deepseek_2026_engram::s06::c01].",
+    "Corpus aggregate: Sparse Attention is adopted by 2 sources (DeepSeek-V3.2, DeepSeek-V3.2-Exp) [deepseek_2025_v32_dsa::s05::c00] [deepseek_2025_v32_dsa::s07::c00].",
+    "Corpus aggregate: Transformer is adopted by 2 sources (DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC), Scaling Laws for Neural Language Models) [deepseek_2026_v4::s05::c00] [kaplan_2020_scaling::s03::c00].",
+    "Corpus aggregate: Continued Pre-Training is adopted by 2 sources (Jamba, Llama-3.1) [gao_2024_prolong::s04::c00].",
+    "Corpus aggregate: Knowledge Distillation is adopted by 2 sources (Gemma 3, Gemma 3 Technical Report (Interleaved Local/Global Attention & QK-Norm)) [gemma_2025_gemma3::s02::c01] [gemma_2025_gemma3::s08::c00]."
+  ],
+  "citations": [
+    {
+      "chunk_id": "deepseek_2025_v32_dsa::s01::c00",
+      "paper_id": "deepseek_2025_v32_dsa",
+      "paper_title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+      "section_path": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models > Abstract",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance. The key technical breakthroughs of DeepSeek-V3.2 are as follows: **(1) DeepSeek Sparse Attention (DSA)** : We introduce DSA, an efficient attention mec",
+      "full_text": "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance. The key technical breakthroughs of DeepSeek-V3.2 are as follows: **(1) DeepSeek Sparse Attention (DSA)** : We introduce DSA, an efficient attention mechanism that substantially reduces computational complexity while preserving model performance in long-context scenarios. **(2) Scalable Reinforcement Learning Framework** : By implementing a robust reinforcement learning protocol and scaling post-training compute, DeepSeek-V3.2 performs comparably to GPT-5. Notably, our high-compute variant, DeepSeek-V3.2-Speciale, surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the International Olympiad in Informatics (IOI). **(3) Large-Scale Agentic Task Synthesis Pipeline** : To integrate reasoning into tool-use scenarios, we developed a novel synthesis pipeline that systematically generates training data at scale. This methodology facilitates scalable agentic post-training, yielding substantial improvements in generalization and instruction-following robustness within complex, interactive environments.",
+      "pub_year": 2025,
+      "arxiv_id": "2512.02556",
+      "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2025_v32_dsa::s03::c00",
+      "paper_id": "deepseek_2025_v32_dsa",
+      "paper_title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+      "section_path": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models > Abstract > 2. DeepSeek-V3.2 Architecture > 2.1. DeepSeek Sparse Attention",
+      "source_origin": "graph",
+      "score": 0.4034,
+      "text_snippet": "DeepSeek-V3.2 uses exactly the same architecture as DeepSeek-V3.2-Exp. Compared with DeepSeek-V3.1-Terminus, the last version of DeepSeek-V3.1, the only architectural modification of DeepSeek-V3.2 is the introduction of DeepSeek Sparse Attention (DSA) through continued training.\n",
+      "full_text": "DeepSeek-V3.2 uses exactly the same architecture as DeepSeek-V3.2-Exp. Compared with DeepSeek-V3.1-Terminus, the last version of DeepSeek-V3.1, the only architectural modification of DeepSeek-V3.2 is the introduction of DeepSeek Sparse Attention (DSA) through continued training.\n\n**Prototype of DSA.** The prototype of DSA primarily consists of two components: a lightning indexer and a fine-grained token selection mechanism.\n\nThe **lightning indexer** computes the index score It, s between the query token h_t ∈ ℝ^d and a preceding token h s ∈ ℝ^d, determining which tokens to be selected by the query token:\n\nH I\nIt, s = ∑ wt I, j · ReLU q t I, j · k s I, (1)\nj =1\n\nwhere H^I denotes the number of indexer heads; q t^I, j ∈ R dI and w t^I, j ∈ Rare derived from the query token h_t ; and k s^I ∈ R dI is derived from the preceding token h s. We choose ReLU as the activation function for throughput consideration. Given that the lightning indexer has a small number of heads and can be implemented in FP8, its computational efficiency is remarkable.\n\nGiven the index scores { It, s } for each query token h_t, our **fine-grained token selection mechanism** retrieves only the key-value entries { c s } corresponding to the top-k index scores. Then, the attention output u t is computed by applying the attention mechanism between the query token h t and the sparsely selected key-value entries { c s }:",
+      "pub_year": 2025,
+      "arxiv_id": "2512.02556",
+      "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s03::c02",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Compared with the DeepSeek-V3 architecture (DeepSeek-AI, 2024), DeepSeek-V4 series retain the DeepSeekMoE framework (Dai et al., 2024) and Multi-Token Prediction (MTP) strategy, while introducing several key innovations in architecture and optimization. To enhance longcontext eff",
+      "full_text": "Compared with the DeepSeek-V3 architecture (DeepSeek-AI, 2024), DeepSeek-V4 series retain the DeepSeekMoE framework (Dai et al., 2024) and Multi-Token Prediction (MTP) strategy, while introducing several key innovations in architecture and optimization. To enhance longcontext efficiency, we design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA). CSA compresses the KV caches along the sequence dimension and then performs DeepSeek Sparse Attention (DSA) (DeepSeekAI, 2025), whereas HCA applies more aggressive compression to the KV caches but keeps dense attention. To strengthen modeling capability, we incorporate Manifold-Constrained Hyper-Connections (m HC) (Xie et al., 2026) that upgrade conventional residual connections. Additionally, we introduce the Muon (Jordan et al., 2024; Liu et al., 2025) optimizer to the training of DeepSeek-V4 series, leading to faster convergence and improved training stability.",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s04::c00",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 1. Introduction > Summary of Core Evaluation Results",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "- **Knowledge** : In assessments of broad world knowledge, DeepSeek-V4-Pro-Max, the maximum reasoning effort mode of DeepSeek-V4-Pro, significantly outperforms leading opensource models on the SimpleQA (OpenAI, 2024d) and Chinese-SimpleQA (He et al., 2024) benchmarks. Regarding e",
+      "full_text": "- **Knowledge** : In assessments of broad world knowledge, DeepSeek-V4-Pro-Max, the maximum reasoning effort mode of DeepSeek-V4-Pro, significantly outperforms leading opensource models on the SimpleQA (OpenAI, 2024d) and Chinese-SimpleQA (He et al., 2024) benchmarks. Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts. DeepSeek-V4-Pro-Max has significantly closed the gap with the leading proprietary model, Gemini-3.1-Pro, despite still trailing it in these knowledge-based evaluations.\n\n- **Reasoning** : Through the expansion of reasoning tokens, DeepSeek-V4-Pro-Max demonstrates superior performance relative to GPT-5.2 and Gemini-3.0-Pro on standard reasoning benchmarks. Nevertheless, its performance falls marginally short of GPT-5.4 and Gemini3.1-Pro, suggesting a developmental trajectory that trails state-of-the-art frontier models by approximately 3 to 6 months. Furthermore, DeepSeek-V4-Flash-Max achieves comparable\n\nMTP Modules MTP Loss\nPrediction Head LM Loss\nTransformer Block × LL\nPost-Block Mixing\nDeepSeekMoE\nResidual Mixing\nPre-Block Mixing\nPost-Block Mixing\nCSA / HCA\nResidual Mixing\nPre-Block Mixing\nEmbedding\nInput Tokens\n\nFigure 2 | Overall architecture of DeepSeek-V4 series. We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers, DeepSeekMoE for feed-forward layers, and strengthen conventional residual connections with m HC.",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v2::s01::c00",
+      "paper_id": "deepseek_2024_v2",
+      "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+      "section_path": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model > Abstract",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We present DeepSeek-V2, a strong Mixture-of-Experts (MoE) language model characterized by economical training and efficient inference. It comprises 236B total parameters, of which 21B are activated for each token, and supports a context length of 128K tokens. DeepSeek-V2 adopts i",
+      "full_text": "We present DeepSeek-V2, a strong Mixture-of-Experts (MoE) language model characterized by economical training and efficient inference. It comprises 236B total parameters, of which 21B are activated for each token, and supports a context length of 128K tokens. DeepSeek-V2 adopts innovative architectures including Multi-head Latent Attention (MLA) and DeepSeekMoE. MLA guarantees efficient inference through significantly compressing the Key-Value (KV) cache into a latent vector, while DeepSeekMoE enables training strong models at an economical cost through sparse computation. Compared with DeepSeek 67B, DeepSeek-V2 achieves significantly stronger performance, and meanwhile saves 42.5% of training costs, reduces the KV cache by 93.3%, and boosts the maximum generation throughput to 5.76 times. We pretrain DeepSeek-V2 on a high-quality and multi-source corpus consisting of 8.1T tokens, and further perform Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) to fully unlock its potential. Evaluation results show that, even with only 21B activated parameters, DeepSeek-V2 and its chat versions still achieve top-tier performance among open-source models. The model checkpoints are available at `https://github.com/deepseek-ai/DeepSeek-V2` .",
+      "pub_year": 2024,
+      "arxiv_id": "2405.04434",
+      "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v2::s03::c03",
+      "paper_id": "deepseek_2024_v2",
+      "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+      "section_path": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model > Abstract > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "DeepSeekMoE\n… … Routed Expert\n′ Shared Expert\nOutput Hidden hhtt\nTransformer Block × LL\n1 … 1 2 3 4 …\nFeed-Forward Network 0\nNNss NNrr -1 NNrr\nRouter\nRMS Norm\n…1… Top- KKrr\nMulti-Head Latent Attention (MLA) Input Hidden uutt\nCached During Inference\nAttention\n0 … …\nOutput Hidden u",
+      "full_text": "DeepSeekMoE\n… … Routed Expert\n′ Shared Expert\nOutput Hidden hhtt\nTransformer Block × LL\n1 … 1 2 3 4 …\nFeed-Forward Network 0\nNNss NNrr -1 NNrr\nRouter\nRMS Norm\n…1… Top- KKrr\nMulti-Head Latent Attention (MLA) Input Hidden uutt\nCached During Inference\nAttention\n0 … …\nOutput Hidden uutt Multi-Head Attention\nRMS Norm\nconcatenate RR ]} concatenate RR]}\n{[qqtt,iiCC ; qqtt,ii {[kkCCtt,ii; kktt\nCC } RR } apply apply RR CC } CC }\n{qqtt,ii {qqtt,ii RoPE kk RoPE tt {kktt,ii {vvtt,ii\n… K …\nLatent ccttQQ … … Latent cctt\nInput Hidden hhtt\n\nFigure 2 | Illustration of the architecture of DeepSeek-V2. MLA ensures efficient inference by significantly reducing the KV cache for generation, and DeepSeekMoE enables training strong models at an economical cost through the sparse architecture.\n\nDeepSeek-V2 Chat (RL) on open-ended benchmarks. Notably, DeepSeek-V2 Chat (RL) achieves 38.9 length-controlled win rate on AlpacaEval 2.0 (Dubois et al., 2024), 8.97 overall score on MT-Bench (Zheng et al., 2023), and 7.91 overall score on AlignBench (Liu et al., 2023). The English open-ended conversation evaluations demonstrate that DeepSeek-V2 Chat (RL) has toptier performance among open-source chat models. In addition, the evaluation on AlignBench indicates that in Chinese, DeepSeek-V2 Chat (RL) outperforms all of open-source models, and even beats most of closed-source models.",
+      "pub_year": 2024,
+      "arxiv_id": "2405.04434",
+      "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v2::s03::c04",
+      "paper_id": "deepseek_2024_v2",
+      "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+      "section_path": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model > Abstract > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "In order to facilitate further research and development on MLA and DeepSeekMoE, we also release DeepSeek-V2-Lite, a smaller model equipped with MLA and DeepSeekMoE, for the open-source community. It has a total of 15.7B parameters, where 2.4B are activated for each token. Detaile",
+      "full_text": "In order to facilitate further research and development on MLA and DeepSeekMoE, we also release DeepSeek-V2-Lite, a smaller model equipped with MLA and DeepSeekMoE, for the open-source community. It has a total of 15.7B parameters, where 2.4B are activated for each token. Detailed descriptions about DeepSeek-V2-Lite can be found in Appendix B.\n\nIn the rest of this paper, we first provide a detailed description of the model architecture of DeepSeek-V2 (Section 2). Subsequently, we introduce our pre-training endeavors, including the training data construction, hyper-parameter settings, infrastructures, long context extension, and the evaluation of model performance and efficiency (Section 3). Following this, we demonstrate our efforts in alignment, encompassing Supervised Fine-Tuning (SFT), Reinforcement\n\nLearning (RL), the evaluation results, and other discussion (Section 4). Finally, we summarize the conclusion, deliberate on the current limitations of DeepSeek-V2, and outline our future work (Section 5).",
+      "pub_year": 2024,
+      "arxiv_id": "2405.04434",
+      "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v2::s03::c01",
+      "paper_id": "deepseek_2024_v2",
+      "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+      "section_path": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model > Abstract > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework (Vaswani et al., 2017) with our proposed **Multi-head Latent Attention (MLA)** and **DeepSeekMoE** . (1) In the context of attention mechanisms, the Key-Value (KV) cache of the Mul",
+      "full_text": "We optimize the attention modules and Feed-Forward Networks (FFNs) within the Transformer framework (Vaswani et al., 2017) with our proposed **Multi-head Latent Attention (MLA)** and **DeepSeekMoE** . (1) In the context of attention mechanisms, the Key-Value (KV) cache of the Multi-Head Attention (MHA) (Vaswani et al., 2017) poses a significant obstacle to the inference efficiency of LLMs. Various approaches have been explored to address this issue, including Grouped-Query Attention (GQA) (Ainslie et al., 2023) and Multi-Query Attention (MQA) (Shazeer, 2019). However, these methods often compromise performance in their attempt to reduce the KV cache. In order to achieve the best of both worlds, we introduce MLA, an attention mechanism equipped with low-rank key-value joint compression. Empirically, MLA achieves superior performance compared with MHA, and meanwhile significantly reduces the KV cache during inference, thus boosting the inference efficiency. (2) For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization. The DeepSeekMoE architecture demonstrates great advantages compared with conventional MoE architectures like GShard (Lepikhin et al., 2021), enabling us to train strong models at an economical cost. As we employ expert parallelism during training, we also devise supplementary mechanisms to control communication overheads and ensure load balance. By combining these two techniques, DeepSeek-V2 features strong performance (Figure 1(a)), economical training costs, and efficient inference throughput (Figure 1(b)), simultaneously.",
+      "pub_year": 2024,
+      "arxiv_id": "2405.04434",
+      "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v2::s04::c00",
+      "paper_id": "deepseek_2024_v2",
+      "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+      "section_path": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model > Abstract > 2. Architecture",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "By and large, DeepSeek-V2 is still in the Transformer architecture (Vaswani et al., 2017), where each Transformer block consists of an attention module and a Feed-Forward Network (FFN). However, for both the attention module and the FFN, we design and employ innovative architectu",
+      "full_text": "By and large, DeepSeek-V2 is still in the Transformer architecture (Vaswani et al., 2017), where each Transformer block consists of an attention module and a Feed-Forward Network (FFN). However, for both the attention module and the FFN, we design and employ innovative architectures. For attention, we design MLA, which utilizes low-rank key-value joint compression to eliminate the bottleneck of inference-time key-value cache, thus supporting efficient inference. For FFNs, we adopt the DeepSeekMoE architecture (Dai et al., 2024), a high-performance MoE architecture that enables training strong models at an economical cost. An illustration of the architecture of DeepSeek-V2 is presented in Figure 2, and we will introduce the details of MLA and DeepSeekMoE in this section. For other tiny details (e.g., layer normalization and the activation function in FFNs), unless specifically stated, DeepSeek-V2 follows the settings of DeepSeek 67B (DeepSeek-AI, 2024).",
+      "pub_year": 2024,
+      "arxiv_id": "2405.04434",
+      "pdf_url": "https://arxiv.org/pdf/2405.04434.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v3::s01::c00",
+      "paper_id": "deepseek_2024_v3",
+      "paper_title": "DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training)",
+      "section_path": "DeepSeek-V3 Technical Report > Abstract",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, w",
+      "full_text": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2. Furthermore, DeepSeek-V3 pioneers an auxiliary-loss-free strategy for load balancing and sets a multi-token prediction training objective for stronger performance. We pre-train DeepSeek-V3 on 14.8 trillion diverse and high-quality tokens, followed by Supervised Fine-Tuning and Reinforcement Learning stages to fully harness its capabilities. Comprehensive evaluations reveal that DeepSeek-V3 outperforms other open-source models and achieves performance comparable to leading closed-source models. Despite its excellent performance, DeepSeek-V3 requires only 2.788M H800 GPU hours for its full training. In addition, its training process is remarkably stable. Throughout the entire training process, we did not experience any irrecoverable loss spikes or perform any rollbacks. The model checkpoints are available at `https://github.com/deepseek-ai/DeepSeek-V3` .\n\nDeepSeek-V3 DeepSeek-V2.5 Qwen2.5-72B-Inst Llama-3.1-405B-Inst GPT-4o-0513 Claude-3.5-Sonnet-1022\n100\n90.2\n80 75.9 78.0 80.0 78.3\n71.673.372.6 74.7 73.874.6\n66.2 65.0\n60 59.1\n49.051.149.9 51.6 50.8\n42.0\n40 41.3 39.2 38.8\n35.6\n23.323.3 24.825.323.6 22.623.824.5\n20 20.3\n16.7 16.0\n9.3\n0\nMMLU-Pro GPQA-Diamond MATH 500 AIME 2024 Codeforces SWE-bench Verified\n(EM) (Pass@1) (EM) (Pass@1) (Percentile) (Resolved)\nAccuracy / Percentile (%)",
+      "pub_year": 2024,
+      "arxiv_id": "2412.19437",
+      "pdf_url": "https://arxiv.org/pdf/2412.19437.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v3::s03::c01",
+      "paper_id": "deepseek_2024_v3",
+      "paper_title": "DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training)",
+      "section_path": "DeepSeek-V3 Technical Report > Abstract > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "With a forward-looking perspective, we consistently strive for strong model performance and economical costs. Therefore, in terms of architecture, DeepSeek-V3 still adopts Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., ",
+      "full_text": "With a forward-looking perspective, we consistently strive for strong model performance and economical costs. Therefore, in terms of architecture, DeepSeek-V3 still adopts Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for cost-effective training. These two architectures have been validated in DeepSeekV2 (DeepSeek-AI, 2024c), demonstrating their capability to maintain robust model performance while achieving efficient training and inference. Beyond the basic architecture, we implement two additional strategies to further enhance the model capabilities. Firstly, DeepSeek-V3 pioneers an auxiliary-loss-free strategy (Wang et al., 2024a) for load balancing, with the aim of minimizing the adverse impact on model performance that arises from the effort to encourage load balancing. Secondly, DeepSeek-V3 employs a multi-token prediction training objective, which we have observed to enhance the overall performance on evaluation benchmarks.",
+      "pub_year": 2024,
+      "arxiv_id": "2412.19437",
+      "pdf_url": "https://arxiv.org/pdf/2412.19437.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v3::s08::c00",
+      "paper_id": "deepseek_2024_v3",
+      "paper_title": "DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training)",
+      "section_path": "DeepSeek-V3 Technical Report > Abstract > 2. Architecture",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for economical training. Then, we present a Multi-Token Prediction (MTP) training objective, whi",
+      "full_text": "We first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for economical training. Then, we present a Multi-Token Prediction (MTP) training objective, which we have observed to enhance the overall performance on evaluation benchmarks. For other minor details not explicitly mentioned, DeepSeek-V3 adheres to the settings of DeepSeekV2 (DeepSeek-AI, 2024c).",
+      "pub_year": 2024,
+      "arxiv_id": "2412.19437",
+      "pdf_url": "https://arxiv.org/pdf/2412.19437.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2024_v3::s02::c00",
+      "paper_id": "deepseek_2024_v3",
+      "paper_title": "DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training)",
+      "section_path": "DeepSeek-V3 Technical Report > Abstract > Contents",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "|1\n**Intr**|**oducti**|on|4|\n|---|---|---|---|\n|2\nArc|**hitectu**|re|6|\n|2.1|Basic|Architecture. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n6|\n||2.1.1|Multi-Head Latent Attention. . . . . . . . . . . . . . . . . . . . . . . . .|.\n7|\n||2.1.2|DeepSeekMo",
+      "full_text": "|1\n**Intr**|**oducti**|on|4|\n|---|---|---|---|\n|2\nArc|**hitectu**|re|6|\n|2.1|Basic|Architecture. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n6|\n||2.1.1|Multi-Head Latent Attention. . . . . . . . . . . . . . . . . . . . . . . . .|.\n7|\n||2.1.2|DeepSeekMoE with Auxiliary-Loss-Free Load Balancing. . . . . . . . .|.\n8|\n|2.2|Multi|-Token Prediction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n10|\n|3\n**Infr**|**astruct**|**ures**|11|\n|3.1|Comp|ute Clusters. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n11|\n|3.2|Traini|ng Framework. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n12|\n||3.2.1|DualPipe and Computation-Communication Overlap. . . . . . . . . . .|.\n12|\n||3.2.2|Efficient Implementation of Cross-Node All-to-All Communication. . .|.\n13|\n||3.2.3|Extremely Memory Saving with Minimal Overhead. . . . . . . . . . . .|.\n14|\n|3.3|FP8 T|raining. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n14|\n||3.3.1|Mixed Precision Framework. . . . . . . . . . . . . . . . . . . . . . . . .|.\n15|\n||3.3.2|Improved Precision from Quantization and Multiplication. . . . . . . .|.\n16|\n||3.3.3|Low-Precision Storage and Communication. . . . . . . . . . . . . . . .|.\n18|\n|3.4|Infere|nce and Deployment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n18|\n||3.4.1|Prefilling. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n19|\n||3.4.2|Decoding. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n19|\n|3.5|Sugge|stions on Hardware Design. . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n20|\n||3.5.1|Communication Hardware. . . . . . . . . . . . . . . . . . . . . . . . . .|.\n20|\n||3.5.2|Compute Hardware. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n20|\n|4\n**Pre-**|**Trainin**|g|21|\n|4.1|Data|Construction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n21|\n|4.2|Hype|r-Parameters. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n22|\n|4.3|Long|Context Extension. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n23|\n|4.4|Evalu|ations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n24|\n||4.4.1|Evaluation Benchmarks. . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n24|\n||4.4.2|Evaluation Results. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n24|\n|4.5|Discu|ssion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.\n26|\n||4.5.1|Ablation Studies for Multi-Token Prediction. . . . . . . . . . . . . . . .|.\n26|\n||4.5.2|Ablation Studies for the Auxiliary-Loss-Free Balancing Strategy. . . . .|.\n26|",
+      "pub_year": 2024,
+      "arxiv_id": "2412.19437",
+      "pdf_url": "https://arxiv.org/pdf/2412.19437.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s05::c00",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 2. Architecture",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Overall, DeepSeek-V4 series retain the Transformer (Vaswani et al., 2017) architecture and MultiToken Prediction (MTP) modules (DeepSeek-AI, 2024; Gloeckle et al., 2024), while introducing several key upgrades over DeepSeek-V3: (1) firstly, we introduce the Manifold-Constrained H",
+      "full_text": "Overall, DeepSeek-V4 series retain the Transformer (Vaswani et al., 2017) architecture and MultiToken Prediction (MTP) modules (DeepSeek-AI, 2024; Gloeckle et al., 2024), while introducing several key upgrades over DeepSeek-V3: (1) firstly, we introduce the Manifold-Constrained Hyper-Connections (m HC) (Xie et al., 2026) to strengthen conventional residual connections;\n\n(2) secondly, we design a hybrid attention architecture, which greatly improves long-context efficiency through Compressed Sparse Attention and Heavily Compressed Attention. (3) thirdly, we employ Muon (Jordan et al., 2024; Liu et al., 2025) as the optimizer. For the Mixture-ofExperts (MoE) components, we still adopt the DeepSeekMoE (Dai et al., 2024) architecture, with only minor adjustments from DeepSeek-V3. The Multi-Token Prediction (MTP) (DeepSeek-AI, 2024; Gloeckle et al., 2024; Li et al., 2024; Qi et al., 2020) configuration remains identical to that of DeepSeek-V3. All other unspecified details follow the settings established in DeepSeekV3 (DeepSeek-AI, 2024). Figure 2 illustrates the overall architecture of DeepSeek-V4, and the details are described below.",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s06::c00",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 2. Architecture > 2.1. Designs Inherited from DeepSeek-V3",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "**Mixture-of-Experts.** As previous DeepSeek-series models (DeepSeek-AI, 2024; DeepSeek-AI, 2024), DeepSeek-V4 series also adopt the DeepSeekMoE paradigm (Dai et al., 2024) for FeedForward Networks (FFNs), which sets fine-grained routed experts and shared experts. Different from ",
+      "full_text": "**Mixture-of-Experts.** As previous DeepSeek-series models (DeepSeek-AI, 2024; DeepSeek-AI, 2024), DeepSeek-V4 series also adopt the DeepSeekMoE paradigm (Dai et al., 2024) for FeedForward Networks (FFNs), which sets fine-grained routed experts and shared experts. Different from DeepSeek-V3, we change the activation function that computes the affinity scores from Sigmoid(·) into Sqrt(Softplus(·)). For load balancing, we also employ the auxiliary-loss-free strategy (DeepSeek-AI, 2024; Wang et al., 2024a), augmented by a slight sequence-wise balance loss that prevents extreme imbalance within individual sequences. For DeepSeek-V4, we remove the constraint on the number of routing target nodes, and carefully redesign the parallelism strategy to maintain training efficiency. Furthermore, compared with DeepSeek-V3, we replace the dense FFN layers in the initial several Transformer blocks with MoE layers that employ Hash routing (Roller et al., 2021). The Hash routing strategy determines the target experts of each token according to a predefined hash function with regard to the input token ID.\n\n**Multi-Token Prediction.** As DeepSeek-V3, DeepSeek-V4 series also set MTP modules and objectives. Given that the MTP strategy has been validated in DeepSeek-V3, we adopt the same strategy for DeepSeek-V4 series without modification.",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "bian_2025_arch_scaling::s02::c00",
+      "paper_id": "bian_2025_arch_scaling",
+      "paper_title": "Scaling Laws Meet Model Architecture: Toward Inference-Efficient LLMs",
+      "section_path": "SCALING LAWS MEET MODEL ARCHITECTURE: TOWARD INFERENCE-EFFICIENT LLMS > ABSTRACT",
+      "source_origin": "graph",
+      "score": 1.0,
+      "text_snippet": "Scaling the number of parameters and the size of training data has proven to be an effective strategy for improving large language model (LLM) performance. Yet, as these models grow increasingly powerful and widely deployed, the cost of inference has become a pressing concern. De",
+      "full_text": "Scaling the number of parameters and the size of training data has proven to be an effective strategy for improving large language model (LLM) performance. Yet, as these models grow increasingly powerful and widely deployed, the cost of inference has become a pressing concern. Despite its importance, the tradeoff between model accuracy and inference efficiency remains underexplored. In this work, we examine how key architectural factors, hidden size, the allocation of parameters between MLP and attention (mlp-to-attention ratio), and groupedquery attention (GQA), influence both inference cost and accuracy. We introduce a conditional scaling law that augments the Chinchilla framework with architectural information, along with a search framework for identifying architectures that are simultaneously inference-efficient and accurate. To validate our approach, we train more than 200 models spanning 80M to 3B parameters and 8B to 100B training tokens, and fit the proposed conditional scaling law. Our results show that the conditional scaling law reliably predicts optimal architectural choices and that the resulting models outperform existing open-source baselines. Under the same training budget, optimized architectures achieve up to 2.1% higher accuracy and 42% greater inference throughput compared to LLaMA-3.2.",
+      "pub_year": 2025,
+      "arxiv_id": "2510.18245",
+      "pdf_url": "https://arxiv.org/pdf/2510.18245.pdf"
+    },
+    {
+      "chunk_id": "bian_2025_arch_scaling::s05::c01",
+      "paper_id": "bian_2025_arch_scaling",
+      "paper_title": "Scaling Laws Meet Model Architecture: Toward Inference-Efficient LLMs",
+      "section_path": "SCALING LAWS MEET MODEL ARCHITECTURE: TOWARD INFERENCE-EFFICIENT LLMS > 3 MODEL ARCHITECTURE-AWARE SCALING LAWS > 3.1 MODEL ARCHITECTURE VARIATIONS",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "> 1The compute cost is approximated as FLOPs(N, D) ≈ 6 ND in Hoffmann et al. (2022); Muennighoff et al. (2023), where N denotes the number of parameters and D the number of training tokens. In this work, we adopt the same settings as prior studies.\n\n3000 1200\nd=2048 r=0.90 r=2.40",
+      "full_text": "> 1The compute cost is approximated as FLOPs(N, D) ≈ 6 ND in Hoffmann et al. (2022); Muennighoff et al. (2023), where N denotes the number of parameters and D the number of training tokens. In this work, we adopt the same settings as prior studies.\n\n3000 1200\nd=2048 r=0.90 r=2.40\n2500 1000\nd=4096 r=1.30 r=4.20\n2000 d=8192 800\n1500 600\n1000 400\n500 200\n0 0\n2 4 2 5 2 6 2 7 2 4 2 5 2 6 2 7\nBatch Size Batch Size\nThroughput (tokens/s) Throughput (tokens/s)\n\nFigure 3: **Inference throughput.** (left) hidden size d = d_model and (right) mlp-to-attention ratio r = r mlp / attn on the 8B model. Under a fixed parameter budget N non-embed, larger hidden sizes and higher mlp-to-attention ratios improve inference throughput for varying batch sizes.\n\nfor models with N non-embed ≥ 3B. Consequently, to maintain a constant r mlp / attn, we adjust the number of attention heads n head rather than altering the projection dimension directly. This design choice also provides flexibility to incorporate architectural variants such as grouped-query attention.",
+      "pub_year": 2025,
+      "arxiv_id": "2510.18245",
+      "pdf_url": "https://arxiv.org/pdf/2510.18245.pdf"
+    },
+    {
+      "chunk_id": "gemma_2025_gemma3::s03::c00",
+      "paper_id": "gemma_2025_gemma3",
+      "paper_title": "Gemma 3 Technical Report (Interleaved Local/Global Attention & QK-Norm)",
+      "section_path": "Gemma 3 Technical Report > 2. Model Architecture",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Gemma 3 models follow the same general decoder-only transformer architecture as previous iterations (Vaswani et al., 2017), with most architecture elements similar to the first two Gemma versions. We use a Grouped-Query Attention (GQA) (Ainslie et al., 2023) with post-norm and pr",
+      "full_text": "Gemma 3 models follow the same general decoder-only transformer architecture as previous iterations (Vaswani et al., 2017), with most architecture elements similar to the first two Gemma versions. We use a Grouped-Query Attention (GQA) (Ainslie et al., 2023) with post-norm and pre-norm with RMSNorm (Zhang and Sennrich, 2019). Inspired by Dehghani et al. (2023), Wortsman et al. (2023) and Chameleon Team (2024), we replace the soft-capping of Gemma 2 with QK-norm. In this section, we focus on some key differences from previous versions below.\n\n**5:1 interleaving of local/global layers.** We alternate between a local sliding window selfattention (Beltagy et al., 2020) and global self-\n\n|Model|Vision|Embedding|Non-embedding|\n|---|---|---|---|\n||Encoder|Parameters|Parameters|\n|1B|0|302M|698M|\n|4B|417M|675M|3,209M|\n|12B|417M|1,012M|10,759M|\n|27B|417M|1,416M|25,600M|\n\nTable 1 | Parameter counts for the Gemma 3 models. Our vocabulary has 256k entries.\n\nattention (Luong et al., 2015), with a pattern of 5 local layers for every global layer, starting with a local layer as the first layer of the model.\n\n**Long context.** Gemma 3 models support context length of 128K tokens, with the exception of the 1B model that has 32K. We increase RoPE base frequency from 10k to 1M on global self-attention layers, and keep the frequency of the local layers at 10k. We follow a process similar to the positional interpolation of Chen et al. (2023) to extend the span of the global self-attention layers.",
+      "pub_year": 2025,
+      "arxiv_id": "2503.19786",
+      "pdf_url": "https://arxiv.org/pdf/2503.19786.pdf"
+    },
+    {
+      "chunk_id": "ainslie_2023_gqa::s05::c00",
+      "paper_id": "ainslie_2023_gqa",
+      "paper_title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "section_path": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints > 3 Experiments > 3.1 Experimental setup",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "**Configurations** All models are based on the T5.1.1 architecture (Raffel et al., 2020), implemented with JAX (Bradbury et al., 2018), Flax (Heek et al., 2020), and Flaxformer^1. For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptraine",
+      "full_text": "**Configurations** All models are based on the T5.1.1 architecture (Raffel et al., 2020), implemented with JAX (Bradbury et al., 2018), Flax (Heek et al., 2020), and Flaxformer^1. For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptrained versions of T5 XXL with multi-query and grouped-query attention. We use the Adafactor optimizer with the same hyperparameters and learning rate schedule as T5 (Raffel et al., 2020). We apply MQA and GQA to decoder self-attention and cross-attention, but not encoder self-attention.\n\n**Uptraining** Uptrained models are initialized from public T5.1.1 checkpoints. The key and value heads are mean-pooled to the appropriate MQA or GQA structure, and then pre-trained for a further α proportion of original pre-training steps with the original pre-training setup and dataset from (Raffel et al., 2020). For α = 0. 05, training took approximately 600 TPUv3 chip-days.\n\n**Data** We evaluate on summarization datasets CNN/Daily Mail (Nallapati et al., 2016), arXiv and PubMed (Cohan et al., 2018), MediaSum (Zhu et al., 2021), and Multi-News (Fabbri et al., 2019);\n\n1https://github.com/google/flaxformer\n\n|**Model**|**Tinfer**|**Average**|CNN|**arXiv**|**PubMed**|**MediaSum**|**MultiNews**|WMT|**TriviaQA**|\n|---|---|---|---|---|---|---|---|---|---|\n||s||R1|R1|R1|R1|R1|**BLEU**|F1|\n|MHA-Large|0.37|46.0|42.9|44.6|46.2|35.5|46.6|27.7|78.2|\n|MHA-XXL|1.51|47.2|43.8|45.6|47.5|36.4|46.9|28.4|81.9|\n|MQA-XXL|0.24|46.6|43.0|45.0|46.9|36.1|46.5|28.5|81.3|\n|GQA-8-XXL|0.28|47.1|43.5|45.4|47.7|36.3|47.2|28.4|81.6|",
+      "pub_year": 2023,
+      "arxiv_id": "2305.13245",
+      "pdf_url": "https://arxiv.org/pdf/2305.13245.pdf"
+    },
+    {
+      "chunk_id": "shah_2024_flashattention3::s07::c03",
+      "paper_id": "shah_2024_flashattention3",
+      "paper_title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision",
+      "section_path": "3 FlashAttention-3: Algorithm > 3.1 Producer-Consumer asynchrony through warp-specialization and pingpong scheduling",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Since the exponential is performed by a separate hardware unit (the multi-function unit), ideally we’d want the exponential calculation to be scheduled when the Tensor Cores are performing the matmul. To do so, we use synchronization barriers ( `bar.sync` instructions) to force t",
+      "full_text": "Since the exponential is performed by a separate hardware unit (the multi-function unit), ideally we’d want the exponential calculation to be scheduled when the Tensor Cores are performing the matmul. To do so, we use synchronization barriers ( `bar.sync` instructions) to force the GEMMs (GEMM1 – PV of one iteration, and GEMM0 – QK^{⊤} of the next iteration) of warpgroup 1 to be scheduled before the GEMMs of warpgroup 2. As a result, the softmax of warpgroup 1 will be scheduled while warpgroup 2 is performing its GEMMs. Then the roles swap, with warpgroup 2 doing softmax while warpgroup 1 doing GEMMs (hence, “pingpong” scheduling). This is illustrated\n\n> 5The CUDA programming guide specifies that 16 operations of special functions can be performed per streaming multiprocessor (SM) per clock cycle. We multiply 16 by 132 SMs and 1830 MHz clock speed to get 3.9 TFLOPS of special functions.\n\nin Fig. 1. Though in practice the pingpong scheduling is not as clean as depicted in the figure, we generally find this to improve performance (e.g., from 570 TFLOPS to 620-640 TFLOPS for FP16 forward with head dimension 128 and sequence length 8192).\n\nFigure 1: Pingpong scheduling for 2 warpgroups to overlap softmax and GEMMs: the softmax of one warpgroup should be scheduled when the GEMMs of another warpgroup are running. The same color denotes the same iteration.\n\n**Attention variants** For multi-query attention [51] and grouped query attention [3], we follow the approach in FlashAttention-2 and adjust the tensor indexing to avoid duplicating K and V in HBM.",
+      "pub_year": 2024,
+      "arxiv_id": "2407.08608",
+      "pdf_url": "https://arxiv.org/pdf/2407.08608.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2025_v32_dsa::s03::c01",
+      "paper_id": "deepseek_2025_v32_dsa",
+      "paper_title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+      "section_path": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models > Abstract > 2. DeepSeek-V3.2 Architecture > 2.1. DeepSeek Sparse Attention",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "u_t = Attn h_t, c s It, s ∈ Top-k It,:. (2)\n\n**Instantiate DSA Under MLA.** For the consideration of continued training from DeepSeekV3.1-Terminus, we instantiate DSA based on MLA (DeepSeek-AI, 2024) for DeepSeek-V3.2. At the kernel level, each key-value entry must be shared acro",
+      "full_text": "u_t = Attn h_t, c s It, s ∈ Top-k It,:. (2)\n\n**Instantiate DSA Under MLA.** For the consideration of continued training from DeepSeekV3.1-Terminus, we instantiate DSA based on MLA (DeepSeek-AI, 2024) for DeepSeek-V3.2. At the kernel level, each key-value entry must be shared across multiple queries for computational efficiency (Yuan et al., 2025). Therefore, we implement DSA based on the MQA (Shazeer, 2019) mode of MLA^1, where each latent vector (the key-value entry of MLA) will be shared across all query heads of the query token. The DSA architecture based on MLA is illustrated in Figure 2. We also provide an open-source implementation of DeepSeek-V3.2^2 to specify the details unambiguously.",
+      "pub_year": 2025,
+      "arxiv_id": "2512.02556",
+      "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2025_mhc::s07::c00",
+      "paper_id": "deepseek_2025_mhc",
+      "paper_title": "mHC: Manifold-Constrained Hyper-Connections",
+      "section_path": "m HC: Manifold-Constrained Hyper-Connections > Abstract > 3. Preliminary",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We first establish the notation used in this work. In the HC formulation, the input to the l -th layer, x l ∈ ℝ^{1 × C}, is expanded by a factor of n to construct a hidden matrix x l = (x^{⊤} l,0,. . .,x⊤ l, n -1)⊤∈ R n × C which can be viewed as n -stream residual. This operatio",
+      "full_text": "We first establish the notation used in this work. In the HC formulation, the input to the l -th layer, x l ∈ ℝ^{1 × C}, is expanded by a factor of n to construct a hidden matrix x l = (x^{⊤} l,0,. . .,x⊤ l, n -1)⊤∈ R n × C which can be viewed as n -stream residual. This operation effectively broadens the width of the residual stream. To govern the read-out, write-in, and updating processes of this stream, HC introduces three learnable linear mappings—H l^{pre}, H l^{post} ∈ ℝ^{1 × n}, and H l^{res} ∈ ℝ^{n × n}. These mappings modify the standard residual connection shown in Eq. (1), resulting in the formulation given in Eq. (3).\n\nIn the HC formulation, learnable mappings are composed of two parts of coefficients: the input-dependent one and the global one, referred to as dynamic mappings and static mappings, respectively. Formally, HC computes the coefficients as follows:\n\nx ˜ l = RMSNorm(x l)\nH l pre = α pre l · tanh(θl pre x ˜ ⊤ l) + b pre l (5)\nH l post = α post l · tanh(θl post x ˜ ⊤ l) + b post l\nH l res = α res l · tanh(θl res x ˜ ⊤ l) + b res l,\n\nwhere RMSNorm(·) (Zhang and Sennrich, 2019) is applied to the last dimension, and the scalars α^{pre} l, α^{post} l and α^{res} l ∈ R are learnable gating factors initialized to small values. The dynamic",
+      "pub_year": 2025,
+      "arxiv_id": "2512.24880",
+      "pdf_url": "https://arxiv.org/pdf/2512.24880.pdf"
+    },
+    {
+      "chunk_id": "kimi_2026_attnres::s08::c00",
+      "paper_id": "kimi_2026_attnres",
+      "paper_title": "Attention Residuals (AttnRes)",
+      "section_path": "ATTENTION RESIDUALS > 3 Attention Residuals: A Unified View of Time and Depth > 3.1 Full Attention Residuals",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "The attention weights can be written as αi→l = ϕ (q l, k i) for a kernel function ϕ : R^d × R^d → R ≥ 0, where q l and k i are query and key vectors [23, 70]. Different choices of ϕ recover different residual variants (§6.2); we adopt ϕ (q, k) = exp q^{⊤} RMSNorm(k) [66] with nor",
+      "full_text": "The attention weights can be written as αi→l = ϕ (q l, k i) for a kernel function ϕ : R^d × R^d → R ≥ 0, where q l and k i are query and key vectors [23, 70]. Different choices of ϕ recover different residual variants (§6.2); we adopt ϕ (q, k) = exp q^{⊤} RMSNorm(k) [66] with normalization, yielding softmax attention over depth:\n\nϕ (q l, k i)\nαi→l = (2)\nlj- =01 ϕ (q l, k j)\n\nFor each layer l, we define:\n\ni = 0\nq l = w l, k i = v i = (3)\nf h i 1(h i) 1 ≤ i ≤ l - 1\n\nwhere the query q l = w l is a layer-specific learnable vector in R^d. The RMSNorm inside ϕ prevents layers with large-magnitude outputs from dominating the attention weights. The input to layer l is then:\n\nl- 1\nh l = ∑ αi→l · v i (4)\ni =0\n\nWe call this form full attention residuals. For each token, Full AttnRes requires O (L^2 d) arithmetic and O (Ld) memory to store layer outputs. Since depth is far smaller than sequence length, the arithmetic cost is modest.",
+      "pub_year": 2026,
+      "arxiv_id": "2603.15031",
+      "pdf_url": "https://arxiv.org/pdf/2603.15031.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s01::c00",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "We present a preview version of DeepSeek-V4 series, including two strong Mixture-ofExperts (MoE) language models — DeepSeek-V4-Pro with 1.6T parameters (49B activated) and DeepSeek-V4-Flash with 284B parameters (13B activated) — both supporting a context length of one million tok",
+      "full_text": "We present a preview version of DeepSeek-V4 series, including two strong Mixture-ofExperts (MoE) language models — DeepSeek-V4-Pro with 1.6T parameters (49B activated) and DeepSeek-V4-Flash with 284B parameters (13B activated) — both supporting a context length of one million tokens. DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency; (2) ManifoldConstrained Hyper-Connections (m HC) that enhance conventional residual connections; (3) and the Muon optimizer for faster convergence and greater training stability. We pre-train both models on more than 32T diverse and high-quality tokens, followed by a comprehensive post-training pipeline that unlocks and further enhances their capabilities. DeepSeek-V4-ProMax, the maximum reasoning effort mode of DeepSeek-V4-Pro, redefines the state-of-the-art for open models, outperforming its predecessors in core tasks. Meanwhile, DeepSeek-V4 series are highly efficient in long-context scenarios. In the one-million-token context setting, DeepSeekV4-Pro requires only 27% of single-token inference FLOPs and 10% of KV cache compared with DeepSeek-V3.2. This enables us to routinely support one-million-token contexts, thereby making long-horizon tasks and further test-time scaling more feasible. The model checkpoints are available at `https://huggingface.co/collections/deepseek-ai/deepseek-v4` .",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s03::c04",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 1. Introduction",
+      "source_origin": "graph",
+      "score": 0.1506,
+      "text_snippet": "By employing hybrid CSA and HCA, along with precision optimizations on computation and storage, DeepSeek-V4 series achieve significantly lower inference FLOPs and a substantially reduced KV cache size compared with DeepSeek-V3.2, especially in long-context settings. The right par",
+      "full_text": "By employing hybrid CSA and HCA, along with precision optimizations on computation and storage, DeepSeek-V4 series achieve significantly lower inference FLOPs and a substantially reduced KV cache size compared with DeepSeek-V3.2, especially in long-context settings. The right part of Figure 1 demonstrates the estimated single-token inference FLOPs and accumulated KV cache size of DeepSeek-V3.2 and DeepSeek-V4 series. In the scenario of 1M-token context, even DeepSeek-V4-Pro, which has a larger number of activated parameters, attains only 27% of the single-token FLOPs (measured in equivalent FP8 FLOPs) and 10% of the KV cache size relative to DeepSeek-V3.2. Furthermore, DeepSeek-V4-Flash, with its smaller number of activated parameters, pushes efficiency even further: in the 1M-token context setting, it achieves only 10% of the single-token FLOPs and 7% of the KV cache size compared with DeepSeek-V3.2. Additionally, for DeepSeek-V4 series, the routed expert parameters utilize FP4 precision. While the peak FLOPs for FP4 × FP8 operations are currently the same as FP8 × FP8 on existing hardware, they can theoretically be implemented to be 1/3 more efficient on future hardware, which will further enhance the efficiency of DeepSeek-V4 series.",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_v4::s07::c00",
+      "paper_id": "deepseek_2026_v4",
+      "paper_title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+      "section_path": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence > Abstract > 2. Architecture > 2.2. Manifold-Constrained Hyper-Connections",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "As shown in Figure 2, DeepSeek-V4 series incorporate Manifold-Constrained Hyper-Connections (m HC) (Xie et al., 2026) to strengthen the conventional residual connections between adjacent Transformer blocks. Compared with naive Hyper-Connections (HC) (Zhu et al., 2025), the core i",
+      "full_text": "As shown in Figure 2, DeepSeek-V4 series incorporate Manifold-Constrained Hyper-Connections (m HC) (Xie et al., 2026) to strengthen the conventional residual connections between adjacent Transformer blocks. Compared with naive Hyper-Connections (HC) (Zhu et al., 2025), the core idea of m HC is to constrain the residual mapping onto a specific manifold, and thus enhance the stability of signal propagation across layers while preserving model expressivity. This subsection briefly introduces the standard HC and describes how we design m HC for stable training.\n\n**Standard Hyper-Connections.** The standard HC expands the width of the residual stream by a factor of n hc. Specifically, the shape of the residual stream is expanded from R^d to R^{nhc × d}, where d is the hidden size of the actual layer input. Let Xl = [ x l,1; . . . ; x l, n hc]^T ∈ ℝ^{nhc × d} be the residual state before the l -th layer. HC introduces three linear mappings: an input mapping Al ∈ ℝ^{1 × nhc}, a residual transformation Bl ∈ ℝ^{nhc × nhc}, and an output mapping Cl ∈ ℝ^{nhc × 1}. The update of the residual state is then formulated as:\n\nXl +1 = Bl Xl + Cl F l (Al Xl), (1)\n\nwhere F l denotes the l -th layer (e.g., an MoE layer), whose input and output shapes are both R^d. Note that the actual layer input Al Xl ∈ ℝ^d is also d -dimensional, so the expanded residual",
+      "pub_year": 2026,
+      "arxiv_id": "2606.19348",
+      "pdf_url": "https://arxiv.org/pdf/2606.19348.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2026_engram::s06::c01",
+      "paper_id": "deepseek_2026_engram",
+      "paper_title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for LLMs (Engram)",
+      "section_path": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models > Abstract > 2. Architecture > 2.4. Integration with Multi-branch Architecture",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "The retrieved memory is then modulated by these independent gates applied to the shared value vector: u t^{(m)} = αt^{(m)} · (W_V e t). This design allows the linear projections (one W_V and M distinct W_K^{(m)}) to be fused into a single dense FP8 matrix multiplication, maximizi",
+      "full_text": "The retrieved memory is then modulated by these independent gates applied to the shared value vector: u t^{(m)} = αt^{(m)} · (W_V e t). This design allows the linear projections (one W_V and M distinct W_K^{(m)}) to be fused into a single dense FP8 matrix multiplication, maximizing the compute utilization of modern GPUs. Unless otherwise stated, all experiments utilize this integration with Manifold-Constrained Hyper-Connections (M = 4) (Xie et al., 2025).",
+      "pub_year": 2026,
+      "arxiv_id": "2601.07372",
+      "pdf_url": "https://arxiv.org/pdf/2601.07372.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2025_v32_dsa::s05::c00",
+      "paper_id": "deepseek_2025_v32_dsa",
+      "paper_title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+      "section_path": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models > Abstract > 2. DeepSeek-V3.2 Architecture > 2.2. Parity Evaluation",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "**Standard Benchmark** In September 2025, we evaluate DeepSeek-V3.2-Exp on a suite of benchmarks, which focus on diverse capabilities, and compare it with DeepSeek-V3.1-Terminus showing similar performance. While DeepSeek V3.2 Exp significantly improves computational efficiency o",
+      "full_text": "**Standard Benchmark** In September 2025, we evaluate DeepSeek-V3.2-Exp on a suite of benchmarks, which focus on diverse capabilities, and compare it with DeepSeek-V3.1-Terminus showing similar performance. While DeepSeek V3.2 Exp significantly improves computational efficiency on long sequences, we do not observe substantial performance degradation compared with DeepSeek-V3.1-Terminus, on both short- and long-context tasks.\n\n**Human Preference** Given that direct human preference assessments are inherently susceptible to bias, we employ ChatbotArena as an indirect evaluation framework to approximate user preferences for the newly developed base models. Both DeepSeek-V3.1-Terminus and DeepSeek-V3.2-Exp share an identical post-training strategy, and their Elo scores, obtained from evaluations conducted on 10 November 2025, are closely matched. These results suggest that the new base model achieves performance on par with the previous iteration, despite incorporating a sparse attention mechanism.\n\n**Long Context Eval** Following the release of DeepSeek-V3.2-Exp, several independent long-context evaluations were conducted using previously unseen test sets. A representative benchmark is AA-LCR^3, in which DeepSeek-V3.2-Exp scores four points higher than DeepSeek-V3.1Terminus in reasoning mode. In the Fiction.liveBench evaluation^4, DeepSeek-V3.2-Exp consistently outperforms DeepSeek-V3.1-Terminus across multiple metrics. This evidence indicates the base checkpoint of DeepSeek-V3.2-Exp does not regress on long context tasks.",
+      "pub_year": 2025,
+      "arxiv_id": "2512.02556",
+      "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf"
+    },
+    {
+      "chunk_id": "deepseek_2025_v32_dsa::s07::c00",
+      "paper_id": "deepseek_2025_v32_dsa",
+      "paper_title": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+      "section_path": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models > Abstract > 3. Post-Training",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "After continued pre-training, we perform post-training to create the final DeepSeek-V3.2. The post-training of DeepSeek-V3.2 also employs sparse attention in the same way as the sparse continued pre-training stage. For DeepSeek-V3.2, we maintain the same post-training pipeline as",
+      "full_text": "After continued pre-training, we perform post-training to create the final DeepSeek-V3.2. The post-training of DeepSeek-V3.2 also employs sparse attention in the same way as the sparse continued pre-training stage. For DeepSeek-V3.2, we maintain the same post-training pipeline as in DeepSeek-V3.2-Exp, which includes specialist distillation and mixed RL training.\n\n**Specialist Distillation** For each task, we initially develop a specialized model dedicated exclusively to that particular domain, with all specialist models being fine-tuned from the same\n\n> 3 `https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoni`\n\n> `ng`\n\n> 4 `https://fiction.live/stories/Fiction-liveBench-April-6-2025/oQdzQvKHw8JyXbN87`\n\n0.7$ 2.4$\nDeepSeek-V3.1-Terminus DeepSeek-V3.1-Terminus\n0.6$ DeepSeek-V3.2 DeepSeek-V3.2\n2.0$\n0.5$\n1.6$\n0.4$\n1.2$\n0.3$\n0.8$\n0.2$\n0.4$\n0.1$\n0$ 0$\n0K 32K 64K 96K 128K 0K 32K 64K 96K 128K\nToken Position Token Position\n(a) Prefilling (b) Decoding\nCost Per Million Tokens Cost Per Million Tokens\n\nFigure 3 | Inference costs of DeepSeek-V3.1-Terminus and DeepSeek-V3.2 on H800 clusters.",
+      "pub_year": 2025,
+      "arxiv_id": "2512.02556",
+      "pdf_url": "https://arxiv.org/pdf/2512.02556.pdf"
+    },
+    {
+      "chunk_id": "kaplan_2020_scaling::s03::c00",
+      "paper_id": "kaplan_2020_scaling",
+      "paper_title": "Scaling Laws for Neural Language Models",
+      "section_path": "Scaling Laws for Neural Language Models > 1 Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Language provides a natural domain for the study of artificial intelligence, as the vast majority of reasoning tasks can be efficiently expressed and evaluated in language, and the world’s text provides a wealth of data for unsupervised learning via generative modeling. Deep lear",
+      "full_text": "Language provides a natural domain for the study of artificial intelligence, as the vast majority of reasoning tasks can be efficiently expressed and evaluated in language, and the world’s text provides a wealth of data for unsupervised learning via generative modeling. Deep learning has recently seen rapid progress in language modeling, with state of the art models [RNSS18, DCLT18, YDY + 19, LOG + 19, RSR + 19] approaching human-level performance on many specific tasks [WPN + 19], including the composition of coherent multiparagraph prompted text samples [RWC + 19].\n\nOne might expect language modeling performance to depend on model architecture, the size of neural models, the computing power used to train them, and the data available for this training process. In this work we will empirically investigate the dependence of language modeling loss on all of these factors, focusing on the Transformer architecture [VSP + 17, LSP + 18]. The high ceiling and low floor for performance on language tasks allows us to study trends over more than seven orders of magnitude in scale.\n\nThroughout we will observe precise power-law scalings for performance as a function of training time, context length, dataset size, model size, and compute budget.",
+      "pub_year": 2020,
+      "arxiv_id": "2001.08361",
+      "pdf_url": "https://arxiv.org/pdf/2001.08361.pdf"
+    },
+    {
+      "chunk_id": "gao_2024_prolong::s04::c00",
+      "paper_id": "gao_2024_prolong",
+      "paper_title": "How to Train Long-Context Language Models (Effectively) (ProLong)",
+      "section_path": "How to Train Long-Context Language Models (Effectively) > 1 Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "The ability of language models (LMs) to process extremely long inputs (for example, 128K tokens) has enabled new applications, such as book summarization or learning new tasks on the fly from many examples. However, adapting LMs to process long contexts is challenging from an inf",
+      "full_text": "The ability of language models (LMs) to process extremely long inputs (for example, 128K tokens) has enabled new applications, such as book summarization or learning new tasks on the fly from many examples. However, adapting LMs to process long contexts is challenging from an infrastructure and data perspective, and many design decisions are not well understood by open-source practitioners.\n\nWhile many works have focused on extending the context length of pre-trained LMs with minimal training (Chen et al., 2023; Peng et al., 2024, inter alia), the above methods fail to solve even the simple needle-in-a-haystack (NIAH; Kamradt, 2024) task and it is necessary to continue LLM training on billions of tokens of long documents to learn this task robustly. Frontier open-source models, such as Llama-3.1 (Dubey et al., 2024) and Jamba (Lenz et al., 2024), also employ a long-context continued training stage, followed by supervised finetuning (SFT) on instruction data. We adopt the same setting and study continued training and SFT of a pre-trained LM for effective long-context use.",
+      "pub_year": 2024,
+      "arxiv_id": "2410.02660",
+      "pdf_url": "https://arxiv.org/pdf/2410.02660.pdf"
+    },
+    {
+      "chunk_id": "gemma_2025_gemma3::s02::c01",
+      "paper_id": "gemma_2025_gemma3",
+      "paper_title": "Gemma 3 Technical Report (Interleaved Local/Global Attention & QK-Norm)",
+      "section_path": "Gemma 3 Technical Report > 1. Introduction",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "The pre-training optimization recipe is similar to Gemma 2, with some modifications in the architecture design. We use the same tokenizer as Gemini 2.0, and we also revisit our data mixture to improve the multilingual capabilities of the models, while introducing image understand",
+      "full_text": "The pre-training optimization recipe is similar to Gemma 2, with some modifications in the architecture design. We use the same tokenizer as Gemini 2.0, and we also revisit our data mixture to improve the multilingual capabilities of the models, while introducing image understanding. All Gemma 3 models are trained with knowledge distillation (Hinton et al., 2015).\n\nIn post-training, we focus our efforts on improving mathematics, reasoning, and chat abilities, as well as integrating the new capabilities of Gemma 3, long-context, and image inputs. We use a novel post-training approach that brings gains across all capabilities, including math, coding, chat, instruction following, and multilingual. The resulting Gemma 3 instruction-tuned models are both powerful and versatile, outperforming their predecessors by a wide margin.\n\nIn the following sections, we provide a brief overview of our models, including the architecture and pre- and post-training recipes. We also provide detailed evaluations across a wide variety of quantitative and qualitative benchmarks. We discuss our approach to safe and responsible deployment and outline the broader implications of Gemma 3, its limitations, and advantages.\n\n> 1See Contributions and Acknowledgments section for full author list. Please send correspondence to `gemma-3-report@google.com` . © 2025 Google DeepMind. All rights reserved\n\nGemma 3 Technical Report\n\nFigure 1 | Example of visual interaction with Gemma 3 27B IT model.",
+      "pub_year": 2025,
+      "arxiv_id": "2503.19786",
+      "pdf_url": "https://arxiv.org/pdf/2503.19786.pdf"
+    },
+    {
+      "chunk_id": "gemma_2025_gemma3::s08::c00",
+      "paper_id": "gemma_2025_gemma3",
+      "paper_title": "Gemma 3 Technical Report (Interleaved Local/Global Attention & QK-Norm)",
+      "section_path": "Gemma 3 Technical Report > 3. Instruction-Tuning",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "Pre-trained models are turned into instructiontuned models with an improved post-training approach compared to our prior recipe (see Table 6).\n\n**Techniques.** Our post-training approach relies on an improved version of knowledge distillation (Agarwal et al., 2024; Anil et al., 2",
+      "full_text": "Pre-trained models are turned into instructiontuned models with an improved post-training approach compared to our prior recipe (see Table 6).\n\n**Techniques.** Our post-training approach relies on an improved version of knowledge distillation (Agarwal et al., 2024; Anil et al., 2018; Hinton et al., 2015) from a large IT teacher, along with a RL finetuning phase based on improved versions of BOND (Sessa et al., 2024), WARM (Ramé et al., 2024b), and WARP (Ramé et al., 2024a).\n\n**Reinforcement learning objectives.** We use a variety of reward functions to improve helpfulness, math, coding, reasoning, instruction-",
+      "pub_year": 2025,
+      "arxiv_id": "2503.19786",
+      "pdf_url": "https://arxiv.org/pdf/2503.19786.pdf"
+    }
+  ],
+  "repair_attempts": 0,
+  "cropped_sentences_count": 0,
+  "used_extractive_fallback": false,
+  "abstained": false,
+  "generator_calls": 1,
+  "latency_ms": 8008.395,
+  "routing_latency_ms": 1499.571,
+  "retrieval_latency_ms": 4475.671,
+  "generation_latency_ms": 3532.724,
+  "graph_trace": {
+    "seed_node_ids": [
+      "model_family::chinchilla"
+    ],
+    "selected_path_edges": [
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::causal_self_attention_mechanism",
+        "hop_index": 0,
+        "path_index": 0,
+        "score": 6.568255270088648,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s03::c04",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+        "evidence_quotes": [
+          "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+          "To enhance longcontext efficiency, we design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA).",
+          "By employing hybrid CSA and HCA, along with precision optimizations on computation and storage, DeepSeek-V4 series achieve significantly lower inference FLOPs and a substantially reduced KV cache size compared with DeepSeek-V3.2, especially in long-context settings.",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers, DeepSeekMoE for feed-forward layers, and strengthen conventional residual connections with m HC."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::heavily_compressed_attention",
+        "hop_index": 0,
+        "path_index": 1,
+        "score": 6.568255270088648,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s03::c04",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+        "evidence_quotes": [
+          "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+          "To enhance longcontext efficiency, we design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA).",
+          "By employing hybrid CSA and HCA, along with precision optimizations on computation and storage, DeepSeek-V4 series achieve significantly lower inference FLOPs and a substantially reduced KV cache size compared with DeepSeek-V3.2, especially in long-context settings.",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers, DeepSeekMoE for feed-forward layers, and strengthen conventional residual connections with m HC."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": 0,
+        "path_index": 2,
+        "score": 4.070445215464741,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s01::c00",
+          "deepseek_2025_v32_dsa::s03::c00"
+        ],
+        "evidence_quote": "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance. The key technical breakthroughs of DeepSeek-V3.2 are as follows: (1) DeepSeek Sparse Attention (DSA) : We introduce DSA...",
+        "evidence_quotes": [
+          "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance. The key technical breakthroughs of DeepSeek-V3.2 are as follows: (1) DeepSeek Sparse Attention (DSA) : We introduce DSA...",
+          "DeepSeek-V3.2 uses exactly the same architecture as DeepSeek-V3.2-Exp. Compared with DeepSeek-V3.1-Terminus, the last version of DeepSeek-V3.1, the only architectural modification of DeepSeek-V3.2 is the introduction of DeepSeek Sparse Attention (DSA) through continued training."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::grouped_query_attention",
+        "hop_index": 0,
+        "path_index": 3,
+        "score": 4.070445215464741,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s02::c00",
+          "bian_2025_arch_scaling::s05::c01"
+        ],
+        "evidence_quote": "In this work, we examine how key architectural factors, hidden size, the allocation of parameters between MLP and attention (mlp-to-attention ratio), and groupedquery attention (GQA), influence both inference cost and accuracy.",
+        "evidence_quotes": [
+          "In this work, we examine how key architectural factors, hidden size, the allocation of parameters between MLP and attention (mlp-to-attention ratio), and groupedquery attention (GQA), influence both inference cost and accuracy.",
+          "This design choice also provides flexibility to incorporate architectural variants such as grouped-query attention."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::manifold_constrained_hyper_connections",
+        "hop_index": 0,
+        "path_index": 4,
+        "score": 3.2074308390871007,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s04::c00",
+          "deepseek_2026_v4::s07::c00"
+        ],
+        "evidence_quote": "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (...) (2) ManifoldConstrained Hyper-Connections ( _m_ HC) that enhance conventional residual connections",
+        "evidence_quotes": [
+          "DeepSeek-V4 series incorporate several key upgrades in architecture and optimization: (...) (2) ManifoldConstrained Hyper-Connections ( _m_ HC) that enhance conventional residual connections",
+          "To strengthen modeling capability, we incorporate Manifold-Constrained Hyper-Connections ( m HC) (Xie et al., 2026) that upgrade conventional residual connections.",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers, DeepSeekMoE for feed-forward layers, and strengthen conventional residual connections with m HC.",
+          "As shown in Figure 2, DeepSeek-V4 series incorporate Manifold-Constrained Hyper-Connections ( m HC) (Xie et al., 2026) to strengthen the conventional residual connections between adjacent Transformer blocks."
+        ]
+      },
+      {
+        "source": "arch_component::deepseek_moe",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::multi_query_attention",
+        "hop_index": 0,
+        "path_index": 5,
+        "score": 2.6952006905314345,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s03::c01"
+        ],
+        "evidence_quote": "Therefore, we implement DSA based on the MQA (Shazeer, 2019) mode of MLA1 , where each latent vector (the key-value entry of MLA) will be shared across all query heads of the query token.",
+        "evidence_quotes": [
+          "Therefore, we implement DSA based on the MQA (Shazeer, 2019) mode of MLA1 , where each latent vector (the key-value entry of MLA) will be shared across all query heads of the query token."
+        ]
+      }
+    ],
+    "explored_rejected_edges": [
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::mmlu",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+        "evidence_quotes": [
+          "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher."
+        ]
+      },
+      {
+        "source": "paper::hoffmann_2022_chinchilla",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::chinchilla",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00",
+          "hoffmann_2022_chinchilla::s01::c02",
+          "hoffmann_2022_chinchilla::s01::c03",
+          "hoffmann_2022_chinchilla::s01::c04"
+        ],
+        "evidence_quote": "We test this hypothesis by training a predicted computeoptimal model, Chinchilla , that uses the same compute budget as Gopher but with 70B parameters and 4 × more more data.",
+        "evidence_quotes": [
+          "We test this hypothesis by training a predicted computeoptimal model, Chinchilla , that uses the same compute budget as Gopher but with 70B parameters and 4 × more more data.",
+          "Chinchilla outperforms Gopher and the other large models (see Section 4.2).",
+          "We verify this by training a more compute-optimal 70B model, called Chinchilla , on 1.4 trillion tokens.",
+          "|_Chinchilla_|70 Billion|1.4 Trillion|"
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::gopher",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00",
+          "hoffmann_2022_chinchilla::s01::c02",
+          "hoffmann_2022_chinchilla::s01::c03"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+          "Chinchilla outperforms Gopher and the other large models (see Section 4.2).",
+          "Not only does Chinchilla outperform its much larger counterpart, Gopher , but its reduced model size reduces inference cost considerably and greatly facilitates downstream uses on smaller hardware."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::gpt_3",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::jurassic_1",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::megatron_turing_nlg",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "Compared with the DeepSeek-V3 architecture (DeepSeek-AI, 2024), DeepSeek-V4 series retain the DeepSeekMoE framework (Dai et al., 2024) and Multi-Token Prediction (MTP) strategy",
+        "evidence_quotes": [
+          "Compared with the DeepSeek-V3 architecture (DeepSeek-AI, 2024), DeepSeek-V4 series retain the DeepSeekMoE framework (Dai et al., 2024) and Multi-Token Prediction (MTP) strategy",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers, DeepSeekMoE for feed-forward layers, and strengthen conventional residual connections with m HC."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::apex_codeforces",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c01"
+        ],
+        "evidence_quote": "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+        "evidence_quotes": [
+          "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon"
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::gpqa",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts.",
+        "evidence_quotes": [
+          "Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::hle",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c01",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+        "evidence_quotes": [
+          "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+          "Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::mmlu_pro",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts.",
+        "evidence_quotes": [
+          "Regarding educational knowledge — evaluated via MMLU-Pro (Wang et al., 2024b), HLE (Phan et al., 2025), and GPQA (Rein et al., 2023) — DeepSeek-V4-Pro-Max shows a marginal lead over its open-source counterparts."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::simpleqa",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c01"
+        ],
+        "evidence_quote": "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+        "evidence_quotes": [
+          "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon"
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::swe_verified",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c01"
+        ],
+        "evidence_quote": "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+        "evidence_quotes": [
+          "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon"
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v4",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::terminal_bench_2_0",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c01"
+        ],
+        "evidence_quote": "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon",
+        "evidence_quotes": [
+          "Figure 1 | Left : benchmark performance of DeepSeek-V4-Pro-Max and its counterparts... SimpleQA HLE Apex Codeforces SWE Terminal Toolathlon"
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::causal_self_attention_mechanism",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s05::c00"
+        ],
+        "evidence_quote": "secondly, we design a hybrid attention architecture, which greatly improves long-context efficiency through Compressed Sparse Attention and Heavily Compressed Attention.",
+        "evidence_quotes": [
+          "secondly, we design a hybrid attention architecture, which greatly improves long-context efficiency through Compressed Sparse Attention and Heavily Compressed Attention."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::causal_self_attention_mechanism",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s02::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "(1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+        "evidence_quotes": [
+          "(1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+          "2.3 Hybrid Attention with CSA and HCA ... 2.3.1 Compressed Sparse Attention",
+          "To enhance longcontext efficiency, we design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA).",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers"
+        ]
+      },
+      {
+        "source": "arch_component::causal_self_attention_mechanism",
+        "relation_type": "REQUIRES",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s03::c02"
+        ],
+        "evidence_quote": "CSA compresses the KV caches along the sequence dimension and then performs DeepSeek Sparse Attention (DSA) (DeepSeekAI, 2025), whereas HCA applies more aggressive compression to the KV caches but keeps dense attention.",
+        "evidence_quotes": [
+          "CSA compresses the KV caches along the sequence dimension and then performs DeepSeek Sparse Attention (DSA) (DeepSeekAI, 2025), whereas HCA applies more aggressive compression to the KV caches but keeps dense attention."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::heavily_compressed_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s05::c00"
+        ],
+        "evidence_quote": "secondly, we design a hybrid attention architecture, which greatly improves long-context efficiency through Compressed Sparse Attention and Heavily Compressed Attention.",
+        "evidence_quotes": [
+          "secondly, we design a hybrid attention architecture, which greatly improves long-context efficiency through Compressed Sparse Attention and Heavily Compressed Attention."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::heavily_compressed_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s02::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s04::c00"
+        ],
+        "evidence_quote": "(1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+        "evidence_quotes": [
+          "(1) a hybrid attention architecture that combines Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA) to improve long-context efficiency",
+          "2.3 Hybrid Attention with CSA and HCA ... 2.3.2 Heavily Compressed Attention",
+          "To enhance longcontext efficiency, we design a hybrid attention mechanism combining Compressed Sparse Attention (CSA) and Heavily Compressed Attention (HCA).",
+          "We use hybrid CSA (Compressed Sparse Attention) and HCA (Heavily Compressed Attention) for attention layers"
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::sparse_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s07::c00"
+        ],
+        "evidence_quote": "The post-training of DeepSeek-V3.2 also employs sparse attention in the same way as the sparse continued pre-training stage.",
+        "evidence_quotes": [
+          "The post-training of DeepSeek-V3.2 also employs sparse attention in the same way as the sparse continued pre-training stage."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "training_method::reinforcement_learning",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s07::c02"
+        ],
+        "evidence_quote": "DeepSeek-V3.2 integrates reasoning, agent, and human alignment data distilled from specialists, undergoing thousands of steps of continued RL training to reach the final checkpoints.",
+        "evidence_quotes": [
+          "DeepSeek-V3.2 integrates reasoning, agent, and human alignment data distilled from specialists, undergoing thousands of steps of continued RL training to reach the final checkpoints.",
+          "This model was trained exclusively on reasoning data with a reduced length penalty during RL."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::international_mathematical_olympiad_2025",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s01::c00"
+        ],
+        "evidence_quote": "Notably, our high-compute variant, DeepSeek-V3.2-Speciale, surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the International Olympiad in Informatics (IOI).",
+        "evidence_quotes": [
+          "Notably, our high-compute variant, DeepSeek-V3.2-Speciale, surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the International Olympiad in Informatics (IOI)."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::international_olympiad_in_informatics",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s01::c00"
+        ],
+        "evidence_quote": "Notably, our high-compute variant, DeepSeek-V3.2-Speciale, surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the International Olympiad in Informatics (IOI).",
+        "evidence_quotes": [
+          "Notably, our high-compute variant, DeepSeek-V3.2-Speciale, surpasses GPT-5 and exhibits reasoning proficiency on par with Gemini-3.0-Pro, achieving gold-medal performance in both the 2025 International Mathematical Olympiad (IMO) and the International Olympiad in Informatics (IOI)."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_v32_dsa",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::deepseek_v3_2",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s01::c00",
+          "deepseek_2025_v32_dsa::s02::c02",
+          "deepseek_2025_v32_dsa::s07::c00",
+          "deepseek_2025_v32_dsa::s07::c02"
+        ],
+        "evidence_quote": "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance.",
+        "evidence_quotes": [
+          "We introduce DeepSeek-V3.2, a model that harmonizes high computational efficiency with superior reasoning and agent performance.",
+          "DeepSeek-V3.2 achieves similar performance with Kimi-k2-thinking and GPT-5 across multiple reasoning benchmarks.",
+          "After continued pre-training, we perform post-training to create the final DeepSeek-V3.2.",
+          "DeepSeek-V3.2 integrates reasoning, agent, and human alignment data distilled from specialists, undergoing thousands of steps of continued RL training to reach the final checkpoints.",
+          "To investigate the potential of extended thinking, we also developed an experimental variant, DeepSeek-V3.2-Speciale."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "benchmark_dataset::evalsys",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s02::c02"
+        ],
+        "evidence_quote": "Furthermore, DeepSeek-V3.2 significantly advances the agentic capabilities of open models, demonstrating exceptional proficiency on the long-tail agent tasks introduced in EvalSys (2025); Li et al. (2025); Luo et al. (2025).",
+        "evidence_quotes": [
+          "Furthermore, DeepSeek-V3.2 significantly advances the agentic capabilities of open models, demonstrating exceptional proficiency on the long-tail agent tasks introduced in EvalSys (2025); Li et al. (2025); Luo et al. (2025)."
+        ]
+      },
+      {
+        "source": "arch_component::deepseek_moe",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::fine_grained_token_selection_mechanism",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s03::c00"
+        ],
+        "evidence_quote": "The prototype of DSA primarily consists of two components: a lightning indexer and a fine-grained token selection mechanism.",
+        "evidence_quotes": [
+          "The prototype of DSA primarily consists of two components: a lightning indexer and a fine-grained token selection mechanism."
+        ]
+      },
+      {
+        "source": "arch_component::deepseek_moe",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::lightning_indexer",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s03::c00"
+        ],
+        "evidence_quote": "The prototype of DSA primarily consists of two components: a lightning indexer and a fine-grained token selection mechanism.",
+        "evidence_quotes": [
+          "The prototype of DSA primarily consists of two components: a lightning indexer and a fine-grained token selection mechanism."
+        ]
+      },
+      {
+        "source": "arch_component::deepseek_moe",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::multi_head_latent_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s03::c01"
+        ],
+        "evidence_quote": "For the consideration of continued training from DeepSeekV3.1-Terminus, we instantiate DSA based on MLA (DeepSeek-AI, 2024) for DeepSeek-V3.2.",
+        "evidence_quotes": [
+          "For the consideration of continued training from DeepSeekV3.1-Terminus, we instantiate DSA based on MLA (DeepSeek-AI, 2024) for DeepSeek-V3.2."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v2::s01::c00",
+          "deepseek_2024_v2::s03::c03",
+          "deepseek_2024_v2::s03::c04"
+        ],
+        "evidence_quote": "DeepSeek-V2 adopts innovative architectures including Multi-head Latent Attention (MLA) and DeepSeekMoE.",
+        "evidence_quotes": [
+          "DeepSeek-V2 adopts innovative architectures including Multi-head Latent Attention (MLA) and DeepSeekMoE.",
+          "Figure 2 | Illustration of the architecture of DeepSeek-V2. MLA ensures efficient inference by significantly reducing the KV cache for generation, and DeepSeekMoE enables training strong models at an economical cost through the sparse architecture.",
+          "In order to facilitate further research and development on MLA and DeepSeekMoE, we also release DeepSeek-V2-Lite, a smaller model equipped with MLA and DeepSeekMoE, for the open-source community."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v3::s01::c00",
+          "deepseek_2024_v3::s03::c01",
+          "deepseek_2024_v3::s08::c00"
+        ],
+        "evidence_quote": "To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2.",
+        "evidence_quotes": [
+          "To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2.",
+          "...and DeepSeekMoE (Dai et al., 2024) for cost-effective training.",
+          "We first introduce the basic architecture of DeepSeek-V3, featured by Multi-head Latent Attention (MLA) (DeepSeek-AI, 2024c) for efficient inference and DeepSeekMoE (Dai et al., 2024) for economical training."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2024_v2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v2::s03::c01",
+          "deepseek_2024_v2::s04::c00"
+        ],
+        "evidence_quote": "For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization.",
+        "evidence_quotes": [
+          "For Feed-Forward Networks (FFNs), we follow the DeepSeekMoE architecture (Dai et al., 2024), which adopts fine-grained expert segmentation and shared expert isolation for higher potential in expert specialization.",
+          "For FFNs, we adopt the DeepSeekMoE architecture (Dai et al., 2024), a high-performance MoE architecture that enables training strong models at an economical cost."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2024_v3",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v3::s02::c00"
+        ],
+        "evidence_quote": "2.1.2 DeepSeekMoE with Auxiliary-Loss-Free Load Balancing",
+        "evidence_quotes": [
+          "2.1.2 DeepSeekMoE with Auxiliary-Loss-Free Load Balancing"
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::deepseek_moe",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s05::c00",
+          "deepseek_2026_v4::s06::c00"
+        ],
+        "evidence_quote": "For the Mixture-ofExperts (MoE) components, we still adopt the DeepSeekMoE (Dai et al., 2024) architecture, with only minor adjustments from DeepSeek-V3.",
+        "evidence_quotes": [
+          "For the Mixture-ofExperts (MoE) components, we still adopt the DeepSeekMoE (Dai et al., 2024) architecture, with only minor adjustments from DeepSeek-V3.",
+          "As previous DeepSeek-series models (DeepSeek-AI, 2024; DeepSeek-AI, 2024), DeepSeek-V4 series also adopt the DeepSeekMoE paradigm (Dai et al., 2024) for FeedForward Networks (FFNs), which sets fine-grained routed experts and shared experts."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::inference_costs",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s03::c00"
+        ],
+        "evidence_quote": "A major limitation of existing scaling laws is their omission of inference costs, which constitute the dominant expense in deploying large models in real-world applications Sardana et al. (2023); Park et al. (2024).",
+        "evidence_quotes": [
+          "A major limitation of existing scaling laws is their omission of inference costs, which constitute the dominant expense in deploying large models in real-world applications Sardana et al. (2023); Park et al. (2024)."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "CITES_INSPIRED_BY",
+        "target": "paper::hoffmann_2022_chinchilla",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s04::c00"
+        ],
+        "evidence_quote": "To fit the learnable parameters in Eq. (1), Chinchilla Hoffmann et al. (2022) employs two strategies...",
+        "evidence_quotes": [
+          "To fit the learnable parameters in Eq. (1), Chinchilla Hoffmann et al. (2022) employs two strategies..."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "EXTENDS",
+        "target": "training_method::chinchilla_framework",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s02::c00"
+        ],
+        "evidence_quote": "We introduce a conditional scaling law that augments the Chinchilla framework with architectural information, along with a search framework for identifying architectures that are simultaneously inference-efficient and accurate.",
+        "evidence_quotes": [
+          "We introduce a conditional scaling law that augments the Chinchilla framework with architectural information, along with a search framework for identifying architectures that are simultaneously inference-efficient and accurate."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::conditional_scaling_law",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s02::c01"
+        ],
+        "evidence_quote": "Our conditional scaling law enables concurrent gains in throughput and reductions in predicted training loss under a fixed parameter budget.",
+        "evidence_quotes": [
+          "Our conditional scaling law enables concurrent gains in throughput and reductions in predicted training loss under a fixed parameter budget."
+        ]
+      },
+      {
+        "source": "paper::bian_2025_arch_scaling",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::llama_3_2",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bian_2025_arch_scaling::s02::c00"
+        ],
+        "evidence_quote": "Under the same training budget, optimized architectures achieve up to 2.1% higher accuracy and 42% greater inference throughput compared to LLaMA-3.2.",
+        "evidence_quotes": [
+          "Under the same training budget, optimized architectures achieve up to 2.1% higher accuracy and 42% greater inference throughput compared to LLaMA-3.2."
+        ]
+      },
+      {
+        "source": "model_family::gemma_3",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::grouped_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "gemma_2025_gemma3::s03::c00"
+        ],
+        "evidence_quote": "We use a Grouped-Query Attention (GQA) (Ainslie et al., 2023) with post-norm and pre-norm with RMSNorm (Zhang and Sennrich, 2019).",
+        "evidence_quotes": [
+          "We use a Grouped-Query Attention (GQA) (Ainslie et al., 2023) with post-norm and pre-norm with RMSNorm (Zhang and Sennrich, 2019)."
+        ]
+      },
+      {
+        "source": "paper::ainslie_2023_gqa",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::grouped_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s05::c00"
+        ],
+        "evidence_quote": "For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptrained versions of T5 XXL with multi-query and grouped-query attention.",
+        "evidence_quotes": [
+          "For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptrained versions of T5 XXL with multi-query and grouped-query attention."
+        ]
+      },
+      {
+        "source": "paper::shah_2024_flashattention3",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::grouped_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "shah_2024_flashattention3::s07::c03"
+        ],
+        "evidence_quote": "For multi-query attention [51] and grouped query attention [3], we follow the approach in FlashAttention-2 and adjust the tensor indexing to avoid duplicating K and V in HBM.",
+        "evidence_quotes": [
+          "For multi-query attention [51] and grouped query attention [3], we follow the approach in FlashAttention-2 and adjust the tensor indexing to avoid duplicating K and V in HBM."
+        ]
+      },
+      {
+        "source": "paper::ainslie_2023_gqa",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::grouped_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s01::c00",
+          "ainslie_2023_gqa::s02::c00",
+          "ainslie_2023_gqa::s03::c00",
+          "ainslie_2023_gqa::s04::c00",
+          "ainslie_2023_gqa::s09::c00"
+        ],
+        "evidence_quote": "and (2) introduce grouped-query attention (GQA), a generalization of multi-query attention which uses an intermediate (more than one, less than number of query heads) number of key-value heads.",
+        "evidence_quotes": [
+          "and (2) introduce grouped-query attention (GQA), a generalization of multi-query attention which uses an intermediate (more than one, less than number of query heads) number of key-value heads.",
+          "Second, we propose grouped-query attention (GQA), an interpolation between multi-head and multi-query attention with single key and value heads per subgroup of query heads .",
+          "Grouped-query attention instead shares single key and value heads for each group of query heads, interpolating between multi-head and multi-query attention.",
+          "Grouped-query attention divides query heads into G groups , each of which shares a single key head and value head.",
+          "Moreover, we introduce grouped-query attention, an interpolation of multi-query and multi-head attention that achieves quality close to multi-head at comparable speed to multi-query attention."
+        ]
+      },
+      {
+        "source": "arch_component::grouped_query_attention",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::kv_cache_memory_bandwidth",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v2::s05::c00"
+        ],
+        "evidence_quote": "In order to reduce the KV cache, Multi-Query Attention (MQA) (Shazeer, 2019) and Grouped-Query Attention (GQA) (Ainslie et al., 2023) are proposed.",
+        "evidence_quotes": [
+          "In order to reduce the KV cache, Multi-Query Attention (MQA) (Shazeer, 2019) and Grouped-Query Attention (GQA) (Ainslie et al., 2023) are proposed."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_engram",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::manifold_constrained_hyper_connections",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_engram::s06::c01"
+        ],
+        "evidence_quote": "Unless otherwise stated, all experiments utilize this integration with Manifold-Constrained Hyper-Connections ( M = 4 ) (Xie et al., 2025).",
+        "evidence_quotes": [
+          "Unless otherwise stated, all experiments utilize this integration with Manifold-Constrained Hyper-Connections ( M = 4 ) (Xie et al., 2025)."
+        ]
+      },
+      {
+        "source": "arch_component::manifold_constrained_hyper_connections",
+        "relation_type": "EXTENDS",
+        "target": "arch_component::hyper_connections",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_mhc::s01::c00",
+          "deepseek_2025_mhc::s01::c01"
+        ],
+        "evidence_quote": "We anticipate that m HC, as a flexible and practical extension of HC, will contribute to a deeper understanding of topological architecture design and suggest promising directions for the evolution of foundational models.",
+        "evidence_quotes": [
+          "We anticipate that m HC, as a flexible and practical extension of HC, will contribute to a deeper understanding of topological architecture design and suggest promising directions for the evolution of foundational models.",
+          "Unlike the unconstrained HC, m HC focuses on optimizing the residual connection space by projecting the matrices onto a constrained manifold to ensure stability."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_mhc",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::manifold_constrained_hyper_connections",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_mhc::s01::c00",
+          "deepseek_2025_mhc::s01::c01",
+          "deepseek_2025_mhc::s02::c00",
+          "deepseek_2025_mhc::s03::c03",
+          "deepseek_2025_mhc::s03::c04",
+          "deepseek_2025_mhc::s06::c01"
+        ],
+        "evidence_quote": "To address these challenges, we propose Manifold-Constrained Hyper-Connections ( m HC ), a general framework that projects the residual connection space of HC onto a specific manifold to restore the identity mapping property, while incorporating rigorous infrastructure optimization to ensure efficiency.",
+        "evidence_quotes": [
+          "To address these challenges, we propose Manifold-Constrained Hyper-Connections ( m HC ), a general framework that projects the residual connection space of HC onto a specific manifold to restore the identity mapping property, while incorporating rigorous infrastructure optimization to ensure efficiency.",
+          "This figure compares the structural design of (a) standard Residual Connection, (b) Hyper-Connections (HC), and (c) our proposed Manifold-Constrained Hyper-Connections ( m HC ).",
+          "Manifold-Constrained Hyper-Connections",
+          "To address these challenges, we propose Manifold-Constrained Hyper-Connections ( m HC ), as shown in Fig. 1(c), a general framework that projects the residual connection space of HC onto a specific manifold to restore the identity mapping property, while incorporating rigorous infrastructure optimization to ensure efficiency.",
+          "Extensive experiments on language model pretraining demonstrate that m HC exhibits exceptional stability and scalability while maintaining the performance advantages of HC.",
+          "Building upon HC, the proposed _m_ HC restricts the residual connection space onto a specific manifold to restore the identity mapping property, while also incorporating rigorous infrastructure optimizations to ensure efficiency."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2026_v4",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::manifold_constrained_hyper_connections",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2026_v4::s01::c00",
+          "deepseek_2026_v4::s02::c00",
+          "deepseek_2026_v4::s03::c02",
+          "deepseek_2026_v4::s04::c00",
+          "deepseek_2026_v4::s05::c00",
+          "deepseek_2026_v4::s07::c00"
+        ],
+        "evidence_quote": "(2) ManifoldConstrained Hyper-Connections ( _m_ HC) that enhance conventional residual connections",
+        "evidence_quotes": [
+          "(2) ManifoldConstrained Hyper-Connections ( _m_ HC) that enhance conventional residual connections",
+          "2.2 Manifold-Constrained Hyper-Connections",
+          "To strengthen modeling capability, we incorporate Manifold-Constrained Hyper-Connections ( m HC) (Xie et al., 2026) that upgrade conventional residual connections.",
+          "strengthen conventional residual connections with m HC.",
+          "firstly, we introduce the Manifold-Constrained Hyper-Connections ( m HC) (Xie et al., 2026) to strengthen conventional residual connections",
+          "As shown in Figure 2, DeepSeek-V4 series incorporate Manifold-Constrained Hyper-Connections ( m HC) (Xie et al., 2026) to strengthen the conventional residual connections between adjacent Transformer blocks."
+        ]
+      },
+      {
+        "source": "arch_component::manifold_constrained_hyper_connections",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::unbounded_signal_amplification_or_attenuation",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_mhc::s03::c03"
+        ],
+        "evidence_quote": "This characteristic facilitates a well-conditioned signal propagation where the feature mean is conserved, and the signal norm is strictly regularized, effectively mitigating the risk of vanishing or exploding signals.",
+        "evidence_quotes": [
+          "This characteristic facilitates a well-conditioned signal propagation where the feature mean is conserved, and the signal norm is strictly regularized, effectively mitigating the risk of vanishing or exploding signals."
+        ]
+      },
+      {
+        "source": "paper::ainslie_2023_gqa",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::multi_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s05::c00"
+        ],
+        "evidence_quote": "For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptrained versions of T5 XXL with multi-query and grouped-query attention.",
+        "evidence_quotes": [
+          "For our main experiments we consider T5 Large and XXL with multi-head attention, as well as uptrained versions of T5 XXL with multi-query and grouped-query attention."
+        ]
+      },
+      {
+        "source": "paper::shah_2024_flashattention3",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::multi_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "shah_2024_flashattention3::s07::c03"
+        ],
+        "evidence_quote": "For multi-query attention [51] and grouped query attention [3], we follow the approach in FlashAttention-2 and adjust the tensor indexing to avoid duplicating K and V in HBM.",
+        "evidence_quotes": [
+          "For multi-query attention [51] and grouped query attention [3], we follow the approach in FlashAttention-2 and adjust the tensor indexing to avoid duplicating K and V in HBM."
+        ]
+      },
+      {
+        "source": "arch_component::multi_query_attention",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::quality_degradation",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s01::c00"
+        ],
+        "evidence_quote": "However, MQA can lead to quality degradation, and moreover it may not be desirable to train a separate model just for faster inference.",
+        "evidence_quotes": [
+          "However, MQA can lead to quality degradation, and moreover it may not be desirable to train a separate model just for faster inference."
+        ]
+      },
+      {
+        "source": "paper::shazeer_2019_mqa",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::multi_query_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "shazeer_2019_mqa::s01::c00",
+          "shazeer_2019_mqa::s02::c00",
+          "shazeer_2019_mqa::s10::c00",
+          "shazeer_2019_mqa::s10::c01",
+          "shazeer_2019_mqa::s11::c00"
+        ],
+        "evidence_quote": "We propose a variant called multi-query attention, where the keys and values are shared across all of the different attention \"heads\", greatly reducing the size of these tensors and hence the memory bandwidth requirements of incremental decoding.",
+        "evidence_quotes": [
+          "We propose a variant called multi-query attention, where the keys and values are shared across all of the different attention \"heads\", greatly reducing the size of these tensors and hence the memory bandwidth requirements of incremental decoding.",
+          "propose an architectural variation (multi-query attention) which greatly improves inference speed with only minor quality degradation.",
+          "We introduce multi-query Attention as a variation of multi-head attention as described in [Vaswani et al., 2017].",
+          "Multi−query Self −Attention ( one step ) .",
+          "In our experimental section, we will show that the performance gains are real and that model quality remains high."
+        ]
+      },
+      {
+        "source": "arch_component::multi_query_attention",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::kv_cache_memory_bandwidth",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v2::s05::c00"
+        ],
+        "evidence_quote": "In order to reduce the KV cache, Multi-Query Attention (MQA) (Shazeer, 2019) and Grouped-Query Attention (GQA) (Ainslie et al., 2023) are proposed.",
+        "evidence_quotes": [
+          "In order to reduce the KV cache, Multi-Query Attention (MQA) (Shazeer, 2019) and Grouped-Query Attention (GQA) (Ainslie et al., 2023) are proposed."
+        ]
+      },
+      {
+        "source": "arch_component::multi_query_attention",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::memory_bandwidth_overhead",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s09::c00"
+        ],
+        "evidence_quote": "Multi-query attention reduces this overhead at the cost of decreased model capacity and quality.",
+        "evidence_quotes": [
+          "Multi-query attention reduces this overhead at the cost of decreased model capacity and quality."
+        ]
+      },
+      {
+        "source": "arch_component::multi_query_attention",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::memory_bandwidth_overhead_from_loading_decoder_weights_and_all_attention_keys_and_values",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ainslie_2023_gqa::s02::c00"
+        ],
+        "evidence_quote": "The memory bandwidth from loading keys and values can be sharply reduced through multi-query attention (Shazeer, 2019), which uses multiple query heads but single key and value heads.",
+        "evidence_quotes": [
+          "The memory bandwidth from loading keys and values can be sharply reduced through multi-query attention (Shazeer, 2019), which uses multiple query heads but single key and value heads."
+        ]
+      },
+      {
+        "source": "arch_component::multi_query_attention",
+        "relation_type": "REPLACES_IN",
+        "target": "arch_component::multi_head_attention",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "shazeer_2019_mqa::s01::c00",
+          "shazeer_2019_mqa::s12::c00"
+        ],
+        "evidence_quote": "We propose a variant called multi-query attention, where the keys and values are shared across all of the different attention \"heads\", greatly reducing the size of these tensors and hence the memory bandwidth requirements of incremental decoding.",
+        "evidence_quotes": [
+          "We propose a variant called multi-query attention, where the keys and values are shared across all of the different attention \"heads\", greatly reducing the size of these tensors and hence the memory bandwidth requirements of incremental decoding.",
+          "In our \"multi-query\" model, we replace all of the attention layers in the model to multi-query attention."
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "entity_id": "model_family::chinchilla",
+        "canonical_name": "Chinchilla",
+        "entity_type": "ModelFamily",
+        "role": "seed",
+        "aliases": [
+          "Chinchilla models",
+          "model"
+        ],
+        "description": "A compute-optimal transformer language model with 70B parameters.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::causal_self_attention_mechanism",
+        "canonical_name": "causal self-attention mechanism",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "causal self-attention",
+          "Compressed Sparse Attention",
+          "CSA",
+          "hybrid CSA"
+        ],
+        "description": "An attention mechanism evaluated in terms of arithmetic intensity during training, prefilling, and auto-regressive decoding.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::deepseek_moe",
+        "canonical_name": "DeepSeekMoE",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "Fine-Grained Expert Segmentation with Shared Experts",
+          "DeepSeek MoE Architecture",
+          "DeepSeekMoE sparse architecture",
+          "DeepSeekMoE architecture",
+          "DeepSeek Sparse Attention",
+          "DSA",
+          "DSA attention mechanism"
+        ],
+        "description": "A Mixture-of-Experts architecture that enables training strong models at an economical cost through sparse computation.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::manifold_constrained_hyper_connections",
+        "canonical_name": "Manifold-Constrained Hyper-Connections",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "m HC",
+          "mHC",
+          "Hyper-Connections",
+          "HC"
+        ],
+        "description": "A general framework that projects the residual connection space of HC onto a specific manifold to restore the identity mapping property.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v3_2",
+        "canonical_name": "DeepSeek-V3.2",
+        "entity_type": "ModelFamily",
+        "role": "selected_path",
+        "aliases": [
+          "DeepSeek-V3.2-Speciale",
+          "DeepSeek-V3.2-Exp"
+        ],
+        "description": "An open large language model family that harmonizes high computational efficiency with superior reasoning and agent performance.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::heavily_compressed_attention",
+        "canonical_name": "Heavily Compressed Attention",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "HCA",
+          "hybrid HCA"
+        ],
+        "description": "An attention mechanism combined in the hybrid attention architecture to improve long-context efficiency.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::multi_query_attention",
+        "canonical_name": "Multi-Query Attention",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "MQA",
+          "Multi-query attention",
+          "Multi Query Attention",
+          "Multi-query Self-Attention",
+          "incremental Multi-Query Attention",
+          "multi-query",
+          "multi-query attention model",
+          "multiquery model"
+        ],
+        "description": "An efficient variant of attention mechanisms.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::grouped_query_attention",
+        "canonical_name": "Grouped-Query Attention",
+        "entity_type": "ArchComponent",
+        "role": "selected_path",
+        "aliases": [
+          "GQA",
+          "Grouped Query Attention",
+          "Grouped-query attention",
+          "GQA-G",
+          "GQA-1",
+          "GQA-H",
+          "GQA-8-XXL",
+          "GQA-8"
+        ],
+        "description": "An efficient variant of attention mechanisms.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::bian_2025_arch_scaling",
+        "canonical_name": "Scaling Laws Meet Model Architecture: Toward Inference-Efficient LLMs",
+        "entity_type": "Paper",
+        "role": "selected_path",
+        "aliases": [
+          "bian_2025_arch_scaling",
+          "Scaling Laws Meet Model Architecture"
+        ],
+        "description": "Conference paper published at ICLR 2026 addressing inference-efficient LLM architectures through scaling laws.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v4",
+        "canonical_name": "DeepSeek-V4",
+        "entity_type": "ModelFamily",
+        "role": "selected_path",
+        "aliases": [
+          "DeepSeek-V4 series",
+          "DeepSeek-V4-Pro",
+          "DeepSeek-V4-Flash",
+          "DeepSeek-V4-Pro-Max",
+          "DeepSeek-V4-Flash-Max"
+        ],
+        "description": "A series of Mixture-of-Experts language models supporting a context length of one million tokens.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::mmlu",
+        "canonical_name": "MMLU",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Massive Multitask Language Understanding benchmark.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::hoffmann_2022_chinchilla",
+        "canonical_name": "Training Compute-Optimal Large Language Models (Chinchilla)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "hoffmann_2022_chinchilla",
+          "Chinchilla",
+          "Training Compute-Optimal Large Language Models"
+        ],
+        "description": "Paper presenting an analysis of trade-offs between model size and training tokens given a fixed FLOPs budget.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::gopher",
+        "canonical_name": "Gopher",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Gopher models"
+        ],
+        "description": "A large language model compared against Chinchilla.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::gpt_3",
+        "canonical_name": "GPT-3",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "GPT3",
+          "Generative Pre-trained Transformer 3",
+          "GPT",
+          "GPT-3 models"
+        ],
+        "description": "Autoregressive language models developed by OpenAI.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::jurassic_1",
+        "canonical_name": "Jurassic-1",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::megatron_turing_nlg",
+        "canonical_name": "Megatron-Turing NLG",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::apex_codeforces",
+        "canonical_name": "Apex Codeforces",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::gpqa",
+        "canonical_name": "GPQA",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::hle",
+        "canonical_name": "HLE",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Humanity's Last Exam"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::mmlu_pro",
+        "canonical_name": "MMLU-Pro",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::simpleqa",
+        "canonical_name": "SimpleQA",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::swe_verified",
+        "canonical_name": "SWE Verified",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::terminal_bench_2_0",
+        "canonical_name": "Terminal Bench 2.0",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2026_v4",
+        "canonical_name": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (CSA + HCA + mHC)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2026_v4",
+          "DeepSeek-V4"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::sparse_attention",
+        "canonical_name": "Sparse Attention",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "A sparse attention mechanism used in the model architecture.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::reinforcement_learning",
+        "canonical_name": "Reinforcement Learning",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "RL"
+        ],
+        "description": "Reinforcement learning phase in post-training.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::international_mathematical_olympiad_2025",
+        "canonical_name": "International Mathematical Olympiad 2025",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "2025 International Mathematical Olympiad (IMO)"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::international_olympiad_in_informatics",
+        "canonical_name": "International Olympiad in Informatics",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "IOI"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2025_v32_dsa",
+        "canonical_name": "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models (DSA)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2025_v32_dsa",
+          "DeepSeek-V3.2",
+          "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"
+        ],
+        "description": "Research paper introducing the DeepSeek-V3.2 model.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::evalsys",
+        "canonical_name": "EvalSys",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Benchmark or dataset introducing long-tail agent tasks.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::fine_grained_token_selection_mechanism",
+        "canonical_name": "fine-grained token selection mechanism",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Retrieves key-value entries corresponding to top-k index scores computed by the lightning indexer.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::lightning_indexer",
+        "canonical_name": "lightning indexer",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Computes index scores using indexer heads, query and key vectors, and a ReLU activation function.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::multi_head_latent_attention",
+        "canonical_name": "Multi-head Latent Attention",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "MLA",
+          "Multi-Head Latent Attention",
+          "Low-Rank Key-Value Joint Compression Attention"
+        ],
+        "description": "An efficient variant of attention mechanisms.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v2",
+        "canonical_name": "DeepSeek-V2",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek V2",
+          "DeepSeek-V2 chat versions",
+          "DeepSeek-V2 MoE",
+          "DeepSeek-V2 Chat",
+          "DeepSeek-V2 Chat (RL)",
+          "DeepSeek-V2-Lite"
+        ],
+        "description": "A strong, economical, and efficient mixture-of-experts language model.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v3",
+        "canonical_name": "DeepSeek-V3",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek V3",
+          "DeepSeek-V3.2",
+          "DeepSeek-V3-Base",
+          "DeepSeek-V3 base",
+          "DeepSeek-V3 pipeline",
+          "DeepSeekv3"
+        ],
+        "description": "Previous generation baseline model family.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2024_v2",
+        "canonical_name": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model (MLA)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2024_v2",
+          "DeepSeek-V2",
+          "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+          "MLA"
+        ],
+        "description": "Paper introducing DeepSeek-V2 featuring Multi-Head Latent Attention and DeepSeekMoE.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2024_v3",
+        "canonical_name": "DeepSeek-V3 Technical Report (Aux-Loss-Free MoE & FP8 Pre-Training)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2024_v3",
+          "DeepSeek-V3 Technical Report"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::inference_costs",
+        "canonical_name": "Inference Costs",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "inference expenses"
+        ],
+        "description": "The dominant expense and practical challenge in deploying large language models at scale.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::chinchilla_framework",
+        "canonical_name": "Chinchilla framework",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "A framework for scaling laws that is augmented with architectural information in this work.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::conditional_scaling_law",
+        "canonical_name": "conditional scaling law",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "A scaling law enabling concurrent gains in throughput and reductions in predicted training loss.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::llama_3_2",
+        "canonical_name": "LLaMA-3.2",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Open-source baseline model used for comparison.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::gemma_3",
+        "canonical_name": "Gemma 3",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Gemma 3 models",
+          "Gemma",
+          "Gemma-3- -IT",
+          "Gemma 3 IT"
+        ],
+        "description": "A family of models trained with knowledge distillation featuring architecture modifications, multilingual capabilities, and image understanding.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::ainslie_2023_gqa",
+        "canonical_name": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "ainslie_2023_gqa",
+          "GQA"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::shah_2024_flashattention3",
+        "canonical_name": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-Precision",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "shah_2024_flashattention3",
+          "FlashAttention-3",
+          "FlashAttention"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::kv_cache_memory_bandwidth",
+        "canonical_name": "KV Cache Memory Bandwidth Bottleneck",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "KV Cache Bottleneck",
+          "Key-Value Cache Memory Footprint",
+          "KV Cache HBM Bandwidth Overhead",
+          "heavy Key-Value cache bottleneck"
+        ],
+        "description": "Heavy Key-Value cache that limits inference efficiency during generation.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2026_engram",
+        "canonical_name": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for LLMs (Engram)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2026_engram",
+          "Conditional Memory via Scalable Lookup",
+          "Engram"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::hyper_connections",
+        "canonical_name": "Hyper-Connections",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "HC"
+        ],
+        "description": "An extension of the residual connection paradigm that expands the residual stream width and diversifies connectivity patterns.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2025_mhc",
+        "canonical_name": "mHC: Manifold-Constrained Hyper-Connections",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "deepseek_2025_mhc",
+          "mHC"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::unbounded_signal_amplification_or_attenuation",
+        "canonical_name": "unbounded signal amplification or attenuation",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Discrepancy in composite mapping failing to preserve the global mean of features, leading to instability during large-scale training.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::quality_degradation",
+        "canonical_name": "Quality Degradation",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Quality degradation caused by using a single key-value head in multi-query attention.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::shazeer_2019_mqa",
+        "canonical_name": "Fast Transformer Decoding: One Write-Head is All You Need (MQA)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "shazeer_2019_mqa",
+          "Fast Transformer Decoding",
+          "Fast Transformer Decoding: One Write-Head is All You Need",
+          "MQA",
+          "MQA paper"
+        ],
+        "description": "Paper introducing Multi-Query Attention.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::memory_bandwidth_overhead",
+        "canonical_name": "Memory Bandwidth Overhead",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "memory bandwidth overhead from loading keys and values"
+        ],
+        "description": "Overhead caused by loading the key-value cache during attention.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::memory_bandwidth_overhead_from_loading_decoder_weights_and_all_attention_keys_and_values",
+        "canonical_name": "memory bandwidth overhead from loading decoder weights and all attention keys and values",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Autoregressive decoder inference bottleneck caused by memory bandwidth overhead from loading decoder weights and all attention keys and values at every decoding step.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::multi_head_attention",
+        "canonical_name": "Multi-Head Attention",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "MHA",
+          "Multi-Head Self-Attention",
+          "Scaled Dot-Product Multi-Head Attention",
+          "Standard Multi-Head Attention",
+          "multi-head self-attention mechanism",
+          "MultiHead",
+          "Multi-head",
+          "multi-head self-attention sub-layer"
+        ],
+        "description": "Proposed by Noam.",
+        "source_chunk_ids": []
+      }
+    ],
+    "rejected_edges_truncated": 8
+  },
+  "funnel_trace": {
+    "query": "Which architectural components show up in more than one model family across this 35-paper corpus?",
+    "dense_top_k": [
+      {
+        "chunk_id": "deepseek_2025_mhc::s05::c00",
+        "paper_id": "deepseek_2025_mhc",
+        "rank": 1,
+        "score": 0.7328,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2026_engram::s02::c00",
+        "paper_id": "deepseek_2026_engram",
+        "rank": 2,
+        "score": 0.7213,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_mhc::s04::c00",
+        "paper_id": "deepseek_2025_mhc",
+        "rank": 3,
+        "score": 0.7204,
+        "source_origin": null
+      }
+    ],
+    "bm25_top_k": [
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c01",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 1,
+        "score": 2.7,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s05::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 2,
+        "score": 2.2,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 3,
+        "score": 2.2,
+        "source_origin": null
+      }
+    ],
+    "rrf_top_k": [
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 1,
+        "score": 0.0287,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c01",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 2,
+        "score": 0.0273,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s06::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 3,
+        "score": 0.0238,
+        "source_origin": null
+      }
+    ],
+    "reranked_vector_top_k": [
+      {
+        "chunk_id": "bian_2025_arch_scaling::s06::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 1,
+        "score": 0.2,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s05::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 2,
+        "score": 0.2,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 3,
+        "score": 0.1,
+        "source_origin": null
+      }
+    ],
+    "reranked_graph_supporting_top_k": [
+      {
+        "chunk_id": "bian_2025_arch_scaling::s02::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 1,
+        "score": 12.1132,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_v32_dsa::s03::c00",
+        "paper_id": "deepseek_2025_v32_dsa",
+        "rank": 2,
+        "score": 4.8866,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2026_v4::s03::c04",
+        "paper_id": "deepseek_2026_v4",
+        "rank": 3,
+        "score": 1.8246,
+        "source_origin": null
+      }
+    ],
+    "rrf_rank_by_chunk": {
+      "bian_2025_arch_scaling::s07::c00": 1,
+      "bian_2025_arch_scaling::s07::c01": 2,
+      "bian_2025_arch_scaling::s06::c00": 3,
+      "deepseek_2025_mhc::s05::c00": 4,
+      "bian_2025_arch_scaling::s05::c00": 5,
+      "deepseek_2026_engram::s02::c00": 6,
+      "deepseek_2025_mhc::s04::c00": 7,
+      "bian_2025_arch_scaling::s03::c02": 8,
+      "deepseek_2026_v4::s05::c00": 9,
+      "deepseek_2026_engram::s06::c00": 10,
+      "rafailov_2023_dpo::s02::c02": 11,
+      "hoffmann_2022_chinchilla::s02::c01": 12,
+      "vaswani_2017_transformer::s04::c00": 13,
+      "kimi_2026_attnres::s03::c01": 14,
+      "ouyang_2022_instructgpt::s01::c00": 15,
+      "ainslie_2023_gqa::s04::c00": 16,
+      "deepseek_2026_engram::s02::c02": 17,
+      "bai_2022_constitutional_ai::s08::c00": 18,
+      "kimi_2026_attnres::s02::c01": 19,
+      "bian_2025_arch_scaling::s02::c00": 20
+    },
+    "final_deduplicated_llm_context": [
+      {
+        "chunk_id": "bian_2025_arch_scaling::s02::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 1,
+        "score": 1.0,
+        "source_origin": "graph"
+      },
+      {
+        "chunk_id": "deepseek_2025_v32_dsa::s03::c00",
+        "paper_id": "deepseek_2025_v32_dsa",
+        "rank": 2,
+        "score": 0.4034,
+        "source_origin": "graph"
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s05::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 3,
+        "score": 0.2,
+        "source_origin": "vector"
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s06::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 4,
+        "score": 0.2,
+        "source_origin": "vector"
+      },
+      {
+        "chunk_id": "deepseek_2026_v4::s03::c04",
+        "paper_id": "deepseek_2026_v4",
+        "rank": 5,
+        "score": 0.1506,
+        "source_origin": "graph"
+      },
+      {
+        "chunk_id": "bian_2025_arch_scaling::s07::c00",
+        "paper_id": "bian_2025_arch_scaling",
+        "rank": 6,
+        "score": 0.1,
+        "source_origin": "vector"
+      }
+    ]
+  },
+  "usage_telemetry": {
+    "router_model": "gemini-3.5-flash-lite",
+    "router_requests": 1,
+    "router_input_tokens": 1243,
+    "router_output_tokens": 242,
+    "reranker_model": "gemini-3.5-flash-lite",
+    "reranker_requests": 1,
+    "reranker_input_tokens": 1114,
+    "reranker_output_tokens": 196,
+    "generator_model": "gemini-3.5-flash-lite",
+    "generator_requests": 1,
+    "generator_input_tokens": 5038,
+    "generator_output_tokens": 1534,
+    "embedding_model": "gemini-embedding-001@768",
+    "embedding_requests_used": 0,
+    "embedding_cache_hits": 2,
+    "embedding_tokens_est": 0,
+    "total_input_tokens": 7395,
+    "total_output_tokens": 1972,
+    "total_tokens": 9367,
+    "llm_requests_used": 3,
+    "total_api_requests_used": 3,
+    "rate_limit_wait_s": 0.0,
+    "models_used": [
+      "gemini-3.5-flash-lite"
+    ],
+    "note": ""
+  },
+  "mode": "live",
+  "backend": "live-neo4j-pgvector",
+  "resolved_entity_ids": [
+    "model_family::chinchilla"
+  ],
+  "resolved_entities": [
+    {
+      "entity_id": "model_family::chinchilla",
+      "canonical_name": "Chinchilla",
+      "entity_type": "ModelFamily",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "model",
+      "score": 1.0
+    }
+  ],
+  "entity_links": [],
+  "unverified_subjects": [],
+  "fallback_reasons": [],
+  "citation_gate": {
+    "status": "PASS",
+    "valid": true,
+    "cited_ids": [
+      "deepseek_2025_v32_dsa::s01::c00",
+      "deepseek_2025_v32_dsa::s03::c00",
+      "deepseek_2026_v4::s03::c02",
+      "deepseek_2026_v4::s04::c00",
+      "deepseek_2024_v2::s01::c00",
+      "deepseek_2024_v2::s03::c03",
+      "deepseek_2024_v2::s03::c04",
+      "deepseek_2024_v2::s03::c01",
+      "deepseek_2024_v2::s04::c00",
+      "deepseek_2024_v3::s01::c00",
+      "deepseek_2024_v3::s03::c01",
+      "deepseek_2024_v3::s08::c00",
+      "deepseek_2024_v3::s02::c00",
+      "deepseek_2026_v4::s05::c00",
+      "deepseek_2026_v4::s06::c00",
+      "bian_2025_arch_scaling::s02::c00",
+      "bian_2025_arch_scaling::s05::c01",
+      "gemma_2025_gemma3::s03::c00",
+      "ainslie_2023_gqa::s05::c00",
+      "shah_2024_flashattention3::s07::c03",
+      "deepseek_2025_v32_dsa::s03::c01",
+      "deepseek_2025_mhc::s07::c00",
+      "kimi_2026_attnres::s08::c00",
+      "deepseek_2026_v4::s01::c00",
+      "deepseek_2026_v4::s03::c04",
+      "deepseek_2026_v4::s07::c00",
+      "deepseek_2026_engram::s06::c01",
+      "deepseek_2025_v32_dsa::s05::c00",
+      "deepseek_2025_v32_dsa::s07::c00",
+      "kaplan_2020_scaling::s03::c00",
+      "gao_2024_prolong::s04::c00",
+      "gemma_2025_gemma3::s02::c01",
+      "gemma_2025_gemma3::s08::c00"
+    ],
+    "invented_ids": [],
+    "unresolved_ids": [],
+    "uncited_claims": 0,
+    "valid_claim_count": 12,
+    "repair_attempts": 0,
+    "cropped_sentences": 0,
+    "generator_calls": 1
+  },
+  "pipeline_trace": {
+    "flow_pattern": {
+      "id": 4,
+      "total": 6,
+      "code": "AGGREGATION_SHORT_CIRCUIT",
+      "label": "T5 Aggregation (Short-Circuited)"
+    },
+    "entity_resolution": {
+      "latency_ms": 83.867,
+      "tier1_count": 1,
+      "tier2_count": 0,
+      "tier3_count": 0,
+      "paper_expansions": 0,
+      "resolved_entities": [
+        {
+          "entity_id": "model_family::chinchilla",
+          "canonical_name": "Chinchilla",
+          "entity_type": "ModelFamily",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "model",
+          "score": 1.0
+        }
+      ]
+    },
+    "routing": {
+      "latency_ms": 1415.687,
+      "router_model": "gemini-3.5-flash-lite",
+      "route": "GRAPH_ONLY",
+      "original_route": "GRAPH_ONLY",
+      "query_intent": "CORPUS_AGGREGATION",
+      "confidence": 0.95,
+      "template_assigned_by": "llm",
+      "cypher_template_id": "T5_CORPUS_AGGREGATION",
+      "refused_at": null,
+      "unverified_subjects": [],
+      "mentioned_models": [],
+      "subject_gate_source": "llm_mentioned_models",
+      "structural_upgrade": false,
+      "structural_signals": [],
+      "confidence_upgrade": false
+    },
+    "vector_pass1": {
+      "latency_ms": 1240.652,
+      "ran": true,
+      "query": "Which architectural components show up in more than one model family across this 35-paper corpus?",
+      "top_k_count": 3,
+      "endpoint_b_entities": [
+        {
+          "entity_id": "arch_component::attention_mechanism",
+          "canonical_name": "Attention Mechanism",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "arch_component::grouped_query_attention",
+          "canonical_name": "Grouped-Query Attention",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "hyperparam_metric::expansion_rate_n",
+          "canonical_name": "expansion rate n",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::mlp_to_attention_ratio",
+          "canonical_name": "mlp-to-attention ratio",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::model_dimension",
+          "canonical_name": "Model Dimension",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::n_heads",
+          "canonical_name": "n_heads",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "model_family::gemma_2",
+          "canonical_name": "Gemma 2",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "model_family::llama_3_2",
+          "canonical_name": "LLaMA-3.2",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "model_family::qwen3",
+          "canonical_name": "Qwen3",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "arch_component::mlp",
+          "canonical_name": "MLP",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "arch_component::transformer",
+          "canonical_name": "Transformer",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "bottleneck::inference_costs",
+          "canonical_name": "Inference Costs",
+          "entity_type": "Bottleneck"
+        },
+        {
+          "entity_id": "hyperparam_metric::accuracy",
+          "canonical_name": "Accuracy",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::mlp_intermediate_size",
+          "canonical_name": "MLP intermediate size",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::n_layer",
+          "canonical_name": "n_layer",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "hyperparam_metric::per_head_dimension",
+          "canonical_name": "per-head dimension",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "model_family::gemma",
+          "canonical_name": "Gemma",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "model_family::transformer",
+          "canonical_name": "Transformer",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "training_method::conditional_scaling_law",
+          "canonical_name": "conditional scaling law",
+          "entity_type": "TrainingMethod"
+        },
+        {
+          "entity_id": "bottleneck::model_size",
+          "canonical_name": "Model Size",
+          "entity_type": "Bottleneck"
+        },
+        {
+          "entity_id": "hyperparam_metric::cross_entropy_loss",
+          "canonical_name": "cross-entropy loss",
+          "entity_type": "HyperparameterOrMetric"
+        }
+      ]
+    },
+    "vector_seeded_entry": {
+      "triggered": false,
+      "reason": "",
+      "borrowed_entities": []
+    },
+    "cypher_template": {
+      "ran": true,
+      "latency_ms": 1372.545,
+      "template_id": "T5_CORPUS_AGGREGATION",
+      "bound_entities": [],
+      "raw_paths_count": 35,
+      "cascaded_t6": false,
+      "cascade_paths_added": 0,
+      "reason": "executed T5_CORPUS_AGGREGATION"
+    },
+    "endpoint_bridging": {
+      "status": "short_circuited",
+      "reason": "T5_CORPUS_AGGREGATION skips endpoint bridging",
+      "latency_ms": 0.0,
+      "endpoint_a": [],
+      "endpoint_b": [],
+      "paths_added": 0
+    },
+    "hipporag_ppr": {
+      "status": "short_circuited",
+      "reason": "T5_CORPUS_AGGREGATION skips HippoRAG PPR",
+      "latency_ms": 0.0,
+      "alpha": 0.85,
+      "seed_a_count": 0,
+      "seed_b_count": 0,
+      "top_heatmap_nodes": [],
+      "paths_added": 0
+    },
+    "floor_short_circuit": {
+      "triggered": true,
+      "reason": "T5_CORPUS_AGGREGATION bypassed Bridging & PPR"
+    },
+    "path_selection": {
+      "latency_ms": 5.076,
+      "candidate_paths": 35,
+      "diverse_selection_enabled": false,
+      "selected_paths": 3,
+      "unique_entities_covered": 5,
+      "top_paths": [
+        {
+          "rank": 1,
+          "hops": 1,
+          "score": 6.5683,
+          "diversity_gain": 0.0
+        },
+        {
+          "rank": 2,
+          "hops": 1,
+          "score": 6.5683,
+          "diversity_gain": 0.0
+        },
+        {
+          "rank": 3,
+          "hops": 1,
+          "score": 4.0704,
+          "diversity_gain": 0.0
+        }
+      ]
+    },
+    "graph_chunk_fetch": {
+      "ran": true,
+      "latency_ms": 124.12,
+      "unique_candidate_chunk_ids": 33,
+      "fetched_count": 33,
+      "kept_count": 3
+    },
+    "evidence_gap": {
+      "checked": true,
+      "latency_ms": 23.296,
+      "triggered": false,
+      "reason": "pass1_sufficient",
+      "missing_clauses": [],
+      "missing_entities": [],
+      "missing_symbols": [],
+      "gap_query": null,
+      "pass2_vector_ms": 0.0,
+      "pass2_vector_new_chunks": 0,
+      "pass2_ppr_ms": 0.0,
+      "pass2_ppr_paths_added": 0,
+      "pass2_graph_chunks_added": 0
+    },
+    "context_merge": {
+      "vector_in": 3,
+      "graph_in": 3,
+      "duplicates_merged": 0,
+      "final_count": 6
+    },
+    "citation_gate": {
+      "status": "PASS",
+      "short_circuited_refusal": false,
+      "refusal_reason": null,
+      "rungs": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "status": "pass",
+          "detail": "1 call(s), 33 cited"
+        },
+        {
+          "id": "validate",
+          "label": "Validate",
+          "status": "pass",
+          "detail": "12 valid claim(s), 0 invented"
+        },
+        {
+          "id": "repair",
+          "label": "Repair",
+          "status": "skip",
+          "detail": "Not needed (passed Rung 1)"
+        },
+        {
+          "id": "crop",
+          "label": "Crop",
+          "status": "skip",
+          "detail": "Not needed"
+        },
+        {
+          "id": "fallback",
+          "label": "Fallback",
+          "status": "skip",
+          "detail": "Not needed"
+        },
+        {
+          "id": "deliver",
+          "label": "Deliver",
+          "status": "pass",
+          "detail": "PASS (33 resolved citations)"
+        }
+      ]
+    }
+  }
+}

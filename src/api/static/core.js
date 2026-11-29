@@ -64,7 +64,7 @@ async function loadConfig() {
     cards.innerHTML = "";
     for (const ex of examples) {
       cards.append(el("button", { class: "card-q", type: "button", onclick: () => { const qEl = $("question"); if (qEl) qEl.value = ex.question; ask(); } },
-        el("span", { class: "tag" }, ex.tag || "Example"), el("div", { class: "lbl" }, ex.label), el("div", { class: "txt" }, ex.question)));
+        el("span", { class: "tag" }, ex.tag || "Example"), el("div", { class: "txt" }, ex.question)));
     }
   }
 }

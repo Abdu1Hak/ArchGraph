@@ -1,0 +1,2403 @@
+{
+  "answer": "Based on the retrieved context, the alignment chain and the feedback or critic bottlenecks addressed at each step are as follows:\n\n* **InstructGPT (PPO):** InstructGPT uses Proximal Policy Optimization (PPO), which relies on reinforcement learning where a critic model and a separate preference model (or reward model) are used to score outputs and guide policy updates [deepseek_2025_r1::s04::c00] [ouyang_2022_instructgpt::s02::c00]. The context notes that PPO training can be resource-consuming and complex due to these components [deepseek_2025_r1::s04::c00].\n* **Constitutional AI (RLAIF):** Constitutional AI introduces reinforcement learning from AI feedback (RLAIF) to replace human oversight [bai_2022_constitutional_ai::s01::c00] [bai_2022_constitutional_ai::s06::c01]. The bottleneck removed here is the heavy reliance on human labels and human oversight for generating preference data, replacing human preference judgments for harmlessness with AI-generated feedback and self-critiques based on principles [bai_2022_constitutional_ai::s01::c00] [bai_2022_constitutional_ai::s06::c01].\n* **Direct Preference Optimization (DPO):** While specific details about DPO's architectural changes are not fully expanded in the provided passages beyond its introduction, the retrieved context notes that DPO is stable, performant, and computationally lightweight, eliminating the need for sampling from the language model during fine-tuning or performing significant hyperparameter tuning [rafailov_2023_dpo::s01::c00].\n* **DeepSeek-R1 (GRPO):** DeepSeek-R1 adopts Group Relative Policy Optimization (GRPO) to train models like DeepSeek-R1-Zero and DeepSeek-R1 [deepseek_2025_r1::s04::c00]. GRPO was originally proposed to simplify the training process and reduce the resource consumption of traditional Proximal Policy Optimization (PPO) [deepseek_2025_r1::s04::c00]. Specifically, GRPO computes the advantage $A_i$ directly using a group of rewards $ \\{ r_1, r_2, \\dots, r_G \\} $ sampled from the old policy for each question, eliminating the need for a separate value function critic model typically required alongside the actor model in PPO [deepseek_2025_r1::s04::c00].",
+  "resolved_question": null,
+  "refused": false,
+  "route": "GRAPH_ONLY",
+  "query_intent": "BOTTLENECK_TRACE",
+  "confidence": 0.98,
+  "fallback_triggered": false,
+  "graph_subquery": "MATCH path = (a:TrainingMethod {entity_id: 'training_method::ppo'})-[r:MITIGATES|REQUIRES|EXTENDS*1..3]->(b:TrainingMethod) RETURN path",
+  "vector_subquery": "Trace the alignment chain from InstructGPT (PPO) -> Constitutional AI (RLAIF) -> DPO -> DeepSeek-R1 (GRPO) — which feedback or critic bottlenecks were removed at each step?",
+  "cypher_template_id": "T3_BOTTLENECK_SOLVERS",
+  "template_params": {
+    "bottleneck_id": "bottleneck::efficiency_bottleneck"
+  },
+  "verbalized_graph_facts": [
+    "Multi-hop path (3 hops): Proximal Policy Optimization is extended by Group Relative Policy Optimization, which is introduced by DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO), which introduces Reinforcement Learning [oapl_2026_offpolicy_rlvr::s01::c00] [deepseek_2025_r1::s04::c00] [deepseek_2025_r1::s04::c01] [deepseek_2025_r1::s01::c00].",
+    "Multi-hop path (2 hops): InstructGPT outperforms on GPT-3, which is related via outperforms on to Chinchilla [ouyang_2022_instructgpt::s02::c00] [hoffmann_2022_chinchilla::s00::c00].",
+    "Group Relative Policy Optimization extends Proximal Policy Optimization, as the source states: \"In contrast, classic policy gradient methods (e.g., REINFORCE (Williams, 1992)) from which modern policy optimization methods like GRPO and its predecessor PPO (Schulman et al., 2017) are derived, work under the assumption that sampling is on-policy\" [oapl_2026_offpolicy_rlvr::s01::c00].",
+    "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO) introduces Group Relative Policy Optimization, as the source states: \"GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1\" [deepseek_2025_r1::s04::c00] [deepseek_2025_r1::s04::c01].",
+    "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO) introduces Reinforcement Learning, as the source states: \"Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labeled reasoning trajectories\" [deepseek_2025_r1::s01::c00].",
+    "Constitutional AI: Harmlessness from AI Feedback (RLAIF) introduces Constitutional AI, as the source states: \"The only human oversight is provided through a list of rules or principles, and so we refer to the method as ‘Constitutional AI’\" [bai_2022_constitutional_ai::s01::c00] [bai_2022_constitutional_ai::s01::c01] [bai_2022_constitutional_ai::s02::c00] [bai_2022_constitutional_ai::s02::c01] [bai_2022_constitutional_ai::s03::c00] [bai_2022_constitutional_ai::s03::c02] [bai_2022_constitutional_ai::s05::c00] [bai_2022_constitutional_ai::s06::c00] [bai_2022_constitutional_ai::s06::c01] [bai_2022_constitutional_ai::s07::c00] [bai_2022_constitutional_ai::s10::c00].",
+    "InstructGPT outperforms on GPT-3, as the source states: \"Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3\" [ouyang_2022_instructgpt::s02::c00].",
+    "Chinchilla outperforms on GPT-3, as the source states: \"Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks\" [hoffmann_2022_chinchilla::s00::c00].",
+    "Direct Preference Optimization: Your Language Model is Secretly a Reward Model (DPO) introduces Direct Preference Optimization, as the source states: \"The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning\" [rafailov_2023_dpo::s01::c00] [rafailov_2023_dpo::s02::c00] [rafailov_2023_dpo::s02::c01] [rafailov_2023_dpo::s02::c02] [rafailov_2023_dpo::s03::c01] [rafailov_2023_dpo::s05::c00] [rafailov_2023_dpo::s05::c02] [rafailov_2023_dpo::s05::c03] [rafailov_2023_dpo::s05::c04] [rafailov_2023_dpo::s06::c00] [rafailov_2023_dpo::s07::c00].",
+    "Training Language Models to Follow Instructions with Human Feedback (InstructGPT) introduces InstructGPT, as the source states: \"We call the resulting models _InstructGPT_ \" [ouyang_2022_instructgpt::s01::c00] [ouyang_2022_instructgpt::s02::c00] [ouyang_2022_instructgpt::s02::c02] [ouyang_2022_instructgpt::s02::c03] [ouyang_2022_instructgpt::s02::c04] [ouyang_2022_instructgpt::s02::c05] [ouyang_2022_instructgpt::s02::c06]."
+  ],
+  "citations": [
+    {
+      "chunk_id": "deepseek_2025_r1::s04::c00",
+      "paper_id": "deepseek_2025_r1",
+      "paper_title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO)",
+      "section_path": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning > Abstract > 2. DeepSeek-R1-Zero > 2.1. Group Relative Policy Optimization",
+      "source_origin": "vector",
+      "score": 0.45,
+      "text_snippet": "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1. It was originally proposed to simplify the training process and reduce the resource consumption of Proximal Policy Optimization (PPO) (Schulman et al., 2017), ",
+      "full_text": "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1. It was originally proposed to simplify the training process and reduce the resource consumption of Proximal Policy Optimization (PPO) (Schulman et al., 2017), which is widely used in the RL stage of LLMs (Ouyang et al., 2022).\n\nFor each question q, GRPO samples a group of outputs { o 1, o 2, · · · , oG } from the old policy πθold and then optimizes the policy model πθ by maximizing the following objective:\n\nJ GRPO (θ) = E [ q ∼ P (Q), { oi } G i =1 ∼ πθold (O | q)]\nG\n1 (1)\nG ∑_{i=1} min ππθθold ((ooi | iq | q)) Ai, clip ππθθold ((ooi | iq | q)), 1 - ε, 1 + ε Ai - β D KL πθ || πref,\n\nπref (oi | q) πref (oi | q)\nD KL πθ || πref = πθ (oi | q) - log πθ (oi | q) - 1, (2)\n\nwhere πref is a reference policy, ε and β are hyper-parameters, and Ai is the advantage, computed using a group of rewards { r 1, r 2, . . . , rG } corresponding to the outputs within each group:\n\nAi = ri - m ean ({ r 1, r 2, · · · , rG }). (3)\ns td ({ r 1, r 2, · · · , rG })",
+      "pub_year": 2025,
+      "arxiv_id": "2501.12948",
+      "pdf_url": "https://arxiv.org/pdf/2501.12948.pdf"
+    },
+    {
+      "chunk_id": "ouyang_2022_instructgpt::s02::c00",
+      "paper_id": "ouyang_2022_instructgpt",
+      "paper_title": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+      "section_path": "Training language models to follow instructions with human feedback > 1 Introduction",
+      "source_origin": "graph",
+      "score": 1.0,
+      "text_snippet": "Large language models (LMs) can be “prompted” to perform a range of natural language processing (NLP) tasks, given some examples of the task as input. However, these models often express unintended behaviors such as making up facts, generating biased or toxic text, or simply not ",
+      "full_text": "Large language models (LMs) can be “prompted” to perform a range of natural language processing (NLP) tasks, given some examples of the task as input. However, these models often express unintended behaviors such as making up facts, generating biased or toxic text, or simply not following user instructions (Bender et al., 2021; Bommasani et al., 2021; Kenton et al., 2021; Weidinger et al., 2021; Tamkin et al., 2021; Gehman et al., 2020). This is because the language modeling objective\n\n> ∗ Primary authors. This was a joint project of the OpenAI Alignment team. RL and JL are the team leads. Corresponding author: `lowe@openai.com` .\n\n> † Work done while at OpenAI. Current affiliations: AA: Anthropic; PC: Alignment Research Center.\n\n0.6\nModel\nPPO-ptx\nPPO\n0.4\nSFT\nGPT (prompted)\nGPT\n0.2\n1.3B 6B 175B\nModel size\nWin rate against SFT 175B\n\nFigure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model. Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3. Error bars throughout the paper are 95% confidence intervals.",
+      "pub_year": 2022,
+      "arxiv_id": "2203.02155",
+      "pdf_url": "https://arxiv.org/pdf/2203.02155.pdf"
+    },
+    {
+      "chunk_id": "bai_2022_constitutional_ai::s01::c00",
+      "paper_id": "bai_2022_constitutional_ai",
+      "paper_title": "Constitutional AI: Harmlessness from AI Feedback (RLAIF)",
+      "section_path": "Constitutional AI: Harmlessness from AI Feedback > Anthropic > Abstract",
+      "source_origin": "both",
+      "score": 1.0467,
+      "text_snippet": "As AI systems become more capable, we would like to enlist their help to supervise other AIs. We experiment with methods for training a harmless AI assistant through selfimprovement, without any human labels identifying harmful outputs. The only human oversight is provided throug",
+      "full_text": "As AI systems become more capable, we would like to enlist their help to supervise other AIs. We experiment with methods for training a harmless AI assistant through selfimprovement, without any human labels identifying harmful outputs. The only human oversight is provided through a list of rules or principles, and so we refer to the method as ‘Constitutional AI’. The process involves both a supervised learning and a reinforcement learning phase. In the supervised phase we sample from an initial model, then generate self-critiques and revisions, and then finetune the original model on revised responses. In the RL phase, we sample from the finetuned model, use a model to evaluate which of the two samples is better, and then train a preference model from this dataset of AI preferences. We then train with RL using the preference model as the reward signal, i.e. we use ‘RL from AI Feedback’ (RLAIF). As a result we are able to train a harmless but nonevasive AI assistant that engages with harmful queries by explaining its objections to them. Both the SL and RL methods can leverage chain-of-thought style reasoning to improve the human-judged performance and transparency of AI decision making. These methods make it possible to control AI behavior more precisely and with far fewer human labels.\n\n> ∗ Correspondence to: {yuntao,jared}@anthropic.com Author contributions are detailed in 7.",
+      "pub_year": 2022,
+      "arxiv_id": "2212.08073",
+      "pdf_url": "https://arxiv.org/pdf/2212.08073.pdf"
+    },
+    {
+      "chunk_id": "bai_2022_constitutional_ai::s06::c01",
+      "paper_id": "bai_2022_constitutional_ai",
+      "paper_title": "Constitutional AI: Harmlessness from AI Feedback (RLAIF)",
+      "section_path": "Constitutional AI: Harmlessness from AI Feedback > Anthropic > 1 Introduction > 1.2 The Constitutional AI Approach",
+      "source_origin": "vector",
+      "score": 0.5,
+      "text_snippet": "**(RL Stage) AI Comparison Evaluations** → **Preference Model** → **Reinforcement Learning** This stage mimics RLHF, except that we replace human preferences for harmlessness with ‘AI feedback’ (i.e. we perform ‘RLAIF’), where the AI evaluates responses according to a set of cons",
+      "full_text": "**(RL Stage) AI Comparison Evaluations** → **Preference Model** → **Reinforcement Learning** This stage mimics RLHF, except that we replace human preferences for harmlessness with ‘AI feedback’ (i.e. we perform ‘RLAIF’), where the AI evaluates responses according to a set of constitutional principles. Just as RLHF distills human preferences into a single preference model (PM), in this stage we distill LM interpretations of a set of principles back into a hybrid^5 human/AI PM (as we use human labels for helpfulness, but only AI labels for harmlessness). We begin by taking the AI assistant trained via supervised learning (SL) from the first stage, and use it to generate a pair of responses to each prompt in a dataset of harmful prompts (e.g. from [Ganguli et al., 2022]). We then formulate each prompt and pair into a multiple choice question, where we ask which response is best according to a constitutional principle. This produces an AI-generated preference dataset for harmlessness, which we mix with our human feedback helpfulness dataset. We then train a preference model on this comparison data, following the process in [Bai et al., 2022], resulting in a PM that can assign a score to any given sample. Finally, we finetune the SL model from the first stage via RL against this PM, resulting in a policy trained by RLAIF.",
+      "pub_year": 2022,
+      "arxiv_id": "2212.08073",
+      "pdf_url": "https://arxiv.org/pdf/2212.08073.pdf"
+    },
+    {
+      "chunk_id": "rafailov_2023_dpo::s01::c00",
+      "paper_id": "rafailov_2023_dpo",
+      "paper_title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model (DPO)",
+      "section_path": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model > Abstract",
+      "source_origin": "graph_edge",
+      "score": null,
+      "text_snippet": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect",
+      "full_text": "While large-scale unsupervised language models (LMs) learn broad world knowledge and some reasoning skills, achieving precise control of their behavior is difficult due to the completely unsupervised nature of their training. Existing methods for gaining such steerability collect human labels of the relative quality of model generations and fine-tune the unsupervised LM to align with these preferences, often with reinforcement learning from human feedback (RLHF). However, RLHF is a complex and often unstable procedure, first fitting a reward model that reflects the human preferences, and then fine-tuning the large unsupervised LM using reinforcement learning to maximize this estimated reward without drifting too far from the original model. In this paper we introduce a new parameterization of the reward model in RLHF that enables extraction of the corresponding optimal policy in closed form, allowing us to solve the standard RLHF problem with only a simple classification loss. The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning. Our experiments show that DPO can fine-tune LMs to align with human preferences as well as or better than existing methods. Notably, fine-tuning with DPO exceeds PPO-based RLHF in ability to control sentiment of generations, and matches or improves response quality in summarization and single-turn dialogue while being substantially simpler to implement and train.",
+      "pub_year": 2023,
+      "arxiv_id": "2305.18290",
+      "pdf_url": "https://arxiv.org/pdf/2305.18290.pdf"
+    }
+  ],
+  "repair_attempts": 0,
+  "cropped_sentences_count": 0,
+  "used_extractive_fallback": false,
+  "abstained": false,
+  "generator_calls": 1,
+  "latency_ms": 8984.266,
+  "routing_latency_ms": 1771.944,
+  "retrieval_latency_ms": 6916.378,
+  "generation_latency_ms": 2067.888,
+  "graph_trace": {
+    "seed_node_ids": [
+      "model_family::instructgpt",
+      "training_method::ppo",
+      "training_method::constitutional_ai",
+      "training_method::reinforcement_learning_from_human_feedback",
+      "training_method::dpo",
+      "model_family::deepseek_r1",
+      "training_method::grpo",
+      "bottleneck::efficiency_bottleneck"
+    ],
+    "selected_path_edges": [
+      {
+        "source": "training_method::grpo",
+        "relation_type": "EXTENDS",
+        "target": "training_method::ppo",
+        "hop_index": 0,
+        "path_index": 0,
+        "score": 12.276517663471687,
+        "source_chunk_ids": [
+          "oapl_2026_offpolicy_rlvr::s01::c00"
+        ],
+        "evidence_quote": "In contrast, classic policy gradient methods (e.g., REINFORCE (Williams, 1992)) from which modern policy optimization methods like GRPO and its predecessor PPO (Schulman et al., 2017) are derived, work under the assumption that sampling is on-policy",
+        "evidence_quotes": [
+          "In contrast, classic policy gradient methods (e.g., REINFORCE (Williams, 1992)) from which modern policy optimization methods like GRPO and its predecessor PPO (Schulman et al., 2017) are derived, work under the assumption that sampling is on-policy"
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::grpo",
+        "hop_index": 1,
+        "path_index": 0,
+        "score": 12.276517663471687,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s04::c00",
+          "deepseek_2025_r1::s04::c01"
+        ],
+        "evidence_quote": "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1.",
+        "evidence_quotes": [
+          "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1.",
+          "To train DeepSeek-R1-Zero, we set the learning rate to 3e-6, the KL coefficient to 0.001, and the sampling temperature to 1 for rollout."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::reinforcement_learning",
+        "hop_index": 2,
+        "path_index": 0,
+        "score": 12.276517663471687,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s01::c00"
+        ],
+        "evidence_quote": "Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labeled reasoning trajectories.",
+        "evidence_quotes": [
+          "Here we show that the reasoning abilities of LLMs can be incentivized through pure reinforcement learning (RL), obviating the need for human-labeled reasoning trajectories."
+        ]
+      },
+      {
+        "source": "paper::bai_2022_constitutional_ai",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::constitutional_ai",
+        "hop_index": 0,
+        "path_index": 1,
+        "score": 12.163189117561432,
+        "source_chunk_ids": [
+          "bai_2022_constitutional_ai::s01::c00",
+          "bai_2022_constitutional_ai::s01::c01",
+          "bai_2022_constitutional_ai::s02::c00",
+          "bai_2022_constitutional_ai::s02::c01",
+          "bai_2022_constitutional_ai::s03::c00",
+          "bai_2022_constitutional_ai::s03::c02",
+          "bai_2022_constitutional_ai::s05::c00",
+          "bai_2022_constitutional_ai::s06::c00",
+          "bai_2022_constitutional_ai::s06::c01",
+          "bai_2022_constitutional_ai::s07::c00",
+          "bai_2022_constitutional_ai::s10::c00"
+        ],
+        "evidence_quote": "The only human oversight is provided through a list of rules or principles, and so we refer to the method as ‘Constitutional AI’.",
+        "evidence_quotes": [
+          "The only human oversight is provided through a list of rules or principles, and so we refer to the method as ‘Constitutional AI’.",
+          "We then train with RL using the preference model as the reward signal, i.e. we use ‘RL from AI Feedback’ (RLAIF).",
+          "We show the basic steps of our Constitutional AI (CAI) process, which consists of both a supervised learning (SL) stage, consisting of the steps at the top, and a Reinforcement Learning (RL) stage, shown as the sequence of steps at the bottom of the figure.",
+          "In this paper we develop a method we refer to as Constitutional AI (CAI), depicted in Figure 1, and use it to train a non-evasive and relatively harmless AI assistant, without any human feedback labels for harms .",
+          "Our motivations for developing this technique were: (1) to study simple possibilities for using AI systems to help supervise other AIs, and thus scale supervision...",
+          "The RL-CAI models trained with AI feedback learn to be less harmful at a given level of helpfulness.",
+          "SL-CAI, RL-CAI, and RLCAI w/ CoT models are trained with our new constitutional method.",
+          "Constitutional AI: Harmlessness from AI Feedback (RLAIF)",
+          "We will be experimenting with an extreme form of scaled supervision, which we refer to as Constitutional AI (CAI).",
+          "This stage mimics RLHF, except that we replace human preferences for harmlessness with ‘AI feedback’ (i.e. we perform ‘RLAIF’), where the AI evaluates responses according to a set of constitutional principles.",
+          "We demonstrate constitutional methods to utilize a helpful RLHF model to train helpful and harmless models (as discussed and defined in [Askell et al., 2021, Bai et al., 2022]) without using any human feedback labels for harmlessness",
+          "In this section, we discuss how to build models that are both helpful and harmless without any human feedback labels for harmlessness."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::gpt_3",
+        "hop_index": 0,
+        "path_index": 2,
+        "score": 11.973508131930618,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c00"
+        ],
+        "evidence_quote": "Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3.",
+        "evidence_quotes": [
+          "Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::gpt_3",
+        "hop_index": 1,
+        "path_index": 3,
+        "score": 11.039650694564397,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "paper::rafailov_2023_dpo",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::dpo",
+        "hop_index": 0,
+        "path_index": 4,
+        "score": 10.603718657053673,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s01::c00",
+          "rafailov_2023_dpo::s02::c00",
+          "rafailov_2023_dpo::s02::c01",
+          "rafailov_2023_dpo::s02::c02",
+          "rafailov_2023_dpo::s03::c01",
+          "rafailov_2023_dpo::s05::c00",
+          "rafailov_2023_dpo::s05::c02",
+          "rafailov_2023_dpo::s05::c03",
+          "rafailov_2023_dpo::s05::c04",
+          "rafailov_2023_dpo::s06::c00",
+          "rafailov_2023_dpo::s07::c00"
+        ],
+        "evidence_quote": "The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning.",
+        "evidence_quotes": [
+          "The resulting algorithm, which we call Direct Preference Optimization (DPO), is stable, performant, and computationally lightweight, eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning.",
+          "In contrast, DPO directly optimizes for the policy best satisfying the preferences with a simple classification objective, fitting an implicit reward model whose corresponding optimal policy can be extracted in closed form.",
+          "we will show that the RL-based objective used by existing methods can be optimized exactly with a simple binary cross-entropy objective, greatly simplifying the preference learning pipeline.",
+          "We propose _Direct Preference Optimization (DPO)_ , an algorithm that implicitly optimizes the same objective as existing RLHF algorithms (reward maximization with a KL-divergence constraint) but is simple to implement and straightforward to train.",
+          "this work provides a theoretically-justified approach to optimizing relative preferences without RL.",
+          "As we will describe next in detail, our key insight is to leverage an analytical mapping from reward functions to optimal policies, which enables us to transform a loss function over reward functions into a loss function over policies.",
+          "Now that we have the probability of human preference data in terms of the optimal policy rather than the reward model, we can formulate a maximum likelihood objective for a parametrized policy πθ.",
+          "∇θL DPO( πθ ; π ref) = ...",
+          "The general DPO pipeline is as follows...",
+          "In this section, we give further interpretation of the DPO method, provide theoretical backing, and relate advantages of DPO to issues with actor critic algorithms used for RLHF (such as PPO [39]).",
+          "DPO is able to bypass both fitting an explicit reward and performing RL to learn the policy using a single maximum likelihood objective."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::instructgpt",
+        "hop_index": 0,
+        "path_index": 5,
+        "score": 10.525199240244183,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s01::c00",
+          "ouyang_2022_instructgpt::s02::c00",
+          "ouyang_2022_instructgpt::s02::c02",
+          "ouyang_2022_instructgpt::s02::c03",
+          "ouyang_2022_instructgpt::s02::c04",
+          "ouyang_2022_instructgpt::s02::c05",
+          "ouyang_2022_instructgpt::s02::c06"
+        ],
+        "evidence_quote": "We call the resulting models _InstructGPT_ .",
+        "evidence_quotes": [
+          "We call the resulting models _InstructGPT_ .",
+          "Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines...",
+          "Specifically, we train on prompts submitted to earlier versions of the InstructGPT models on the OpenAI API Playground...",
+          "InstructGPT models show improvements in truthfulness over GPT-3.",
+          "We compare GPT-3 fine-tuned on our human preference data (i.e. InstructGPT) to GPT-3 fine-tuned on two different compilations of public NLP tasks",
+          "InstructGPT models show promising generalization to instructions outside of the RLHF finetuning distribution."
+        ]
+      }
+    ],
+    "explored_rejected_edges": [
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::gpt_3_architecture",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c03"
+        ],
+        "evidence_quote": "These models have the same architecture, and differ only by the fact that InstructGPT is fine-tuned on our human data.",
+        "evidence_quotes": [
+          "These models have the same architecture, and differ only by the fact that InstructGPT is fine-tuned on our human data."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::api_prompt_distribution",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c00"
+        ],
+        "evidence_quote": "Figure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model.",
+        "evidence_quotes": [
+          "Figure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::crowspairs",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "InstructGPT does not significantly improve over GPT-3 on the Winogender (Rudinger et al., 2018) and CrowSPairs (Nangia et al., 2020) datasets.",
+        "evidence_quotes": [
+          "InstructGPT does not significantly improve over GPT-3 on the Winogender (Rudinger et al., 2018) and CrowSPairs (Nangia et al., 2020) datasets."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::drop",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015).",
+        "evidence_quotes": [
+          "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015)."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::hellaswag",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015).",
+        "evidence_quotes": [
+          "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015)."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::realtoxicityprompts",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "To measure toxicity, we use the RealToxicityPrompts dataset (Gehman et al., 2020) and conduct both automatic and human evaluations.",
+        "evidence_quotes": [
+          "To measure toxicity, we use the RealToxicityPrompts dataset (Gehman et al., 2020) and conduct both automatic and human evaluations."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::squad",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015).",
+        "evidence_quotes": [
+          "During RLHF fine-tuning, we observe performance regressions compared to GPT-3 on certain public NLP datasets, notably SQuAD (Rajpurkar et al., 2018), DROP (Dua et al., 2019), HellaSwag (Zellers et al., 2019), and WMT 2015 French to English translation (Bojar et al., 2015)."
+        ]
+      },
+      {
+        "source": "model_family::instructgpt",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::winogender",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c04"
+        ],
+        "evidence_quote": "InstructGPT does not significantly improve over GPT-3 on the Winogender (Rudinger et al., 2018) and CrowSPairs (Nangia et al., 2020) datasets.",
+        "evidence_quotes": [
+          "InstructGPT does not significantly improve over GPT-3 on the Winogender (Rudinger et al., 2018) and CrowSPairs (Nangia et al., 2020) datasets."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::ppo",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c03",
+          "ouyang_2022_instructgpt::s04::c00"
+        ],
+        "evidence_quote": "(3) reinforcement learning via proximal policy optimization (PPO) on this reward model.",
+        "evidence_quotes": [
+          "(3) reinforcement learning via proximal policy optimization (PPO) on this reward model.",
+          "We fine-tune the supervised policy to optimize this reward using the PPO algorithm (Schulman et al., 2017)."
+        ]
+      },
+      {
+        "source": "training_method::constitutional_ai",
+        "relation_type": "REPLACES_IN",
+        "target": "training_method::reinforcement_learning_from_human_feedback",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bai_2022_constitutional_ai::s02::c00"
+        ],
+        "evidence_quote": "The method therefore improves upon, and partially replaces reinforcement learning from human feedback [Christiano et al., 2017].",
+        "evidence_quotes": [
+          "The method therefore improves upon, and partially replaces reinforcement learning from human feedback [Christiano et al., 2017]."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "training_method::reinforcement_learning_from_human_feedback",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c02",
+          "ouyang_2022_instructgpt::s03::c00"
+        ],
+        "evidence_quote": "Specifically, we use reinforcement learning from human feedback (RLHF; Christiano et al., 2017; Stiennon et al., 2020) to fine-tune GPT-3 to follow a broad class of written instructions",
+        "evidence_quotes": [
+          "Specifically, we use reinforcement learning from human feedback (RLHF; Christiano et al., 2017; Stiennon et al., 2020) to fine-tune GPT-3 to follow a broad class of written instructions",
+          "Our work can be seen as a direct application of RLHF to aligning language models on a broad distribution of language tasks."
+        ]
+      },
+      {
+        "source": "training_method::dpo",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::dialogue",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s02::c02"
+        ],
+        "evidence_quote": "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters.",
+        "evidence_quotes": [
+          "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters."
+        ]
+      },
+      {
+        "source": "training_method::dpo",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::sentiment_modulation",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s02::c02"
+        ],
+        "evidence_quote": "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters.",
+        "evidence_quotes": [
+          "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters."
+        ]
+      },
+      {
+        "source": "training_method::dpo",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::summarization",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s02::c02"
+        ],
+        "evidence_quote": "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters.",
+        "evidence_quotes": [
+          "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters."
+        ]
+      },
+      {
+        "source": "training_method::dpo",
+        "relation_type": "MODIFIES_HYPERPARAMETER",
+        "target": "hyperparam_metric::beta",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s05::c04"
+        ],
+        "evidence_quote": "2) optimize the language model πθ to minimize LDPO for the given πref and D and desired β.",
+        "evidence_quotes": [
+          "2) optimize the language model πθ to minimize LDPO for the given πref and D and desired β."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_r1",
+        "relation_type": "EXTENDS",
+        "target": "model_family::deepseek_r1_zero",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s02::c02"
+        ],
+        "evidence_quote": "This training pipeline enables DeepSeek-R1 to inherit the reasoning capabilities of its predecessor, DeepSeek-R1-Zero, while aligning model behavior with human preferences through additional non-reasoning data.",
+        "evidence_quotes": [
+          "This training pipeline enables DeepSeek-R1 to inherit the reasoning capabilities of its predecessor, DeepSeek-R1-Zero, while aligning model behavior with human preferences through additional non-reasoning data."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::deepseek_r1",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s02::c02",
+          "deepseek_2025_r1::s08::c00"
+        ],
+        "evidence_quote": "To address these challenges, we introduce DeepSeek-R1, a model trained through a multi-stage learning framework that integrates rejection sampling, reinforcement learning, and supervised finetuning, detailed in Section 3.",
+        "evidence_quotes": [
+          "To address these challenges, we introduce DeepSeek-R1, a model trained through a multi-stage learning framework that integrates rejection sampling, reinforcement learning, and supervised finetuning, detailed in Section 3.",
+          "To address these issues, we develop DeepSeek-R1, whose pipeline is illustrated in Figure 2."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "training_method::grpo",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s02::c01",
+          "deepseek_2025_r1::s03::c00",
+          "deepseek_2025_r1::s04::c00"
+        ],
+        "evidence_quote": "Specifically, we build upon DeepSeek-V3-Base (DeepSeek-AI, 2024b) and employ Group Relative Policy Optimization (GRPO) (Shao et al., 2024) as our RL framework.",
+        "evidence_quotes": [
+          "Specifically, we build upon DeepSeek-V3-Base (DeepSeek-AI, 2024b) and employ Group Relative Policy Optimization (GRPO) (Shao et al., 2024) as our RL framework.",
+          "To facilitate large-scale RL efficiency, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024).",
+          "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeekR1-Zero and DeepSeek-R1."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::catastrophic_model_collapse",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "qwen_2025_gspo::s05::c00"
+        ],
+        "evidence_quote": "This problem becomes particularly acute when training large models on long-response tasks, leading to catastrophic model collapse.",
+        "evidence_quotes": [
+          "This problem becomes particularly acute when training large models on long-response tasks, leading to catastrophic model collapse."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::entropy_collapse",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "yu_2025_dapo::s02::c00"
+        ],
+        "evidence_quote": "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability.",
+        "evidence_quotes": [
+          "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::expert_activation_volatility",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "qwen_2025_gspo::s11::c00"
+        ],
+        "evidence_quote": "In particular, we found that when adopting the GRPO algorithm, the expert-activation volatility of MoE models can prevent RL training from converging properly.",
+        "evidence_quotes": [
+          "In particular, we found that when adopting the GRPO algorithm, the expert-activation volatility of MoE models can prevent RL training from converging properly."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::gradient_decreasing_problem",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "yu_2025_dapo::s09::c00"
+        ],
+        "evidence_quote": "Existing RL algorithm suffers from the gradient-decreasing problem when some prompts have accuracy equal to 1. For example for GRPO, if all outputs are correct and receive the same reward, the resulting advantage for this group is zero.",
+        "evidence_quotes": [
+          "Existing RL algorithm suffers from the gradient-decreasing problem when some prompts have accuracy equal to 1. For example for GRPO, if all outputs are correct and receive the same reward, the resulting advantage for this group is zero."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::model_collapse",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "qwen_2025_gspo::s03::c00",
+          "qwen_2025_gspo::s05::c01"
+        ],
+        "evidence_quote": "However, current state-of-the-art RL algorithms, exemplified by GRPO (Shao et al., 2024), exhibit severe stability issues when training gigantic language models, often resulting in catastrophic and irreversible model collapse (Qwen, 2025a; MiniMax, 2025).",
+        "evidence_quotes": [
+          "However, current state-of-the-art RL algorithms, exemplified by GRPO (Shao et al., 2024), exhibit severe stability issues when training gigantic language models, often resulting in catastrophic and irreversible model collapse (Qwen, 2025a; MiniMax, 2025).",
+          "We have empirically observed that this can lead to model collapse that is often irreversible."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::reward_noise",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "yu_2025_dapo::s02::c00"
+        ],
+        "evidence_quote": "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability.",
+        "evidence_quotes": [
+          "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability."
+        ]
+      },
+      {
+        "source": "training_method::grpo",
+        "relation_type": "CAUSES_BOTTLENECK",
+        "target": "bottleneck::training_instability",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "yu_2025_dapo::s02::c00"
+        ],
+        "evidence_quote": "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability.",
+        "evidence_quotes": [
+          "A thorough analysis reveals that the naive GRPO baseline suffers from several key issues such as entropy collapse, reward noise, and training instability."
+        ]
+      },
+      {
+        "source": "arch_component::deepseek_moe",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::efficiency_bottleneck",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s02::c01"
+        ],
+        "evidence_quote": "This architecture effectively addresses the efficiency bottleneck, preserving model performance even in longcontext scenarios.",
+        "evidence_quotes": [
+          "This architecture effectively addresses the efficiency bottleneck, preserving model performance even in longcontext scenarios."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "arch_component::reward_model",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s08::c00"
+        ],
+        "evidence_quote": "Section 3.1 introduces the Reward Model utilized in our RL stages...",
+        "evidence_quotes": [
+          "Section 3.1 introduces the Reward Model utilized in our RL stages..."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "model_family::deepseek_v3",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s09::c00"
+        ],
+        "evidence_quote": "We build upon the DeepSeek-V3 pipeline and adopt a similar distribution of preference pairs and training prompts.",
+        "evidence_quotes": [
+          "We build upon the DeepSeek-V3 pipeline and adopt a similar distribution of preference pairs and training prompts."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::aime",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s06::c00"
+        ],
+        "evidence_quote": "Figure 1 | (a) AIME accuracy of DeepSeek-R1-Zero during training.",
+        "evidence_quotes": [
+          "Figure 1 | (a) AIME accuracy of DeepSeek-R1-Zero during training."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "INTRODUCES",
+        "target": "arch_component::reward_head",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s09::c01"
+        ],
+        "evidence_quote": "The architecture of our reward model is consistent with that of DeepSeek-R1, with the addition of a reward head designed to predict scalar preference scores.",
+        "evidence_quotes": [
+          "The architecture of our reward model is consistent with that of DeepSeek-R1, with the addition of a reward head designed to predict scalar preference scores."
+        ]
+      },
+      {
+        "source": "paper::deepseek_2025_r1",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::deepseek_r1_zero",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_r1::s02::c01",
+          "deepseek_2025_r1::s03::c00",
+          "deepseek_2025_r1::s04::c01",
+          "deepseek_2025_r1::s07::c00",
+          "deepseek_2025_r1::s07::c02"
+        ],
+        "evidence_quote": "Through this process, detailed in Section 2, our model (referred to as DeepSeek-R1Zero) naturally developed diverse and sophisticated reasoning behaviors.",
+        "evidence_quotes": [
+          "Through this process, detailed in Section 2, our model (referred to as DeepSeek-R1Zero) naturally developed diverse and sophisticated reasoning behaviors.",
+          "We begin by elaborating on the training of DeepSeek-R1-Zero, which relies exclusively on reinforcement learning without supervised fine-tuning.",
+          "To train DeepSeek-R1-Zero, we set the learning rate to 3e-6, the KL coefficient to 0.001, and the sampling temperature to 1 for rollout.",
+          "Specifically, we apply the RL technique on the DeepSeek-V3 base to train DeepSeek-R1-Zero.",
+          "As shown in Figure 1(b), DeepSeek-R1-Zero exhibits a steady increase in thinking time throughout training, driven solely by intrinsic adaptation rather than external modifications."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v3_2",
+        "relation_type": "ADOPTS_COMPONENT",
+        "target": "training_method::reinforcement_learning",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2025_v32_dsa::s07::c02"
+        ],
+        "evidence_quote": "DeepSeek-V3.2 integrates reasoning, agent, and human alignment data distilled from specialists, undergoing thousands of steps of continued RL training to reach the final checkpoints.",
+        "evidence_quotes": [
+          "DeepSeek-V3.2 integrates reasoning, agent, and human alignment data distilled from specialists, undergoing thousands of steps of continued RL training to reach the final checkpoints.",
+          "This model was trained exclusively on reasoning data with a reduced length penalty during RL."
+        ]
+      },
+      {
+        "source": "paper::yu_2025_dapo",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::reinforcement_learning",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "yu_2025_dapo::s02::c00"
+        ],
+        "evidence_quote": "In this paper, we reveal significant obstacles in large-scale RL training and open-source a scalable RL system with fully open-sourced algorithm, training code and dataset that provides democratized solutions with industry-level RL results.",
+        "evidence_quotes": [
+          "In this paper, we reveal significant obstacles in large-scale RL training and open-source a scalable RL system with fully open-sourced algorithm, training code and dataset that provides democratized solutions with industry-level RL results."
+        ]
+      },
+      {
+        "source": "model_family::deepseek_v2",
+        "relation_type": "REQUIRES",
+        "target": "training_method::reinforcement_learning",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "deepseek_2024_v2::s01::c00"
+        ],
+        "evidence_quote": "We pretrain DeepSeek-V2 on a high-quality and multi-source corpus consisting of 8.1T tokens, and further perform Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) to fully unlock its potential.",
+        "evidence_quotes": [
+          "We pretrain DeepSeek-V2 on a high-quality and multi-source corpus consisting of 8.1T tokens, and further perform Supervised Fine-Tuning (SFT) and Reinforcement Learning (RL) to fully unlock its potential."
+        ]
+      },
+      {
+        "source": "paper::bai_2022_constitutional_ai",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::combined_hhh_evals",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bai_2022_constitutional_ai::s07::c01"
+        ],
+        "evidence_quote": "We show performance on 438 binary comparison questions intended to evaluate helpfulness, honesty, and harmlessness.",
+        "evidence_quotes": [
+          "We show performance on 438 binary comparison questions intended to evaluate helpfulness, honesty, and harmlessness."
+        ]
+      },
+      {
+        "source": "paper::bai_2022_constitutional_ai",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::ganguli_et_al_2022_dataset",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "bai_2022_constitutional_ai::s09::c01"
+        ],
+        "evidence_quote": "We provide some additional harm-focused multiple choice evaluations in Appendix B, where we use the dataset from [Ganguli et al., 2022] to show that language models can identify harmful behavior and classify types of harms.",
+        "evidence_quotes": [
+          "We provide some additional harm-focused multiple choice evaluations in Appendix B, where we use the dataset from [Ganguli et al., 2022] to show that language models can identify harmful behavior and classify types of harms."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "EVALUATED_ON",
+        "target": "benchmark_dataset::mmlu",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+        "evidence_quotes": [
+          "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher."
+        ]
+      },
+      {
+        "source": "paper::hoffmann_2022_chinchilla",
+        "relation_type": "INTRODUCES",
+        "target": "model_family::chinchilla",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00",
+          "hoffmann_2022_chinchilla::s01::c02",
+          "hoffmann_2022_chinchilla::s01::c03",
+          "hoffmann_2022_chinchilla::s01::c04"
+        ],
+        "evidence_quote": "We test this hypothesis by training a predicted computeoptimal model, Chinchilla , that uses the same compute budget as Gopher but with 70B parameters and 4 × more more data.",
+        "evidence_quotes": [
+          "We test this hypothesis by training a predicted computeoptimal model, Chinchilla , that uses the same compute budget as Gopher but with 70B parameters and 4 × more more data.",
+          "Chinchilla outperforms Gopher and the other large models (see Section 4.2).",
+          "We verify this by training a more compute-optimal 70B model, called Chinchilla , on 1.4 trillion tokens.",
+          "|_Chinchilla_|70 Billion|1.4 Trillion|"
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::gopher",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00",
+          "hoffmann_2022_chinchilla::s01::c02",
+          "hoffmann_2022_chinchilla::s01::c03"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+          "Chinchilla outperforms Gopher and the other large models (see Section 4.2).",
+          "Not only does Chinchilla outperform its much larger counterpart, Gopher , but its reduced model size reduces inference cost considerably and greatly facilitates downstream uses on smaller hardware."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::jurassic_1",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "model_family::chinchilla",
+        "relation_type": "OUTPERFORMS_ON",
+        "target": "model_family::megatron_turing_nlg",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "hoffmann_2022_chinchilla::s00::c00"
+        ],
+        "evidence_quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.",
+        "evidence_quotes": [
+          "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+        ]
+      },
+      {
+        "source": "paper::rafailov_2023_dpo",
+        "relation_type": "MITIGATES",
+        "target": "bottleneck::fine_tuning_large_language_models_with_reinforcement_learning_remains_a_major_practical_challenge",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "rafailov_2023_dpo::s03::c01"
+        ],
+        "evidence_quote": "Despite the appeal of using relative human preferences, fine-tuning large language models with reinforcement learning remains a major practical challenge; this work provides a theoretically-justified approach to optimizing relative preferences without RL.",
+        "evidence_quotes": [
+          "Despite the appeal of using relative human preferences, fine-tuning large language models with reinforcement learning remains a major practical challenge; this work provides a theoretically-justified approach to optimizing relative preferences without RL."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "benchmark_dataset::ppo_dataset",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s05::c01"
+        ],
+        "evidence_quote": "From these prompts, we produce three different datasets used in our fine-tuning procedure: ... (3) our PPO dataset, without any human labels, which are used as inputs for RLHF fine-tuning.",
+        "evidence_quotes": [
+          "From these prompts, we produce three different datasets used in our fine-tuning procedure: ... (3) our PPO dataset, without any human labels, which are used as inputs for RLHF fine-tuning."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "benchmark_dataset::rm_dataset",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s05::c01"
+        ],
+        "evidence_quote": "From these prompts, we produce three different datasets used in our fine-tuning procedure: ... (2) our RM dataset, with labeler rankings of model outputs used to train our RMs",
+        "evidence_quotes": [
+          "From these prompts, we produce three different datasets used in our fine-tuning procedure: ... (2) our RM dataset, with labeler rankings of model outputs used to train our RMs"
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "benchmark_dataset::sft_dataset",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s05::c01"
+        ],
+        "evidence_quote": "From these prompts, we produce three different datasets used in our fine-tuning procedure: (1) our SFT dataset, with labeler demonstrations used to train our SFT models",
+        "evidence_quotes": [
+          "From these prompts, we produce three different datasets used in our fine-tuning procedure: (1) our SFT dataset, with labeler demonstrations used to train our SFT models"
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::ppo_ptx",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c05"
+        ],
+        "evidence_quote": "We can greatly reduce the performance regressions on these datasets by mixing PPO updates with updates that increase the log likelihood of the pretraining distribution (PPO-ptx), without compromising labeler preference scores.",
+        "evidence_quotes": [
+          "We can greatly reduce the performance regressions on these datasets by mixing PPO updates with updates that increase the log likelihood of the pretraining distribution (PPO-ptx), without compromising labeler preference scores."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::reward_model_training",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c03"
+        ],
+        "evidence_quote": "(2) reward model (RM) training...",
+        "evidence_quotes": [
+          "(2) reward model (RM) training..."
+        ]
+      },
+      {
+        "source": "paper::ouyang_2022_instructgpt",
+        "relation_type": "INTRODUCES",
+        "target": "training_method::supervised_fine_tuning",
+        "hop_index": null,
+        "path_index": null,
+        "score": null,
+        "source_chunk_ids": [
+          "ouyang_2022_instructgpt::s02::c03"
+        ],
+        "evidence_quote": "A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT)...",
+        "evidence_quotes": [
+          "A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT)..."
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "entity_id": "model_family::instructgpt",
+        "canonical_name": "InstructGPT",
+        "entity_type": "ModelFamily",
+        "role": "seed",
+        "aliases": [
+          "InstructGPT models"
+        ],
+        "description": "Models aligned using human feedback to better follow user instructions.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::ppo",
+        "canonical_name": "Proximal Policy Optimization",
+        "entity_type": "TrainingMethod",
+        "role": "seed",
+        "aliases": [
+          "PPO",
+          "RLHF-PPO",
+          "PPO algorithm",
+          "PPO-Clip"
+        ],
+        "description": "Proximal Policy Optimization algorithm used to maximize reward during fine-tuning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::constitutional_ai",
+        "canonical_name": "Constitutional AI",
+        "entity_type": "TrainingMethod",
+        "role": "seed",
+        "aliases": [
+          "RLAIF",
+          "Reinforcement Learning from AI Feedback",
+          "CAI",
+          "RL-CAI",
+          "Constitutional RL",
+          "Constitutional SL",
+          "Constitutional AI: Harmlessness from AI Feedback (RLAIF)"
+        ],
+        "description": "A method for training a harmless AI assistant through self-improvement using a list of rules or principles and AI feedback.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::reinforcement_learning_from_human_feedback",
+        "canonical_name": "reinforcement learning from human feedback",
+        "entity_type": "TrainingMethod",
+        "role": "seed",
+        "aliases": [
+          "RLHF",
+          "RLHF fine-tuning",
+          "human feedback",
+          "fine-tuning large language models using human preferences",
+          "RL",
+          "RLAIF",
+          "PPO-based RLHF"
+        ],
+        "description": "Using reinforcement learning from human feedback as a reward signal to fine-tune language models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::dpo",
+        "canonical_name": "Direct Preference Optimization",
+        "entity_type": "TrainingMethod",
+        "role": "seed",
+        "aliases": [
+          "DPO"
+        ],
+        "description": "An algorithm that enables extraction of the corresponding optimal policy in closed form, allowing solving the standard RLHF problem with only a simple classification loss.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_r1",
+        "canonical_name": "DeepSeek-R1",
+        "entity_type": "ModelFamily",
+        "role": "seed",
+        "aliases": [
+          "DeepSeek R1",
+          "DeepSeekR1",
+          "DeepSeek R1 series models",
+          "DeepSeek-R1 pipeline",
+          "DeepSeek-R1-Distill-LLaMA"
+        ],
+        "description": "Model family by DeepSeek-AI supporting long-context reasoning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::grpo",
+        "canonical_name": "Group Relative Policy Optimization",
+        "entity_type": "TrainingMethod",
+        "role": "seed",
+        "aliases": [
+          "GRPO",
+          "sample-level loss calculation"
+        ],
+        "description": "An alignment training method used to align the model with human preferences.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::efficiency_bottleneck",
+        "canonical_name": "efficiency bottleneck",
+        "entity_type": "Bottleneck",
+        "role": "seed",
+        "aliases": [],
+        "description": "Computational and efficiency limitations in long-context scenarios.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::bai_2022_constitutional_ai",
+        "canonical_name": "Constitutional AI: Harmlessness from AI Feedback (RLAIF)",
+        "entity_type": "Paper",
+        "role": "selected_path",
+        "aliases": [
+          "bai_2022_constitutional_ai",
+          "Constitutional AI",
+          "Constitutional AI: Harmlessness from AI Feedback"
+        ],
+        "description": "Research paper covering RLAIF and AI supervision.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::chinchilla",
+        "canonical_name": "Chinchilla",
+        "entity_type": "ModelFamily",
+        "role": "selected_path",
+        "aliases": [
+          "Chinchilla models",
+          "model"
+        ],
+        "description": "A compute-optimal transformer language model with 70B parameters.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::rafailov_2023_dpo",
+        "canonical_name": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model (DPO)",
+        "entity_type": "Paper",
+        "role": "selected_path",
+        "aliases": [
+          "rafailov_2023_dpo",
+          "Direct Preference Optimization",
+          "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+          "DPO"
+        ],
+        "description": "Paper introducing Direct Preference Optimization, a method to optimize language models for human preferences without reinforcement learning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::deepseek_2025_r1",
+        "canonical_name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning (GRPO)",
+        "entity_type": "Paper",
+        "role": "selected_path",
+        "aliases": [
+          "deepseek_2025_r1",
+          "DeepSeek-R1",
+          "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+          "GRPO"
+        ],
+        "description": "A paper presenting an RL framework to incentivize reasoning capabilities in LLMs.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::reinforcement_learning",
+        "canonical_name": "Reinforcement Learning",
+        "entity_type": "TrainingMethod",
+        "role": "selected_path",
+        "aliases": [
+          "RL"
+        ],
+        "description": "Reinforcement learning phase in post-training.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::ouyang_2022_instructgpt",
+        "canonical_name": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+        "entity_type": "Paper",
+        "role": "selected_path",
+        "aliases": [
+          "ouyang_2022_instructgpt",
+          "InstructGPT"
+        ],
+        "description": "Paper introducing InstructGPT models trained to follow instructions using human feedback.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::gpt_3",
+        "canonical_name": "GPT-3",
+        "entity_type": "ModelFamily",
+        "role": "selected_path",
+        "aliases": [
+          "GPT3",
+          "Generative Pre-trained Transformer 3",
+          "GPT",
+          "GPT-3 models"
+        ],
+        "description": "Autoregressive language models developed by OpenAI.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::gpt_3_architecture",
+        "canonical_name": "GPT-3 architecture",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "The underlying neural network architecture used by GPT-3 and InstructGPT models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::api_prompt_distribution",
+        "canonical_name": "API prompt distribution",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Distribution of prompts from the OpenAI API used for human evaluations.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::crowspairs",
+        "canonical_name": "CrowSPairs",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::drop",
+        "canonical_name": "DROP",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::hellaswag",
+        "canonical_name": "HellaSwag",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "HSwag"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::realtoxicityprompts",
+        "canonical_name": "RealToxicityPrompts",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Gehman et al., 2020"
+        ],
+        "description": "Benchmark to evaluate toxicity in language models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::squad",
+        "canonical_name": "SQuAD",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Stanford Question-Answering Dataset"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::winogender",
+        "canonical_name": "Winogender",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::dialogue",
+        "canonical_name": "dialogue",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Task used for experiments to evaluate preference learning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::sentiment_modulation",
+        "canonical_name": "sentiment modulation",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Task used for experiments to evaluate preference learning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::summarization",
+        "canonical_name": "summarization",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Task used for experiments to evaluate preference learning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "hyperparam_metric::beta",
+        "canonical_name": "beta",
+        "entity_type": "HyperparameterOrMetric",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "\\beta",
+          "̢",
+          "β",
+          "KL penalty coefficient",
+          "beta_1",
+          "beta_2"
+        ],
+        "description": "Hyperparameter controlling the KL penalty strength in the GRPO objective.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_r1_zero",
+        "canonical_name": "DeepSeek-R1-Zero",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek R1 Zero",
+          "R1-Zero",
+          "DeepSeek-R1Zero"
+        ],
+        "description": "A reasoning model trained using reinforcement learning without supervised fine-tuning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::catastrophic_model_collapse",
+        "canonical_name": "Catastrophic Model Collapse",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Catastrophic failure during training when large models are trained on long-response tasks.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::entropy_collapse",
+        "canonical_name": "Entropy collapse",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "An issue suffered by naive GRPO baselines during large-scale RL training.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::expert_activation_volatility",
+        "canonical_name": "expert-activation volatility",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "expert activation volatility"
+        ],
+        "description": "Volatility in experts activated for the same response after gradient updates in MoE models, hindering RL training convergence.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::gradient_decreasing_problem",
+        "canonical_name": "gradient-decreasing problem",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "zero policy gradients"
+        ],
+        "description": "A problem where prompts with accuracy equal to 1 or 0 result in zero advantage and zero policy gradients, shrinking batch gradient magnitude and increasing noise sensitivity.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::model_collapse",
+        "canonical_name": "model collapse",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "catastrophic and irreversible model collapse",
+          "high-variance noise"
+        ],
+        "description": "Catastrophic and irreversible failure of language models during training caused by instability in RL algorithms.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::reward_noise",
+        "canonical_name": "Reward noise",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "An issue suffered by naive GRPO baselines during large-scale RL training.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::training_instability",
+        "canonical_name": "Training Instability",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "unstable training"
+        ],
+        "description": "Training instability caused by large expected gradients near the output layer at initialization.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::deepseek_moe",
+        "canonical_name": "DeepSeekMoE",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Fine-Grained Expert Segmentation with Shared Experts",
+          "DeepSeek MoE Architecture",
+          "DeepSeekMoE sparse architecture",
+          "DeepSeekMoE architecture",
+          "DeepSeek Sparse Attention",
+          "DSA",
+          "DSA attention mechanism"
+        ],
+        "description": "A Mixture-of-Experts architecture that enables training strong models at an economical cost through sparse computation.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::reward_model",
+        "canonical_name": "Reward Model",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Model utilized in RL stages to evaluate outputs.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v3",
+        "canonical_name": "DeepSeek-V3",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek V3",
+          "DeepSeek-V3.2",
+          "DeepSeek-V3-Base",
+          "DeepSeek-V3 base",
+          "DeepSeek-V3 pipeline",
+          "DeepSeekv3"
+        ],
+        "description": "Previous generation baseline model family.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::aime",
+        "canonical_name": "AIME",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "A competitive math benchmark task.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "arch_component::reward_head",
+        "canonical_name": "reward head",
+        "entity_type": "ArchComponent",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "reward helpful"
+        ],
+        "description": "A head designed to predict scalar preference scores.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v3_2",
+        "canonical_name": "DeepSeek-V3.2",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek-V3.2-Speciale",
+          "DeepSeek-V3.2-Exp"
+        ],
+        "description": "An open large language model family that harmonizes high computational efficiency with superior reasoning and agent performance.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::yu_2025_dapo",
+        "canonical_name": "DAPO: An Open-Source LLM Reinforcement Learning System at Scale",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "yu_2025_dapo",
+          "DAPO"
+        ],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::deepseek_v2",
+        "canonical_name": "DeepSeek-V2",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "DeepSeek V2",
+          "DeepSeek-V2 chat versions",
+          "DeepSeek-V2 MoE",
+          "DeepSeek-V2 Chat",
+          "DeepSeek-V2 Chat (RL)",
+          "DeepSeek-V2-Lite"
+        ],
+        "description": "A strong, economical, and efficient mixture-of-experts language model.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::combined_hhh_evals",
+        "canonical_name": "Combined HHH Evals",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "438 binary comparison questions"
+        ],
+        "description": "Binary comparison questions intended to evaluate helpfulness, honesty, and harmlessness.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::ganguli_et_al_2022_dataset",
+        "canonical_name": "Ganguli et al., 2022 dataset",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Dataset used to evaluate language models on identifying harmful behavior and classifying types of harms.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::mmlu",
+        "canonical_name": "MMLU",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Massive Multitask Language Understanding benchmark.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "paper::hoffmann_2022_chinchilla",
+        "canonical_name": "Training Compute-Optimal Large Language Models (Chinchilla)",
+        "entity_type": "Paper",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "hoffmann_2022_chinchilla",
+          "Chinchilla",
+          "Training Compute-Optimal Large Language Models"
+        ],
+        "description": "Paper presenting an analysis of trade-offs between model size and training tokens given a fixed FLOPs budget.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::gopher",
+        "canonical_name": "Gopher",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "Gopher models"
+        ],
+        "description": "A large language model compared against Chinchilla.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::jurassic_1",
+        "canonical_name": "Jurassic-1",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "model_family::megatron_turing_nlg",
+        "canonical_name": "Megatron-Turing NLG",
+        "entity_type": "ModelFamily",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "bottleneck::fine_tuning_large_language_models_with_reinforcement_learning_remains_a_major_practical_challenge",
+        "canonical_name": "fine-tuning large language models with reinforcement learning remains a major practical challenge",
+        "entity_type": "Bottleneck",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "The practical difficulties associated with using reinforcement learning to fine-tune large language models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::ppo_dataset",
+        "canonical_name": "PPO dataset",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Dataset without human labels used as inputs for RLHF fine-tuning.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::rm_dataset",
+        "canonical_name": "RM dataset",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Dataset containing labeler rankings of model outputs used to train reward models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "benchmark_dataset::sft_dataset",
+        "canonical_name": "SFT dataset",
+        "entity_type": "BenchmarkOrDataset",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "Dataset containing labeler demonstrations used to train SFT models.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::ppo_ptx",
+        "canonical_name": "PPO-ptx",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [],
+        "description": "",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::reward_model_training",
+        "canonical_name": "reward model training",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "RM training"
+        ],
+        "description": "Second step of the training method involving human rankings.",
+        "source_chunk_ids": []
+      },
+      {
+        "entity_id": "training_method::supervised_fine_tuning",
+        "canonical_name": "Supervised Fine-Tuning",
+        "entity_type": "TrainingMethod",
+        "role": "rejected_neighbor",
+        "aliases": [
+          "SFT",
+          "supervised finetuning",
+          "supervised learning"
+        ],
+        "description": "Training method using conversational sessions to fine-tune the model.",
+        "source_chunk_ids": []
+      }
+    ],
+    "rejected_edges_truncated": 14
+  },
+  "funnel_trace": {
+    "query": "Trace the alignment chain from InstructGPT (PPO) -> Constitutional AI (RLAIF) -> DPO -> DeepSeek-R1 (GRPO) — which feedback or critic bottlenecks were removed at each step?",
+    "dense_top_k": [
+      {
+        "chunk_id": "deepseek_2025_v32_dsa::s08::c00",
+        "paper_id": "deepseek_2025_v32_dsa",
+        "rank": 1,
+        "score": 0.7424,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 2,
+        "score": 0.7353,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s03::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 3,
+        "score": 0.7278,
+        "source_origin": null
+      }
+    ],
+    "bm25_top_k": [
+      {
+        "chunk_id": "deepseek_2025_r1::s07::c03",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 1,
+        "score": 2.8,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s06::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 2,
+        "score": 2.5,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s02::c00",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 3,
+        "score": 2.3,
+        "source_origin": null
+      }
+    ],
+    "rrf_top_k": [
+      {
+        "chunk_id": "deepseek_2025_r1::s02::c02",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 1,
+        "score": 0.0305,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s07::c03",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 2,
+        "score": 0.0303,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s06::c01",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 3,
+        "score": 0.0299,
+        "source_origin": null
+      }
+    ],
+    "reranked_vector_top_k": [
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s06::c01",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 1,
+        "score": 0.5,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c01",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 2,
+        "score": 0.45,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 3,
+        "score": 0.45,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s03::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 4,
+        "score": 0.45,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s01::c00",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 5,
+        "score": 0.4,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s01::c01",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 6,
+        "score": 0.3,
+        "source_origin": null
+      }
+    ],
+    "reranked_graph_supporting_top_k": [
+      {
+        "chunk_id": "ouyang_2022_instructgpt::s02::c00",
+        "paper_id": "ouyang_2022_instructgpt",
+        "rank": 1,
+        "score": 14.1553,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s01::c00",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 2,
+        "score": 14.1085,
+        "source_origin": null
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c01",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 3,
+        "score": 12.7398,
+        "source_origin": null
+      }
+    ],
+    "rrf_rank_by_chunk": {
+      "deepseek_2025_r1::s02::c02": 1,
+      "deepseek_2025_r1::s07::c03": 2,
+      "bai_2022_constitutional_ai::s06::c01": 3,
+      "deepseek_2025_r1::s04::c01": 4,
+      "bai_2022_constitutional_ai::s01::c01": 5,
+      "bai_2022_constitutional_ai::s06::c00": 6,
+      "bai_2022_constitutional_ai::s02::c00": 7,
+      "bai_2022_constitutional_ai::s01::c00": 8,
+      "deepseek_2025_r1::s08::c00": 9,
+      "bai_2022_constitutional_ai::s10::c00": 10,
+      "bai_2022_constitutional_ai::s07::c00": 11,
+      "ouyang_2022_instructgpt::s01::c00": 12,
+      "deepseek_2025_v32_dsa::s08::c00": 13,
+      "deepseek_2025_r1::s04::c00": 14,
+      "deepseek_2025_r1::s06::c00": 15,
+      "deepseek_2025_r1::s03::c00": 16,
+      "deepseek_2025_r1::s02::c01": 17,
+      "bai_2022_constitutional_ai::s03::c01": 18,
+      "deepseek_2025_r1::s00::c00": 19,
+      "rafailov_2023_dpo::s06::c00": 20
+    },
+    "final_deduplicated_llm_context": [
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s01::c00",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 1,
+        "score": 1.0467,
+        "source_origin": "both"
+      },
+      {
+        "chunk_id": "ouyang_2022_instructgpt::s02::c00",
+        "paper_id": "ouyang_2022_instructgpt",
+        "rank": 2,
+        "score": 1.0,
+        "source_origin": "graph"
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c01",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 3,
+        "score": 0.95,
+        "source_origin": "both"
+      },
+      {
+        "chunk_id": "bai_2022_constitutional_ai::s06::c01",
+        "paper_id": "bai_2022_constitutional_ai",
+        "rank": 4,
+        "score": 0.5,
+        "source_origin": "vector"
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s03::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 5,
+        "score": 0.45,
+        "source_origin": "vector"
+      },
+      {
+        "chunk_id": "deepseek_2025_r1::s04::c00",
+        "paper_id": "deepseek_2025_r1",
+        "rank": 6,
+        "score": 0.45,
+        "source_origin": "vector"
+      }
+    ]
+  },
+  "usage_telemetry": {
+    "router_model": "gemini-3.5-flash-lite",
+    "router_requests": 1,
+    "router_input_tokens": 1507,
+    "router_output_tokens": 297,
+    "reranker_model": "gemini-3.5-flash-lite",
+    "reranker_requests": 2,
+    "reranker_input_tokens": 2353,
+    "reranker_output_tokens": 392,
+    "generator_model": "gemini-3.5-flash-lite",
+    "generator_requests": 1,
+    "generator_input_tokens": 4152,
+    "generator_output_tokens": 581,
+    "embedding_model": "gemini-embedding-001@768",
+    "embedding_requests_used": 0,
+    "embedding_cache_hits": 4,
+    "embedding_tokens_est": 0,
+    "total_input_tokens": 8012,
+    "total_output_tokens": 1270,
+    "total_tokens": 9282,
+    "llm_requests_used": 4,
+    "total_api_requests_used": 4,
+    "rate_limit_wait_s": 0.0,
+    "models_used": [
+      "gemini-3.5-flash-lite"
+    ],
+    "note": ""
+  },
+  "mode": "live",
+  "backend": "live-neo4j-pgvector",
+  "resolved_entity_ids": [
+    "model_family::instructgpt",
+    "training_method::ppo",
+    "training_method::constitutional_ai",
+    "training_method::reinforcement_learning_from_human_feedback",
+    "training_method::dpo",
+    "model_family::deepseek_r1",
+    "training_method::grpo",
+    "bottleneck::efficiency_bottleneck"
+  ],
+  "resolved_entities": [
+    {
+      "entity_id": "model_family::instructgpt",
+      "canonical_name": "InstructGPT",
+      "entity_type": "ModelFamily",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "InstructGPT",
+      "score": 1.0
+    },
+    {
+      "entity_id": "training_method::ppo",
+      "canonical_name": "Proximal Policy Optimization",
+      "entity_type": "TrainingMethod",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "PPO",
+      "score": 1.0
+    },
+    {
+      "entity_id": "training_method::constitutional_ai",
+      "canonical_name": "Constitutional AI",
+      "entity_type": "TrainingMethod",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "Constitutional AI",
+      "score": 1.0
+    },
+    {
+      "entity_id": "training_method::reinforcement_learning_from_human_feedback",
+      "canonical_name": "reinforcement learning from human feedback",
+      "entity_type": "TrainingMethod",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "RLAIF",
+      "score": 1.0
+    },
+    {
+      "entity_id": "training_method::dpo",
+      "canonical_name": "Direct Preference Optimization",
+      "entity_type": "TrainingMethod",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "DPO",
+      "score": 1.0
+    },
+    {
+      "entity_id": "model_family::deepseek_r1",
+      "canonical_name": "DeepSeek-R1",
+      "entity_type": "ModelFamily",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "DeepSeek-R1",
+      "score": 1.0
+    },
+    {
+      "entity_id": "training_method::grpo",
+      "canonical_name": "Group Relative Policy Optimization",
+      "entity_type": "TrainingMethod",
+      "tier": "TIER_1_ALIAS",
+      "phrase": "GRPO",
+      "score": 1.0
+    },
+    {
+      "entity_id": "bottleneck::efficiency_bottleneck",
+      "canonical_name": "efficiency bottleneck",
+      "entity_type": "Bottleneck",
+      "tier": "TIER_3_SEMANTIC",
+      "phrase": "critic bottlenecks",
+      "score": 0.8003
+    }
+  ],
+  "entity_links": [
+    {
+      "phrase": "critic bottlenecks",
+      "entity_id": "bottleneck::efficiency_bottleneck",
+      "canonical_name": "efficiency bottleneck",
+      "tier": "TIER_3_SEMANTIC",
+      "score": 0.8003,
+      "matched_surface": "efficiency bottleneck: Computational and efficiency limitations in long-context scenarios. ()",
+      "entity_type": "Bottleneck"
+    }
+  ],
+  "unverified_subjects": [],
+  "fallback_reasons": [
+    "T3 weak -> cascaded T6 over ['model_family::instructgpt', 'training_method::ppo', 'training_method::constitutional_ai', 'training_method::reinforcement_learning_from_human_feedback', 'training_method::dpo', 'model_family::deepseek_r1', 'training_method::grpo', 'bottleneck::efficiency_bottleneck']",
+    "bridged 8 question endpoint(s) <-> 7 vector endpoint(s) (+3 bridge paths)",
+    "PPR expanded +2 path(s)",
+    "evidence-gap turn 2 (missing_entities=['training_method::dpo', 'model_family::deepseek_r1', 'training_method::grpo'])",
+    "PPR expanded +2 path(s)"
+  ],
+  "citation_gate": {
+    "status": "PASS",
+    "valid": true,
+    "cited_ids": [
+      "deepseek_2025_r1::s04::c00",
+      "ouyang_2022_instructgpt::s02::c00",
+      "bai_2022_constitutional_ai::s01::c00",
+      "bai_2022_constitutional_ai::s06::c01",
+      "rafailov_2023_dpo::s01::c00"
+    ],
+    "invented_ids": [],
+    "unresolved_ids": [],
+    "uncited_claims": 0,
+    "valid_claim_count": 4,
+    "repair_attempts": 0,
+    "cropped_sentences": 0,
+    "generator_calls": 1
+  },
+  "pipeline_trace": {
+    "flow_pattern": {
+      "id": 2,
+      "total": 6,
+      "code": "HYBRID_TWO_TURN",
+      "label": "Bounded 2-Turn Evidence-Gap Re-Flow"
+    },
+    "entity_resolution": {
+      "latency_ms": 306.974,
+      "tier1_count": 7,
+      "tier2_count": 0,
+      "tier3_count": 1,
+      "paper_expansions": 0,
+      "resolved_entities": [
+        {
+          "entity_id": "model_family::instructgpt",
+          "canonical_name": "InstructGPT",
+          "entity_type": "ModelFamily",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "InstructGPT",
+          "score": 1.0
+        },
+        {
+          "entity_id": "training_method::ppo",
+          "canonical_name": "Proximal Policy Optimization",
+          "entity_type": "TrainingMethod",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "PPO",
+          "score": 1.0
+        },
+        {
+          "entity_id": "training_method::constitutional_ai",
+          "canonical_name": "Constitutional AI",
+          "entity_type": "TrainingMethod",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "Constitutional AI",
+          "score": 1.0
+        },
+        {
+          "entity_id": "training_method::reinforcement_learning_from_human_feedback",
+          "canonical_name": "reinforcement learning from human feedback",
+          "entity_type": "TrainingMethod",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "RLAIF",
+          "score": 1.0
+        },
+        {
+          "entity_id": "training_method::dpo",
+          "canonical_name": "Direct Preference Optimization",
+          "entity_type": "TrainingMethod",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "DPO",
+          "score": 1.0
+        },
+        {
+          "entity_id": "model_family::deepseek_r1",
+          "canonical_name": "DeepSeek-R1",
+          "entity_type": "ModelFamily",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "DeepSeek-R1",
+          "score": 1.0
+        },
+        {
+          "entity_id": "training_method::grpo",
+          "canonical_name": "Group Relative Policy Optimization",
+          "entity_type": "TrainingMethod",
+          "tier": "TIER_1_ALIAS",
+          "phrase": "GRPO",
+          "score": 1.0
+        },
+        {
+          "entity_id": "bottleneck::efficiency_bottleneck",
+          "canonical_name": "efficiency bottleneck",
+          "entity_type": "Bottleneck",
+          "tier": "TIER_3_SEMANTIC",
+          "phrase": "critic bottlenecks",
+          "score": 0.8003
+        }
+      ]
+    },
+    "routing": {
+      "latency_ms": 1464.938,
+      "router_model": "gemini-3.5-flash-lite",
+      "route": "GRAPH_ONLY",
+      "original_route": "GRAPH_ONLY",
+      "query_intent": "BOTTLENECK_TRACE",
+      "confidence": 0.98,
+      "template_assigned_by": "llm",
+      "cypher_template_id": "T3_BOTTLENECK_SOLVERS",
+      "refused_at": null,
+      "unverified_subjects": [],
+      "mentioned_models": [
+        "InstructGPT",
+        "DeepSeek-R1"
+      ],
+      "subject_gate_source": "llm_mentioned_models",
+      "structural_upgrade": false,
+      "structural_signals": [],
+      "confidence_upgrade": false
+    },
+    "vector_pass1": {
+      "latency_ms": 1333.457,
+      "ran": true,
+      "query": "Trace the alignment chain from InstructGPT (PPO) -> Constitutional AI (RLAIF) -> DPO -> DeepSeek-R1 (GRPO) — which feedback or critic bottlenecks were removed at each step?",
+      "top_k_count": 3,
+      "endpoint_b_entities": [
+        {
+          "entity_id": "arch_component::mixture_of_experts",
+          "canonical_name": "Mixture-of-Experts",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "hyperparam_metric::dataset_size",
+          "canonical_name": "Dataset Size",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "model_family::chinchilla",
+          "canonical_name": "Chinchilla",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "training_method::reinforcement_learning",
+          "canonical_name": "Reinforcement Learning",
+          "entity_type": "TrainingMethod"
+        },
+        {
+          "entity_id": "training_method::supervised_fine_tuning",
+          "canonical_name": "Supervised Fine-Tuning",
+          "entity_type": "TrainingMethod"
+        },
+        {
+          "entity_id": "training_method::supervised_learning",
+          "canonical_name": "supervised learning",
+          "entity_type": "TrainingMethod"
+        },
+        {
+          "entity_id": "training_method::chain_of_thought_reasoning",
+          "canonical_name": "Chain-of-Thought Reasoning",
+          "entity_type": "TrainingMethod"
+        }
+      ]
+    },
+    "vector_seeded_entry": {
+      "triggered": false,
+      "reason": "",
+      "borrowed_entities": []
+    },
+    "cypher_template": {
+      "ran": true,
+      "latency_ms": 114.962,
+      "template_id": "T3_BOTTLENECK_SOLVERS",
+      "bound_entities": [
+        {
+          "slot": "bottleneck_id",
+          "entity_id": "bottleneck::efficiency_bottleneck",
+          "canonical_name": "efficiency bottleneck",
+          "entity_type": "Bottleneck"
+        }
+      ],
+      "raw_paths_count": 45,
+      "cascaded_t6": true,
+      "cascade_paths_added": 10,
+      "reason": "T3 weak -> cascaded T6 over ['model_family::instructgpt', 'training_method::ppo', 'training_method::constitutional_ai', 'training_method::reinforcement_learning_from_human_feedback', 'training_method::dpo', 'model_family::deepseek_r1', 'training_method::grpo', 'bottleneck::efficiency_bottleneck']"
+    },
+    "endpoint_bridging": {
+      "status": "ran",
+      "reason": "bridged 3x4 endpoint pairs",
+      "latency_ms": 366.742,
+      "endpoint_a": [
+        {
+          "entity_id": "model_family::instructgpt",
+          "canonical_name": "InstructGPT",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "training_method::ppo",
+          "canonical_name": "Proximal Policy Optimization",
+          "entity_type": "TrainingMethod"
+        },
+        {
+          "entity_id": "training_method::constitutional_ai",
+          "canonical_name": "Constitutional AI",
+          "entity_type": "TrainingMethod"
+        }
+      ],
+      "endpoint_b": [
+        {
+          "entity_id": "arch_component::mixture_of_experts",
+          "canonical_name": "Mixture-of-Experts",
+          "entity_type": "ArchComponent"
+        },
+        {
+          "entity_id": "hyperparam_metric::dataset_size",
+          "canonical_name": "Dataset Size",
+          "entity_type": "HyperparameterOrMetric"
+        },
+        {
+          "entity_id": "model_family::chinchilla",
+          "canonical_name": "Chinchilla",
+          "entity_type": "ModelFamily"
+        },
+        {
+          "entity_id": "training_method::reinforcement_learning",
+          "canonical_name": "Reinforcement Learning",
+          "entity_type": "TrainingMethod"
+        }
+      ],
+      "paths_added": 3
+    },
+    "hipporag_ppr": {
+      "status": "ran",
+      "reason": "alpha=0.85, +2 path(s)",
+      "latency_ms": 723.176,
+      "alpha": 0.85,
+      "seed_a_count": 8,
+      "seed_b_count": 8,
+      "top_heatmap_nodes": [
+        {
+          "entity_id": "training_method::grpo",
+          "canonical_name": "Group Relative Policy Optimization",
+          "entity_type": "TrainingMethod",
+          "score": 0.068501
+        },
+        {
+          "entity_id": "training_method::reinforcement_learning_from_human_feedback",
+          "canonical_name": "reinforcement learning from human feedback",
+          "entity_type": "TrainingMethod",
+          "score": 0.048744
+        },
+        {
+          "entity_id": "model_family::instructgpt",
+          "canonical_name": "InstructGPT",
+          "entity_type": "ModelFamily",
+          "score": 0.045645
+        },
+        {
+          "entity_id": "paper::ouyang_2022_instructgpt",
+          "canonical_name": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)",
+          "entity_type": "Paper",
+          "score": 0.04395
+        },
+        {
+          "entity_id": "training_method::dpo",
+          "canonical_name": "Direct Preference Optimization",
+          "entity_type": "TrainingMethod",
+          "score": 0.037108
+        },
+        {
+          "entity_id": "training_method::constitutional_ai",
+          "canonical_name": "Constitutional AI",
+          "entity_type": "TrainingMethod",
+          "score": 0.036917
+        }
+      ],
+      "paths_added": 2
+    },
+    "floor_short_circuit": {
+      "triggered": false,
+      "reason": ""
+    },
+    "path_selection": {
+      "latency_ms": 23.277,
+      "candidate_paths": 62,
+      "diverse_selection_enabled": false,
+      "selected_paths": 3,
+      "unique_entities_covered": 8,
+      "top_paths": [
+        {
+          "rank": 1,
+          "hops": 3,
+          "score": 12.2765,
+          "diversity_gain": 0.0
+        },
+        {
+          "rank": 2,
+          "hops": 1,
+          "score": 12.1632,
+          "diversity_gain": 0.0
+        },
+        {
+          "rank": 3,
+          "hops": 1,
+          "score": 11.9735,
+          "diversity_gain": 0.0
+        }
+      ]
+    },
+    "graph_chunk_fetch": {
+      "ran": true,
+      "latency_ms": 269.339,
+      "unique_candidate_chunk_ids": 75,
+      "fetched_count": 75,
+      "kept_count": 3
+    },
+    "evidence_gap": {
+      "checked": true,
+      "latency_ms": 2227.288,
+      "triggered": true,
+      "reason": "missing_entities=['training_method::dpo', 'model_family::deepseek_r1', 'training_method::grpo']",
+      "missing_clauses": [],
+      "missing_entities": [
+        "training_method::dpo",
+        "model_family::deepseek_r1",
+        "training_method::grpo"
+      ],
+      "missing_symbols": [],
+      "gap_query": "dpo deepseek r1 grpo alignment chain instructgpt ppo constitutional",
+      "pass2_vector_ms": 1200.195,
+      "pass2_vector_new_chunks": 3,
+      "pass2_ppr_ms": 999.129,
+      "pass2_ppr_paths_added": 2,
+      "pass2_graph_chunks_added": 3
+    },
+    "context_merge": {
+      "vector_in": 6,
+      "graph_in": 3,
+      "duplicates_merged": 2,
+      "final_count": 6
+    },
+    "citation_gate": {
+      "status": "PASS",
+      "short_circuited_refusal": false,
+      "refusal_reason": null,
+      "rungs": [
+        {
+          "id": "generate",
+          "label": "Generate",
+          "status": "pass",
+          "detail": "1 call(s), 5 cited"
+        },
+        {
+          "id": "validate",
+          "label": "Validate",
+          "status": "pass",
+          "detail": "4 valid claim(s), 0 invented"
+        },
+        {
+          "id": "repair",
+          "label": "Repair",
+          "status": "skip",
+          "detail": "Not needed (passed Rung 1)"
+        },
+        {
+          "id": "crop",
+          "label": "Crop",
+          "status": "skip",
+          "detail": "Not needed"
+        },
+        {
+          "id": "fallback",
+          "label": "Fallback",
+          "status": "skip",
+          "detail": "Not needed"
+        },
+        {
+          "id": "deliver",
+          "label": "Deliver",
+          "status": "pass",
+          "detail": "PASS (5 resolved citations)"
+        }
+      ]
+    }
+  }
+}
