@@ -42,3 +42,45 @@ Update #6 (21:38): run r1 complete, 585 of 585 queries done (goal ~30 min). Spot
 Update #7 (21:46): run r1 585 of 585 queries done (S1_HYBRID 195, S2_HIPPORAG2 195, S4_ARCHGRAPH 195). Stage 7 at 40 of ~30 min target. Error lines: 0.
 Run r1 complete.
 Update #7 (23:05): r1 benchmark done; retrieval diagnosis done (77% of ArchGraph failures = gold paragraphs missing from context). Code fixes added behind flags (unified rerank, deeper reranker). Dev-set retrieval runs hit daily quota on 3 of 5 keys; stopped. Model fallback now disabled in scripts.
+[00:11] chain/B: 7 of 25 written
+[00:13] chain/C: 8 of 25 written
+[00:14] chain/A: 7 of 25 written
+[00:15] chain/C: 12 of 25 written
+[00:16] chain/C: 18 of 25 written
+[00:17] chain/A: 17 of 25 written
+[00:17] chain/A: 16 of 25 written
+[00:33] chain/B: 19 of 25 written
+[00:35] chain/D: 9 of 25 written
+[00:38] chain/D: 9 of 25 written
+Update #8 (00:44): coverage selector built+tested on dev: no recall gain (77% vs 77-79%). Step 1 of 3: chain-question drafting done by 4 blind agents. Next: semantic verification, then end-to-end dev run, then answer-prompt v2.
+[00:47] verify-chain/1: 20 of 32 checked
+[00:47] verify-chain/1: 32 of 32 checked
+[00:48] verify-chain/2: 10 of 31 checked
+[00:48] verify-chain/2: 31 of 31 checked
+Update #9 (00:51): chain questions: 73 drafted, 63 pass mechanical check, 47 pass semantic verification, memory filter applied. chain_set.json built (see count in next update). Next: end-to-end runs (Hybrid vs ArchGraph, improved config) on dev + chain set.
+Update #10 (01:23): chain set (36) end-to-end: ArchGraph retrieves more gold (68-72% vs 49-57%), strict pass 44% vs 28-31% (prompt v1) but ties at 44-47% under prompt v2. Micro-tweaks (path pool, selector) inside noise on 27 questions; stopped tweaking. Plan: freeze config, expand chain questions to 100+ (6 more blind drafters), 3 repeated runs per system on a frozen chain-test set. Daily quota nearly exhausted; resumes tomorrow.
+[01:31] chain/F: 8 of 25 written
+[01:31] chain/G: 25 of 25 written
+[01:31] chain/H: 14 of 25 written
+[01:32] chain/E: 25 written (13 pass check, fixing rest)
+[01:33] chain/I: 25 of 25 written
+[01:33] chain/F: 14 of 25 written
+[01:34] chain/E: 24 of 25 written, all pass check
+[01:34] chain/H: 18 of 25 written
+[01:34] chain/F: 17 of 25 written
+[01:35] chain/F: 20 of 25 written
+[01:35] chain/I: 25 of 25 written
+[01:35] chain/F: 21 of 25 written
+[01:36] chain/I: 22 of 25 written
+[01:38] chain/J: 4 of 25 written
+[01:40] chain/J: 7 of 25 written
+[01:43] verify-chain2/1: 19 of 38 checked
+[01:45] verify-chain2/1: 38 of 38 checked
+[01:46] verify-chain2/3: 10 of 37 checked
+[01:46] verify-chain2/3: 20 of 37 checked
+[01:46] verify-chain2/3: 30 of 37 checked
+[01:46] verify-chain2/3: 37 of 37 checked
+[01:46] verify-chain2/2: 37 of 37 checked
+Update #11 (01:53): second chain batch drafted (112), verified (22 keep/57 fix/33 drop), re-checked, memory-filtered. chain_test.json frozen (new questions), chain_dev.json = original 36. Next: freeze config and run 3 repeats per system on chain_test once quota resets.
+[15:23] repeats driver: ct_r2 finished (all shard processes exited)
+[15:31] repeats driver: ct_r3 finished (all shard processes exited)

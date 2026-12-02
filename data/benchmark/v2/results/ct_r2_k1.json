@@ -1,0 +1,3556 @@
+{
+  "benchmark": "benchmark_v2",
+  "tag": "ct_r2",
+  "config": {
+    "tag": "ct_r2",
+    "bucket": null,
+    "systems": [
+      "S1_HYBRID",
+      "S2_HIPPORAG2",
+      "S4_ARCHGRAPH"
+    ],
+    "set": "chain_test.json",
+    "unified": true,
+    "raw_question": true,
+    "rerank_depth": 30,
+    "rerank_chars": 700,
+    "candidate_k": 20,
+    "vector_k": 6,
+    "graph_k": 8,
+    "answer_prompt": "v2"
+  },
+  "key_index": 1,
+  "of": 5,
+  "generated_at": "2026-12-02T20:15:23.001932+00:00",
+  "model_config": {
+    "router": "gemini-3.5-flash-lite",
+    "generator": "gemini-3.5-flash-lite",
+    "embedding": "gemini-embedding-001"
+  },
+  "systems": {
+    "S1_HYBRID": {
+      "label": "Hybrid Vector RAG (RRF + Rerank, k=6)",
+      "per_question": [
+        {
+          "qid": "chainF-010",
+          "source_qbank_id": "chainF-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.5,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.523,
+          "wall_latency_s": 2.523,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 7092,
+          "output_tokens": 428,
+          "total_tokens": 7520,
+          "projected_cost_usd": 0.005762,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "gemma_2025_gemma3::s03::c00",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s05::c00",
+            "vaswani_2017_transformer::s06::c00",
+            "xiong_2020_preln::s03::c00",
+            "xiong_2020_preln::s03::c02"
+          ],
+          "passage_papers": [
+            "gemma_2025_gemma3",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "vaswani_2017_transformer",
+            "xiong_2020_preln",
+            "xiong_2020_preln"
+          ],
+          "cited_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "answer": "The paper on inference-efficient architecture scaling laws mentions Gemma 2 as one of the open-weight Google families that inspired its variants [bian_2025_arch_scaling::s06::c00]. Its successor, Gemma 3, uses both post-norm and pre-norm with RMSNorm [gemma_2025_gemma3::s03::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3789,
+            "reranker_output_tokens": 342,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3303,
+            "generator_output_tokens": 86,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 7092,
+            "total_output_tokens": 428,
+            "total_tokens": 7520,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "gemma_2025_gemma3::s03::c00",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s05::c00",
+            "vaswani_2017_transformer::s06::c00",
+            "xiong_2020_preln::s03::c00",
+            "xiong_2020_preln::s03::c02"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainI-010",
+          "source_qbank_id": "chainI-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.5,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.156,
+          "wall_latency_s": 3.156,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 8174,
+          "output_tokens": 724,
+          "total_tokens": 8898,
+          "projected_cost_usd": 0.008135,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "gemma_2025_gemma3::s10::c01",
+            "gemma_2025_gemma3::s10::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "passage_papers": [
+            "gemma_2025_gemma3",
+            "gemma_2025_gemma3",
+            "deepseek_2024_v2",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2025_v32_dsa"
+          ],
+          "cited_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **Name of the leaderboard:** Gemma 3's report ranks its 27B chat model on the LMSYS Chatbot Arena leaderboard [gemma_2025_gemma3::s10::c00] [gemma_2025_gemma3::s10::c01].\n* **Checkpoints compared by DeepSeek:** The retrieved context does not mention a DeepSeek report comparing two checkpoints on the Chatbot Arena leaderboard. (Note: While the provided text mentions DeepSeek models such as DeepSeek-V3 [gemma_2025_gemma3::s10::c00] [gemma_2025_gemma3::s10::c01] and discusses DeepSeek-V3.1-Terminus and DeepSeek-V3.2-Exp evaluating their human preferences using Chatbot Arena [deepseek_2025_v32_dsa::s05::c00], it does not state that a DeepSeek report compared these two specific checkpoints *on* that leaderboard).",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 4356,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3818,
+            "generator_output_tokens": 242,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 8174,
+            "total_output_tokens": 724,
+            "total_tokens": 8898,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "passage_chunk_ids": [
+            "gemma_2025_gemma3::s10::c01",
+            "gemma_2025_gemma3::s10::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainI-017",
+          "source_qbank_id": "chainI-017",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.455,
+          "wall_latency_s": 3.455,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 10575,
+          "output_tokens": 738,
+          "total_tokens": 11313,
+          "projected_cost_usd": 0.011572,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s06::c00",
+            "deepseek_2026_v4::s07::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4"
+          ],
+          "cited_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s07::c00"
+          ],
+          "answer": "Based on the retrieved context, TileLang is employed as a Domain-Specific Language (DSL) to balance development productivity and runtime efficiency [deepseek_2026_v4::s03::c03]. However, the provided text passages do not contain any information about an earlier residual-connection paper or identify any kernel-level techniques built with that language in such a paper [deepseek_2026_v4::s03::c03] [deepseek_2026_v4::s07::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 4087,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 6488,
+            "generator_output_tokens": 256,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 10575,
+            "total_output_tokens": 738,
+            "total_tokens": 11313,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2025_mhc::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s06::c00",
+            "deepseek_2026_v4::s07::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-009",
+          "source_qbank_id": "chainF-009",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.984,
+          "wall_latency_s": 3.984,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 11534,
+          "output_tokens": 826,
+          "total_tokens": 12360,
+          "projected_cost_usd": 0.013603,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "bian_2025_arch_scaling::s02::c00",
+            "bian_2025_arch_scaling::s03::c01",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s07::c00",
+            "bian_2025_arch_scaling::s07::c03",
+            "bian_2025_arch_scaling::s08::c00"
+          ],
+          "passage_papers": [
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling"
+          ],
+          "cited_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s02::c00",
+            "bian_2025_arch_scaling::s03::c01",
+            "bian_2025_arch_scaling::s07::c00",
+            "bian_2025_arch_scaling::s07::c03",
+            "bian_2025_arch_scaling::s08::c00"
+          ],
+          "answer": "Based on the retrieved context:\n\n* **Model Family:** The paper names the Gemma-2 family (Team et al., 2024b) among the open-weight dense models that inspired their architectural variants [bian_2025_arch_scaling::s06::c00].\n* **Logit-control mechanism replacement:** The retrieved context does not contain any information about a logit-control mechanism, its successor, or what replaced it in any model [bian_2025_arch_scaling::s02::c00] [bian_2025_arch_scaling::s03::c01] [bian_2025_arch_scaling::s06::c00] [bian_2025_arch_scaling::s07::c00] [bian_2025_arch_scaling::s07::c03] [bian_2025_arch_scaling::s08::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 4131,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 7403,
+            "generator_output_tokens": 344,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 11534,
+            "total_output_tokens": 826,
+            "total_tokens": 12360,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "bian_2025_arch_scaling::s02::c00",
+            "bian_2025_arch_scaling::s03::c01",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s07::c00",
+            "bian_2025_arch_scaling::s07::c03",
+            "bian_2025_arch_scaling::s08::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainE-007",
+          "source_qbank_id": "chainE-007",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.093,
+          "wall_latency_s": 3.093,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 6716,
+          "output_tokens": 589,
+          "total_tokens": 7305,
+          "projected_cost_usd": 0.005621,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "deepseek_2026_v4::s03::c05"
+          ],
+          "passage_papers": [
+            "deepseek_2025_r1",
+            "deepseek_2024_v3",
+            "deepseek_2025_r1",
+            "deepseek_2025_r1",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2026_v4"
+          ],
+          "cited_ids": [
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_r1::s02::c02"
+          ],
+          "answer": "Based on the retrieved context, the DeepSeek-R1-Zero training setup (the RL-only precursor to the DeepSeek-R1 series from which reasoning capabilities are distilled) consists of 32 unique questions per training step [deepseek_2025_r1::s04::c01] [deepseek_2024_v3::s03::c03] [deepseek_2025_r1::s02::c02].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3757,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 2959,
+            "generator_output_tokens": 107,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 6716,
+            "total_output_tokens": 589,
+            "total_tokens": 7305,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s04::c01"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "deepseek_2026_v4::s03::c05"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainE-016",
+          "source_qbank_id": "chainE-016",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.337,
+          "wall_latency_s": 45.369,
+          "rate_limit_wait_s": 42.032,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 7064,
+          "output_tokens": 663,
+          "total_tokens": 7727,
+          "projected_cost_usd": 0.006742,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2026_engram::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s02::c01",
+            "lightman_2023_prm::s09::c01"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2026_engram",
+            "deepseek_2026_v4",
+            "lightman_2023_prm",
+            "lightman_2023_prm",
+            "lightman_2023_prm"
+          ],
+          "cited_ids": [
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s02::c01",
+            "deepseek_2026_engram::s01::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **The problem set name:** The process-supervision paper (Lightman et al.) solves problems from the challenging **MATH** dataset (specifically, 78% or 78.2% of problems from a representative subset of the MATH test set) [lightman_2023_prm::s01::c00] [lightman_2023_prm::s02::c01].\n* **DeepSeek's lookup-memory model performance:** DeepSeek's lookup-memory model, **Engram**, achieves a **+2.4** point gain (or performance improvement) on the MATH domain over its strictly iso-parameter and iso-FLOPs MoE baseline [deepseek_2026_engram::s01::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3807,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3257,
+            "generator_output_tokens": 181,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 7064,
+            "total_output_tokens": 663,
+            "total_tokens": 7727,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 42.032,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "lightman_2023_prm::s01::c00",
+            "deepseek_2026_engram::s02::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2026_engram::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s02::c01",
+            "lightman_2023_prm::s09::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainH-012",
+          "source_qbank_id": "chainH-012",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 4.729,
+          "wall_latency_s": 4.729,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 11242,
+          "output_tokens": 924,
+          "total_tokens": 12166,
+          "projected_cost_usd": 0.014628,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s03::c00",
+            "gao_2024_prolong::s10::c00",
+            "gao_2024_prolong::s11::c00",
+            "hoffmann_2022_chinchilla::s02::c01",
+            "hoffmann_2022_chinchilla::s04::c00"
+          ],
+          "passage_papers": [
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "hoffmann_2022_chinchilla",
+            "hoffmann_2022_chinchilla"
+          ],
+          "cited_ids": [
+            "gao_2024_prolong::s10::c00",
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s03::c00",
+            "gao_2024_prolong::s11::c00",
+            "hoffmann_2022_chinchilla::s02::c01",
+            "hoffmann_2022_chinchilla::s04::c00"
+          ],
+          "answer": "Based on the retrieved context, here are the answers to your supported parts:\n\n* **The SlimPajama source with 15.3B long tokens:** Table 3 in the ProLong study lists **SP/CC** (CommonCrawl within SlimPajama) as having 15.3B long tokens for documents $\\ge 64$K tokens [gao_2024_prolong::s10::c00].\n* **Role in the 2020 OpenAI study:** The provided context does not contain any information regarding CommonCrawl's role in the 2020 study by Kaplan et al. on loss versus model size [gao_2024_prolong::s02::c00] [gao_2024_prolong::s03::c00] [gao_2024_prolong::s10::c00] [gao_2024_prolong::s11::c00] [hoffmann_2022_chinchilla::s02::c01] [hoffmann_2022_chinchilla::s04::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3758,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 7484,
+            "generator_output_tokens": 442,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 11242,
+            "total_output_tokens": 924,
+            "total_tokens": 12166,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gao_2024_prolong::s10::c00",
+            "kaplan_2020_scaling::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s03::c00",
+            "gao_2024_prolong::s10::c00",
+            "gao_2024_prolong::s11::c00",
+            "hoffmann_2022_chinchilla::s02::c01",
+            "hoffmann_2022_chinchilla::s04::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-022",
+          "source_qbank_id": "chainF-022",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 4.001,
+          "wall_latency_s": 4.001,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 11766,
+          "output_tokens": 997,
+          "total_tokens": 12763,
+          "projected_cost_usd": 0.01556,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2025_v32_dsa::s07::c01"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v2",
+            "deepseek_2024_v2",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2025_v32_dsa"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "answer": "Based on the retrieved context:\n\n- **Earlier DeepSeek model:** DeepSeek-V3 adopts the Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in **DeepSeek-V2** [deepseek_2024_v3::s01::c00]. The context also mentions that DeepSeek-V2 was compared against its previous release, DeepSeek 67B [deepseek_2024_v2::s03::c02].\n- **AlpacaEval 2.0 win rate:** The retrieved passages state that DeepSeek-V2 Chat (RL) achieves a 38.9 length-controlled win rate on AlpacaEval 2.0 [deepseek_2024_v2::s03::c03]. (Note: The retrieved context does not report the AlpacaEval 2.0 win rate for a chat variant of DeepSeek-V3 specifically, instead providing this metric for DeepSeek-V2 Chat (RL) [deepseek_2024_v2::s03::c03].)",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 4170,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 7596,
+            "generator_output_tokens": 515,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 11766,
+            "total_output_tokens": 997,
+            "total_tokens": 12763,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s04::c00",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2025_v32_dsa::s07::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainG-025",
+          "source_qbank_id": "chainG-025",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.3333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.52,
+          "wall_latency_s": 2.52,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 6767,
+          "output_tokens": 576,
+          "total_tokens": 7343,
+          "projected_cost_usd": 0.005694,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "yu_2025_dapo::s01::c00",
+            "deepseek_2025_r1::s02::c01",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_v32_dsa::s02::c00",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "yu_2025_dapo::s02::c00"
+          ],
+          "passage_papers": [
+            "yu_2025_dapo",
+            "deepseek_2025_r1",
+            "deepseek_2025_r1",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2025_v32_dsa",
+            "yu_2025_dapo"
+          ],
+          "cited_ids": [
+            "yu_2025_dapo::s01::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **Where the closed model's technical details are concealed:** According to the DAPO open RL recipe paper, key technical details of state-of-the-art reasoning LLMs—specifically naming the OpenAI o1 blog and DeepSeek R1 technical report—are concealed, which leaves the community struggling to reproduce their reinforcement learning training results [yu_2025_dapo::s01::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3631,
+            "reranker_output_tokens": 482,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3136,
+            "generator_output_tokens": 94,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 6767,
+            "total_output_tokens": 576,
+            "total_tokens": 7343,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "li_2025_eagle3::s02::c00",
+            "yu_2025_dapo::s01::c00"
+          ],
+          "passage_chunk_ids": [
+            "yu_2025_dapo::s01::c00",
+            "deepseek_2025_r1::s02::c01",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_v32_dsa::s02::c00",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "yu_2025_dapo::s02::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-018",
+          "source_qbank_id": "chainF-018",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.485,
+          "wall_latency_s": 3.485,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 10642,
+          "output_tokens": 555,
+          "total_tokens": 11197,
+          "projected_cost_usd": 0.011325,
+          "route": "VECTOR_ONLY",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2025_r1",
+            "deepseek_2025_v32_dsa"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s06::c00"
+          ],
+          "answer": "Based on the retrieved context, the post-training stage of DeepSeek-V3 distills reasoning capabilities from one of the models in the DeepSeek-R1 series [deepseek_2024_v3::s03::c03] [deepseek_2024_v3::s06::c00].",
+          "usage": {
+            "router_model": "none",
+            "router_requests": 0,
+            "router_input_tokens": 0,
+            "router_output_tokens": 0,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 1,
+            "reranker_input_tokens": 3921,
+            "reranker_output_tokens": 342,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 6721,
+            "generator_output_tokens": 213,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 10642,
+            "total_output_tokens": 555,
+            "total_tokens": 11197,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {},
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "gemma_2025_gemma3::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "fact_chunk_ids": []
+        }
+      ]
+    },
+    "S2_HIPPORAG2": {
+      "label": "HippoRAG 2 (Dual-Node PPR + Recognition Memory)",
+      "per_question": [
+        {
+          "qid": "chainF-010",
+          "source_qbank_id": "chainF-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.6667,
+          "groups_hit": [
+            false,
+            true,
+            true
+          ],
+          "missing_group_indices": [
+            0
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.1667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.655,
+          "wall_latency_s": 44.774,
+          "rate_limit_wait_s": 41.119,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3498,
+          "output_tokens": 65,
+          "total_tokens": 3563,
+          "projected_cost_usd": 0.004462,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "xiong_2020_preln::s03::c02",
+            "xiong_2020_preln::s03::c00",
+            "gemma_2025_gemma3::s03::c00",
+            "xiong_2020_preln::s03::c01",
+            "vaswani_2017_transformer::s06::c00",
+            "vaswani_2017_transformer::s12::c00"
+          ],
+          "passage_papers": [
+            "xiong_2020_preln",
+            "xiong_2020_preln",
+            "gemma_2025_gemma3",
+            "xiong_2020_preln",
+            "vaswani_2017_transformer",
+            "vaswani_2017_transformer"
+          ],
+          "cited_ids": [
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "answer": "Based on the retrieved context, the successor family (Gemma 3) uses Grouped-Query Attention with both post-norm and pre-norm using RMSNorm [gemma_2025_gemma3::s03::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 416,
+            "router_output_tokens": 11,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3082,
+            "generator_output_tokens": 54,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 561,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3498,
+            "total_output_tokens": 65,
+            "total_tokens": 3563,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 41.119,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "xiong_2020_preln::s03::c02",
+            "xiong_2020_preln::s03::c00",
+            "gemma_2025_gemma3::s03::c00",
+            "xiong_2020_preln::s03::c01",
+            "vaswani_2017_transformer::s06::c00",
+            "vaswani_2017_transformer::s12::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainI-010",
+          "source_qbank_id": "chainI-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.8333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.317,
+          "wall_latency_s": 4.046,
+          "rate_limit_wait_s": 1.729,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3806,
+          "output_tokens": 184,
+          "total_tokens": 3990,
+          "projected_cost_usd": 0.005815,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2024_v3::s01::c00",
+            "gemma_2025_gemma3::s11::c00",
+            "gemma_2025_gemma3::s01::c00"
+          ],
+          "passage_papers": [
+            "gemma_2025_gemma3",
+            "gemma_2025_gemma3",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2024_v3",
+            "gemma_2025_gemma3",
+            "gemma_2025_gemma3"
+          ],
+          "cited_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **Name of the leaderboard:** The crowd-sourced voting leaderboard where Gemma 3's 27B model is ranked is LMSYS Chatbot Arena [gemma_2025_gemma3::s10::c00] [gemma_2025_gemma3::s10::c01].\n* **The two DeepSeek checkpoints compared on it:** A DeepSeek report compared **DeepSeek-V3.1-Terminus** and **DeepSeek-V3.2-Exp** on this framework (ChatbotArena) to approximate user preferences [deepseek_2025_v32_dsa::s05::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 489,
+            "router_output_tokens": 26,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3317,
+            "generator_output_tokens": 158,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3806,
+            "total_output_tokens": 184,
+            "total_tokens": 3990,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 1.729,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [
+                "Gemma 3 Technical Report (Interleaved Local/Global Attention & QK-Norm) is evaluated on LMSys Chatbot Arena",
+                "Gemma 3 is evaluated on LMSys Chatbot Arena",
+                "Gemma-3- -IT is evaluated on LMSys Chatbot Arena"
+              ],
+              "dense_fallback_only": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "passage_chunk_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2024_v3::s01::c00",
+            "gemma_2025_gemma3::s11::c00",
+            "gemma_2025_gemma3::s01::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainI-017",
+          "source_qbank_id": "chainI-017",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.823,
+          "wall_latency_s": 4.059,
+          "rate_limit_wait_s": 1.236,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 8585,
+          "output_tokens": 306,
+          "total_tokens": 8891,
+          "projected_cost_usd": 0.013071,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s03::c02",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s07::c00",
+            "deepseek_2026_v4::s02::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4"
+          ],
+          "cited_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s07::c00"
+          ],
+          "answer": "Based on the retrieved context, TileLang (Wang et al., 2026) is employed as a Domain-Specific Language (DSL) to balance development productivity and runtime efficiency [deepseek_2026_v4::s03::c03].\nHowever, the retrieved text does not contain information about any \"earlier residual-connection paper\" or specify which kernel-level techniques were built with that language within such a paper [deepseek_2026_v4::s03::c03] [deepseek_2026_v4::s07::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 561,
+            "router_output_tokens": 11,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 8024,
+            "generator_output_tokens": 295,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 8585,
+            "total_output_tokens": 306,
+            "total_tokens": 8891,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 1.236,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2025_mhc::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s03::c02",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s07::c00",
+            "deepseek_2026_v4::s02::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-009",
+          "source_qbank_id": "chainF-009",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.5,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.014,
+          "wall_latency_s": 2.347,
+          "rate_limit_wait_s": 0.333,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3471,
+          "output_tokens": 216,
+          "total_tokens": 3687,
+          "projected_cost_usd": 0.005845,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s01::c00",
+            "deepseek_2026_engram::s02::c03",
+            "deepseek_2026_engram::s01::c00",
+            "shazeer_2020_glu::s01::c00",
+            "bian_2025_arch_scaling::s03::c01"
+          ],
+          "passage_papers": [
+            "bian_2025_arch_scaling",
+            "gemma_2025_gemma3",
+            "deepseek_2026_engram",
+            "deepseek_2026_engram",
+            "shazeer_2020_glu",
+            "bian_2025_arch_scaling"
+          ],
+          "cited_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s01::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **The family of models that inspired the variants:** The paper mentions the Gemma-2 family among the open-weight dense models that inspired their architectural variants [bian_2025_arch_scaling::s06::c00].\n* **The successor model, its architecture change, and KV-cache mitigation:** Its successor, Gemma 3, changes the model architecture to reduce the explosion of KV-cache memory during long contexts (supporting at least 128K tokens) by increasing the ratio of local to global attention layers while keeping the span of local attention short [gemma_2025_gemma3::s01::c00]. *(Note: The retrieved context does not mention a \"logit-control mechanism\" being swapped out, but rather describes this modification to the attention layer ratio for KV-cache reduction [gemma_2025_gemma3::s01::c00].)*",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 500,
+            "router_output_tokens": 11,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 2971,
+            "generator_output_tokens": 205,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3471,
+            "total_output_tokens": 216,
+            "total_tokens": 3687,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.333,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s01::c00",
+            "deepseek_2026_engram::s02::c03",
+            "deepseek_2026_engram::s01::c00",
+            "shazeer_2020_glu::s01::c00",
+            "bian_2025_arch_scaling::s03::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainE-007",
+          "source_qbank_id": "chainE-007",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.8333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 1.747,
+          "wall_latency_s": 2.171,
+          "rate_limit_wait_s": 0.424,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3184,
+          "output_tokens": 58,
+          "total_tokens": 3242,
+          "projected_cost_usd": 0.003869,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s09::c01"
+          ],
+          "passage_papers": [
+            "deepseek_2025_r1",
+            "deepseek_2024_v3",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2025_r1",
+            "deepseek_2025_r1",
+            "deepseek_2025_r1"
+          ],
+          "cited_ids": [
+            "deepseek_2025_r1::s04::c01"
+          ],
+          "answer": "Each training step of DeepSeek-R1-Zero (the RL-only precursor to DeepSeek-R1) consists of 32 unique questions [deepseek_2025_r1::s04::c01].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 568,
+            "router_output_tokens": 7,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 2616,
+            "generator_output_tokens": 51,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3184,
+            "total_output_tokens": 58,
+            "total_tokens": 3242,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.424,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s04::c01"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s09::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainE-016",
+          "source_qbank_id": "chainE-016",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.8333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.776,
+          "wall_latency_s": 3.311,
+          "rate_limit_wait_s": 0.535,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3378,
+          "output_tokens": 195,
+          "total_tokens": 3573,
+          "projected_cost_usd": 0.00556,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s10::c00",
+            "lightman_2023_prm::s09::c01",
+            "lightman_2023_prm::s02::c01",
+            "deepseek_2025_r1::s07::c01",
+            "lightman_2023_prm::s10::c01"
+          ],
+          "passage_papers": [
+            "lightman_2023_prm",
+            "lightman_2023_prm",
+            "lightman_2023_prm",
+            "lightman_2023_prm",
+            "deepseek_2025_r1",
+            "lightman_2023_prm"
+          ],
+          "cited_ids": [
+            "lightman_2023_prm::s01::c00",
+            "deepseek_2025_r1::s07::c01"
+          ],
+          "answer": "Based on the retrieved context:\n\n* **The problem set name:** The process-supervision paper (Lightman et al., 2023) solves problems from the challenging MATH dataset [lightman_2023_prm::s01::c00].\n* **DeepSeek baseline performance:** The retrieved context does not contain any information about a \"lookup-memory model\" for DeepSeek or any comparison of its performance on the MATH dataset against a matched baseline (it only mentions that DeepSeek-R1-Zero achieves an accuracy of 86.7% and surpasses the average performance across all human competitors) [deepseek_2025_r1::s07::c01]. Therefore, the part of the question regarding how many points DeepSeek beats its matched baseline by is missing from the retrieved context.",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 403,
+            "router_output_tokens": 18,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 2975,
+            "generator_output_tokens": 177,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3378,
+            "total_output_tokens": 195,
+            "total_tokens": 3573,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.535,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [
+                "Let's Verify Step by Step (Process vs. Outcome Reward Models) outperforms on MATH"
+              ],
+              "dense_fallback_only": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "lightman_2023_prm::s01::c00",
+            "deepseek_2026_engram::s02::c03"
+          ],
+          "passage_chunk_ids": [
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s10::c00",
+            "lightman_2023_prm::s09::c01",
+            "lightman_2023_prm::s02::c01",
+            "deepseek_2025_r1::s07::c01",
+            "lightman_2023_prm::s10::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainH-012",
+          "source_qbank_id": "chainH-012",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.083,
+          "wall_latency_s": 44.181,
+          "rate_limit_wait_s": 42.098,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3649,
+          "output_tokens": 270,
+          "total_tokens": 3919,
+          "projected_cost_usd": 0.006576,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "gao_2024_prolong::s10::c00",
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s10::c01",
+            "gao_2024_prolong::s03::c00",
+            "kaplan_2020_scaling::s10::c00",
+            "gao_2024_prolong::s04::c00"
+          ],
+          "passage_papers": [
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "kaplan_2020_scaling",
+            "gao_2024_prolong"
+          ],
+          "cited_ids": [
+            "gao_2024_prolong::s10::c00",
+            "kaplan_2020_scaling::s10::c00"
+          ],
+          "answer": "Based on the retrieved context, here are the answers to your questions:\n\n* **The SlimPajama source with 15.3B long tokens:** The source is CommonCrawl (SP/CC), which accounts for 15.3B long-context tokens ($\\ge 64$K tokens), placing it behind code repositories (98.8B) and books (33.2B) [gao_2024_prolong::s10::c00].\n* **Role in the 2020 OpenAI scaling study:** The retrieved context mentions that samples of Common Crawl are used as a test set (along with Books Corpus, English Wikipedia, and Internet Books) for models trained on the extended WebText dataset [kaplan_2020_scaling::s10::c00]. *(Note: The 2020 OpenAI study by Kaplan et al. evaluates language model performance and scaling laws on these datasets [kaplan_2020_scaling::s10::c00], but the provided passages do not explicitly detail the specific loss-versus-model-size findings associated with Common Crawl beyond its use as a test set evaluation sample.)*",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 529,
+            "router_output_tokens": 11,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3120,
+            "generator_output_tokens": 259,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3649,
+            "total_output_tokens": 270,
+            "total_tokens": 3919,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 42.098,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gao_2024_prolong::s10::c00",
+            "kaplan_2020_scaling::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "gao_2024_prolong::s10::c00",
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s10::c01",
+            "gao_2024_prolong::s03::c00",
+            "kaplan_2020_scaling::s10::c00",
+            "gao_2024_prolong::s04::c00"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-022",
+          "source_qbank_id": "chainF-022",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 2.093,
+          "wall_latency_s": 4.036,
+          "rate_limit_wait_s": 1.943,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3295,
+          "output_tokens": 258,
+          "total_tokens": 3553,
+          "projected_cost_usd": 0.006175,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s07::c01",
+            "deepseek_2024_v3::s03::c00",
+            "deepseek_2024_v3::s02::c01"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2024_v2",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "answer": "Based on the retrieved context:\n\n- **Earlier Model:** DeepSeek-V3 adopts the Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in **DeepSeek-V2** [deepseek_2024_v3::s01::c00].\n- **Length-Controlled Win Rate:** The retrieved context states that DeepSeek-V2 Chat (RL) achieves a **38.9** length-controlled win rate on AlpacaEval 2.0 [deepseek_2024_v2::s03::c03]. (Note: While the context mentions DeepSeek-V3's architecture was validated in DeepSeek-V2 [deepseek_2024_v3::s01::c00] and reports the 38.9 AlpacaEval 2.0 win rate for DeepSeek-V2 Chat (RL) [deepseek_2024_v2::s03::c03], the provided passages do not explicitly state that DeepSeek-V3 itself was built directly upon DeepSeek-V2 beyond sharing those validated architectural components).",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 416,
+            "router_output_tokens": 7,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 2879,
+            "generator_output_tokens": 251,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3295,
+            "total_output_tokens": 258,
+            "total_tokens": 3553,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 1.943,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s04::c00",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s07::c01",
+            "deepseek_2024_v3::s03::c00",
+            "deepseek_2024_v3::s02::c01"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainG-025",
+          "source_qbank_id": "chainG-025",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.3333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 1.607,
+          "wall_latency_s": 1.887,
+          "rate_limit_wait_s": 0.28,
+          "llm_calls": 2,
+          "embedding_calls": 0,
+          "input_tokens": 3737,
+          "output_tokens": 94,
+          "total_tokens": 3831,
+          "projected_cost_usd": 0.004862,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2025_v32_dsa::s02::c00",
+            "yu_2025_dapo::s02::c00",
+            "yu_2025_dapo::s01::c00",
+            "oapl_2026_offpolicy_rlvr::s01::c00",
+            "deepseek_2025_v32_dsa::s07::c02",
+            "deepseek_2025_r1::s02::c02"
+          ],
+          "passage_papers": [
+            "deepseek_2025_v32_dsa",
+            "yu_2025_dapo",
+            "yu_2025_dapo",
+            "oapl_2026_offpolicy_rlvr",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2025_r1"
+          ],
+          "cited_ids": [
+            "yu_2025_dapo::s01::c00"
+          ],
+          "answer": "Based on the provided context:\n\n- **Where the closed model's technical details are concealed:** An open RL recipe paper (DAPO) states that key technical details of state-of-the-art reasoning LLMs—specifically mentioning OpenAI's o1 and DeepSeek's R1—are concealed [yu_2025_dapo::s01::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 587,
+            "router_output_tokens": 11,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 3150,
+            "generator_output_tokens": 83,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 3737,
+            "total_output_tokens": 94,
+            "total_tokens": 3831,
+            "llm_requests_used": 2,
+            "total_api_requests_used": 2,
+            "rate_limit_wait_s": 0.28,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "li_2025_eagle3::s02::c00",
+            "yu_2025_dapo::s01::c00"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2025_v32_dsa::s02::c00",
+            "yu_2025_dapo::s02::c00",
+            "yu_2025_dapo::s01::c00",
+            "oapl_2026_offpolicy_rlvr::s01::c00",
+            "deepseek_2025_v32_dsa::s07::c02",
+            "deepseek_2025_r1::s02::c02"
+          ],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-018",
+          "source_qbank_id": "chainF-018",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.8333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 3.359,
+          "wall_latency_s": 4.422,
+          "rate_limit_wait_s": 1.063,
+          "llm_calls": 3,
+          "embedding_calls": 0,
+          "input_tokens": 7011,
+          "output_tokens": 246,
+          "total_tokens": 7257,
+          "projected_cost_usd": 0.010533,
+          "route": "HYBRID_PARALLEL",
+          "template": null,
+          "flow_pattern": null,
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_r1::s02::c02"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2025_r1"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s06::c00"
+          ],
+          "answer": "Based on the retrieved context:\n* DeepSeek-V3's post-training distills reasoning capabilities from the DeepSeek-R1 series of models [deepseek_2024_v3::s03::c03] [deepseek_2024_v3::s06::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 568,
+            "router_output_tokens": 7,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 6443,
+            "generator_output_tokens": 239,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 7011,
+            "total_output_tokens": 246,
+            "total_tokens": 7257,
+            "llm_requests_used": 3,
+            "total_api_requests_used": 3,
+            "rate_limit_wait_s": 1.063,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "hipporag2": {
+              "candidate_triples": 15,
+              "kept_triples": [],
+              "dense_fallback_only": true
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "gemma_2025_gemma3::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_r1::s02::c02"
+          ],
+          "fact_chunk_ids": []
+        }
+      ]
+    },
+    "S4_ARCHGRAPH": {
+      "label": "ArchGraph-RAG (Ours)",
+      "per_question": [
+        {
+          "qid": "chainF-010",
+          "source_qbank_id": "chainF-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.5,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 8.315,
+          "wall_latency_s": 8.315,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 4,
+          "embedding_calls": 0,
+          "input_tokens": 12094,
+          "output_tokens": 1217,
+          "total_tokens": 13311,
+          "projected_cost_usd": 0.00904,
+          "route": "GRAPH_ONLY",
+          "template": "T1_COMPONENT_LINEAGE",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00",
+            "gemma_2025_gemma3::s02::c00",
+            "vaswani_2017_transformer::s06::c00",
+            "xiong_2020_preln::s03::c00",
+            "xiong_2020_preln::s03::c02",
+            "gemma_2025_gemma3::s02::c01",
+            "gemma_2025_gemma3::s10::c01",
+            "kimi_2026_attnres::s08::c00",
+            "hoffmann_2022_chinchilla::s00::c00"
+          ],
+          "passage_papers": [
+            "bian_2025_arch_scaling",
+            "gemma_2025_gemma3",
+            "gemma_2025_gemma3",
+            "vaswani_2017_transformer",
+            "xiong_2020_preln",
+            "xiong_2020_preln"
+          ],
+          "cited_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s02::c01",
+            "gemma_2025_gemma3::s10::c01",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "answer": "Based on the retrieved context, the paper on inference-efficient architecture scaling laws mentions the Gemma-2 family among the open-weight dense models that inspired its architectural variants [bian_2025_arch_scaling::s06::c00].\n\nRegarding its successor (Gemma 3) [gemma_2025_gemma3::s02::c01] [gemma_2025_gemma3::s10::c01]:\n* **Normalization arrangement around each sub-layer:** Gemma 3 uses both post-norm and pre-norm [gemma_2025_gemma3::s03::c00].\n* **Normalization type:** Gemma 3 uses RMSNorm [gemma_2025_gemma3::s03::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1309,
+            "router_output_tokens": 238,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 6444,
+            "reranker_output_tokens": 796,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4341,
+            "generator_output_tokens": 183,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 5,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 12094,
+            "total_output_tokens": 1217,
+            "total_tokens": 13311,
+            "llm_requests_used": 4,
+            "total_api_requests_used": 4,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1295.278,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "GRAPH_ONLY",
+              "original_route": "GRAPH_ONLY",
+              "query_intent": "LINEAGE_MULTI_HOP",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T1_COMPONENT_LINEAGE",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "Gemma 2"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00",
+            "gemma_2025_gemma3::s02::c00",
+            "vaswani_2017_transformer::s06::c00",
+            "xiong_2020_preln::s03::c00",
+            "xiong_2020_preln::s03::c02"
+          ],
+          "fact_chunk_ids": [
+            "gemma_2025_gemma3::s02::c01",
+            "gemma_2025_gemma3::s03::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "hoffmann_2022_chinchilla::s00::c00",
+            "kimi_2026_attnres::s08::c00"
+          ]
+        },
+        {
+          "qid": "chainI-010",
+          "source_qbank_id": "chainI-010",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.5,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 9.118,
+          "wall_latency_s": 46.93,
+          "rate_limit_wait_s": 37.812,
+          "llm_calls": 4,
+          "embedding_calls": 0,
+          "input_tokens": 12666,
+          "output_tokens": 1030,
+          "total_tokens": 13696,
+          "projected_cost_usd": 0.008924,
+          "route": "HYBRID_PARALLEL",
+          "template": "T2_MODEL_ARCHITECTURE_DIFF",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s07::c00",
+            "gemma_2025_gemma3::s02::c01",
+            "gemma_2025_gemma3::s03::c00",
+            "gemma_2025_gemma3::s04::c00",
+            "gemma_2025_gemma3::s05::c00",
+            "gemma_2025_gemma3::s01::c00",
+            "gemma_2025_gemma3::s02::c00"
+          ],
+          "passage_papers": [
+            "gemma_2025_gemma3",
+            "gemma_2025_gemma3",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2024_v2",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3"
+          ],
+          "cited_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "answer": "Based on the provided context, here are the answers to your questions:\n\n* **Name of the leaderboard:** Gemma 3's report ranks its 27B chat model on LMSys Chatbot Arena [gemma_2025_gemma3::s10::c00] [gemma_2025_gemma3::s10::c01].\n* **DeepSeek checkpoints compared on it:** The DeepSeek-V3.2 report compared **DeepSeek-V3.1-Terminus** and **DeepSeek-V3.2-Exp** on ChatbotArena as an indirect evaluation framework to approximate user preferences [deepseek_2025_v32_dsa::s05::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1368,
+            "router_output_tokens": 280,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 6884,
+            "reranker_output_tokens": 585,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4414,
+            "generator_output_tokens": 165,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 12666,
+            "total_output_tokens": 1030,
+            "total_tokens": 13696,
+            "llm_requests_used": 4,
+            "total_api_requests_used": 4,
+            "rate_limit_wait_s": 37.812,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1705.961,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "HYBRID_PARALLEL",
+              "query_intent": "MODEL_OR_COMPONENT_COMPARISON",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T2_MODEL_ARCHITECTURE_DIFF",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "Gemma 3",
+                "DeepSeek"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "passage_chunk_ids": [
+            "gemma_2025_gemma3::s10::c00",
+            "gemma_2025_gemma3::s10::c01",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s07::c00"
+          ],
+          "fact_chunk_ids": [
+            "gemma_2025_gemma3::s01::c00",
+            "gemma_2025_gemma3::s02::c00",
+            "gemma_2025_gemma3::s02::c01",
+            "gemma_2025_gemma3::s03::c00",
+            "gemma_2025_gemma3::s04::c00",
+            "gemma_2025_gemma3::s05::c00",
+            "gemma_2025_gemma3::s10::c01"
+          ]
+        },
+        {
+          "qid": "chainI-017",
+          "source_qbank_id": "chainI-017",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 1.0,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 10.169,
+          "wall_latency_s": 10.169,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 4,
+          "embedding_calls": 0,
+          "input_tokens": 11451,
+          "output_tokens": 1257,
+          "total_tokens": 12708,
+          "projected_cost_usd": 0.009359,
+          "route": "HYBRID_PARALLEL",
+          "template": "T4_BRIDGE_PATH_2_TO_3_HOP",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2026_v4::s06::c00",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s07::c00",
+            "deepseek_2026_v4::s01::c01",
+            "deepseek_2026_v4::s03::c01",
+            "deepseek_2026_v4::s03::c04",
+            "deepseek_2026_v4::s03::c02",
+            "deepseek_2026_v4::s04::c00",
+            "deepseek_2026_v4::s02::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4"
+          ],
+          "cited_ids": [
+            "deepseek_2026_v4::s03::c03"
+          ],
+          "answer": "Based on the provided context:\n\n* **Domain-Specific Language (DSL) used:** DeepSeek-V4 employs **TileLang** (Wang et al., 2026), a Domain-Specific Language (DSL) designed to balance development productivity and runtime efficiency [deepseek_2026_v4::s03::c03].\n* **Kernel-level techniques in the residual-connection context:** The retrieved context does not name the \"earlier residual-connection paper\" directly, but it does show that the DeepSeek-V4 training framework incorporates **cost-effective m HC (Manifold-Constrained Hyper-Connections) implementations via recomputation and fused kernels** [deepseek_2026_v4::s03::c03].\n\nHowever, the context does not explicitly state that TileLang was used to build those specific kernel-level techniques (recomputation and fused kernels for m HC), only that TileLang is used as the DSL for infrastructure optimizations [deepseek_2026_v4::s03::c03] and that cost-effective m HC implementations utilize recomputation and fused kernels [deepseek_2026_v4::s03::c03].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1364,
+            "router_output_tokens": 270,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 6073,
+            "reranker_output_tokens": 724,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4014,
+            "generator_output_tokens": 263,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 5,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 11451,
+            "total_output_tokens": 1257,
+            "total_tokens": 12708,
+            "llm_requests_used": 4,
+            "total_api_requests_used": 4,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1476.933,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "HYBRID_PARALLEL",
+              "query_intent": "LINEAGE_MULTI_HOP",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T4_BRIDGE_PATH_2_TO_3_HOP",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "DeepSeek-V4"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2025_mhc::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2026_v4::s06::c00",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s07::c00"
+          ],
+          "fact_chunk_ids": [
+            "deepseek_2026_v4::s01::c00",
+            "deepseek_2026_v4::s01::c01",
+            "deepseek_2026_v4::s02::c00",
+            "deepseek_2026_v4::s03::c01",
+            "deepseek_2026_v4::s03::c02",
+            "deepseek_2026_v4::s03::c03",
+            "deepseek_2026_v4::s03::c04",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2026_v4::s04::c00",
+            "deepseek_2026_v4::s05::c00",
+            "deepseek_2026_v4::s07::c00"
+          ]
+        },
+        {
+          "qid": "chainF-009",
+          "source_qbank_id": "chainF-009",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.3333,
+          "groups_hit": [
+            true,
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            1,
+            2
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 10.314,
+          "wall_latency_s": 10.314,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 5,
+          "embedding_calls": 0,
+          "input_tokens": 16411,
+          "output_tokens": 1611,
+          "total_tokens": 18022,
+          "projected_cost_usd": 0.010082,
+          "route": "GRAPH_ONLY",
+          "template": "T1_COMPONENT_LINEAGE",
+          "flow_pattern": {
+            "id": 2,
+            "total": 6,
+            "code": "HYBRID_TWO_TURN",
+            "label": "Bounded 2-Turn Evidence-Gap Re-Flow"
+          },
+          "context_chunk_ids": [
+            "bian_2025_arch_scaling::s02::c00",
+            "hoffmann_2022_chinchilla::s01::c03",
+            "bian_2025_arch_scaling::s03::c01",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s07::c00",
+            "hoffmann_2022_chinchilla::s01::c01",
+            "bian_2025_arch_scaling::s05::c01",
+            "hoffmann_2022_chinchilla::s00::c00",
+            "deepseek_2026_engram::s02::c03",
+            "deepseek_2026_engram::s06::c01",
+            "deepseek_2024_v2::s01::c01",
+            "deepseek_2024_v2::s01::c00",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v2::s03::c04",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v2::s03::c01",
+            "deepseek_2024_v2::s04::c00"
+          ],
+          "passage_papers": [
+            "bian_2025_arch_scaling",
+            "hoffmann_2022_chinchilla",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "bian_2025_arch_scaling",
+            "hoffmann_2022_chinchilla"
+          ],
+          "cited_ids": [
+            "bian_2025_arch_scaling::s06::c00"
+          ],
+          "answer": "Based on the retrieved context, the answers to your parts are as follows:\n\n* **The family that inspired architectural variants:** The work on inference-efficient architecture scaling laws was inspired by open-weight model families including the Gemma-2 family [bian_2025_arch_scaling::s06::c00]. *(Note: The context explicitly lists Gemma-2 as part of the family that inspired the configurations alongside Qwen3 and LLaMA-3.2, but the retrieved text passages do not contain information regarding what logit-control mechanism its successor swapped out or what replaced it).*",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1307,
+            "router_output_tokens": 231,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 3,
+            "reranker_input_tokens": 10123,
+            "reranker_output_tokens": 1255,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4981,
+            "generator_output_tokens": 125,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 5,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 16411,
+            "total_output_tokens": 1611,
+            "total_tokens": 18022,
+            "llm_requests_used": 5,
+            "total_api_requests_used": 5,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1233.982,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "GRAPH_ONLY",
+              "original_route": "GRAPH_ONLY",
+              "query_intent": "LINEAGE_MULTI_HOP",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T1_COMPONENT_LINEAGE",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "Chinchilla"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "bian_2025_arch_scaling::s06::c00",
+            "gemma_2025_gemma3::s03::c00"
+          ],
+          "passage_chunk_ids": [
+            "bian_2025_arch_scaling::s02::c00",
+            "hoffmann_2022_chinchilla::s01::c03",
+            "bian_2025_arch_scaling::s03::c01",
+            "bian_2025_arch_scaling::s06::c00",
+            "bian_2025_arch_scaling::s07::c00",
+            "hoffmann_2022_chinchilla::s01::c01"
+          ],
+          "fact_chunk_ids": [
+            "bian_2025_arch_scaling::s02::c00",
+            "bian_2025_arch_scaling::s05::c01",
+            "deepseek_2024_v2::s01::c00",
+            "deepseek_2024_v2::s01::c01",
+            "deepseek_2024_v2::s03::c01",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v2::s03::c04",
+            "deepseek_2024_v2::s04::c00",
+            "deepseek_2026_engram::s02::c03",
+            "deepseek_2026_engram::s06::c01",
+            "hoffmann_2022_chinchilla::s00::c00"
+          ]
+        },
+        {
+          "qid": "chainE-007",
+          "source_qbank_id": "chainE-007",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.8333,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 6.516,
+          "wall_latency_s": 39.258,
+          "rate_limit_wait_s": 32.742,
+          "llm_calls": 4,
+          "embedding_calls": 0,
+          "input_tokens": 12028,
+          "output_tokens": 893,
+          "total_tokens": 12921,
+          "projected_cost_usd": 0.007676,
+          "route": "HYBRID_PARALLEL",
+          "template": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2025_v32_dsa::s07::c01",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s08::c00",
+            "deepseek_2025_v32_dsa::s01::c00",
+            "deepseek_2025_v32_dsa::s02::c01",
+            "deepseek_2025_v32_dsa::s03::c00",
+            "deepseek_2025_v32_dsa::s03::c01",
+            "deepseek_2025_v32_dsa::s04::c02",
+            "deepseek_2025_r1::s09::c00",
+            "deepseek_2025_r1::s02::c01",
+            "deepseek_2025_r1::s03::c00",
+            "deepseek_2025_r1::s04::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2025_r1",
+            "deepseek_2024_v3",
+            "deepseek_2025_r1",
+            "deepseek_2025_r1",
+            "deepseek_2025_v32_dsa"
+          ],
+          "cited_ids": [
+            "deepseek_2025_r1::s04::c01"
+          ],
+          "answer": "To answer your question regarding the RL-only precursor to the long-CoT model series (DeepSeek-R1-Zero):\n\n- Each training step consists of 32 unique questions [deepseek_2025_r1::s04::c01].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1419,
+            "router_output_tokens": 163,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 6262,
+            "reranker_output_tokens": 671,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4347,
+            "generator_output_tokens": 59,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 3,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 12028,
+            "total_output_tokens": 893,
+            "total_tokens": 12921,
+            "llm_requests_used": 4,
+            "total_api_requests_used": 4,
+            "rate_limit_wait_s": 32.742,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1604.786,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "VECTOR_ONLY",
+              "query_intent": "SINGLE_FACT_DEFINITION",
+              "confidence": 0.95,
+              "template_assigned_by": "heuristic_fallback",
+              "cypher_template_id": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": true,
+              "structural_signals": [
+                "implicit bridge phrase 'precursor'",
+                "possible false premise: 5 disconnected entity groups among ['model_family::deepseek_v3', 'inference_technique::chain_of_thought_prompting', 'training_method::chain_of_thought_reasoning', 'model_family::chinchilla', 'hyperparam_metric::training_steps']"
+              ],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s04::c01"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s07::c03",
+            "deepseek_2025_v32_dsa::s07::c01"
+          ],
+          "fact_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s08::c00",
+            "deepseek_2025_r1::s02::c01",
+            "deepseek_2025_r1::s03::c00",
+            "deepseek_2025_r1::s04::c00",
+            "deepseek_2025_r1::s04::c01",
+            "deepseek_2025_r1::s09::c00",
+            "deepseek_2025_v32_dsa::s01::c00",
+            "deepseek_2025_v32_dsa::s02::c01",
+            "deepseek_2025_v32_dsa::s03::c00",
+            "deepseek_2025_v32_dsa::s03::c01",
+            "deepseek_2025_v32_dsa::s04::c02"
+          ]
+        },
+        {
+          "qid": "chainE-016",
+          "source_qbank_id": "chainE-016",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 10.055,
+          "wall_latency_s": 10.329,
+          "rate_limit_wait_s": 0.274,
+          "llm_calls": 4,
+          "embedding_calls": 0,
+          "input_tokens": 11530,
+          "output_tokens": 959,
+          "total_tokens": 12489,
+          "projected_cost_usd": 0.008057,
+          "route": "HYBRID_PARALLEL",
+          "template": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "deepseek_2026_engram::s01::c00",
+            "lightman_2023_prm::s09::c01",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s02::c01",
+            "lightman_2023_prm::s10::c00",
+            "lightman_2023_prm::s09::c00",
+            "lightman_2023_prm::s11::c00",
+            "deepseek_2026_engram::s02::c02",
+            "deepseek_2026_engram::s02::c04",
+            "deepseek_2026_engram::s03::c00",
+            "deepseek_2026_engram::s07::c00",
+            "deepseek_2026_engram::s08::c00",
+            "deepseek_2026_engram::s09::c00",
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2026_engram::s02::c03"
+          ],
+          "passage_papers": [
+            "deepseek_2026_engram",
+            "lightman_2023_prm",
+            "deepseek_2024_v3",
+            "deepseek_2026_v4",
+            "lightman_2023_prm",
+            "lightman_2023_prm"
+          ],
+          "cited_ids": [
+            "lightman_2023_prm::s01::c00",
+            "deepseek_2026_engram::s01::c00"
+          ],
+          "answer": "Based on the provided context:\n\n* **Name of the dataset:** The process-supervision paper evaluates and solves problems from the challenging MATH dataset [lightman_2023_prm::s01::c00].\n* **DeepSeek's lookup-memory model performance on that dataset:** The Engram model (DeepSeek's conditional memory lookup module) achieves a +2.4 point improvement (MATH +2.4) over a strictly iso-parameter and iso-FLOPs MoE baseline [deepseek_2026_engram::s01::c00].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1401,
+            "router_output_tokens": 197,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 6011,
+            "reranker_output_tokens": 632,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 4118,
+            "generator_output_tokens": 130,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 5,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 11530,
+            "total_output_tokens": 959,
+            "total_tokens": 12489,
+            "llm_requests_used": 4,
+            "total_api_requests_used": 4,
+            "rate_limit_wait_s": 0.274,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1604.689,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "VECTOR_ONLY",
+              "query_intent": "SINGLE_FACT_DEFINITION",
+              "confidence": 0.95,
+              "template_assigned_by": "heuristic_fallback",
+              "cypher_template_id": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": true,
+              "structural_signals": [
+                "possible false premise: 5 disconnected entity groups among ['model_family::deepseek', 'model_family::chinchilla', 'training_method::process_supervision', 'benchmark_dataset::arc_challenge', 'benchmark_dataset::codeforces']"
+              ],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "lightman_2023_prm::s01::c00",
+            "deepseek_2026_engram::s02::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2026_engram::s01::c00",
+            "lightman_2023_prm::s09::c01",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2026_v4::s03::c05",
+            "lightman_2023_prm::s01::c00",
+            "lightman_2023_prm::s02::c01"
+          ],
+          "fact_chunk_ids": [
+            "deepseek_2024_v2::s03::c02",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2026_engram::s01::c00",
+            "deepseek_2026_engram::s02::c02",
+            "deepseek_2026_engram::s02::c03",
+            "deepseek_2026_engram::s02::c04",
+            "deepseek_2026_engram::s03::c00",
+            "deepseek_2026_engram::s07::c00",
+            "deepseek_2026_engram::s08::c00",
+            "deepseek_2026_engram::s09::c00",
+            "lightman_2023_prm::s09::c00",
+            "lightman_2023_prm::s09::c01",
+            "lightman_2023_prm::s10::c00",
+            "lightman_2023_prm::s11::c00"
+          ]
+        },
+        {
+          "qid": "chainH-012",
+          "source_qbank_id": "chainH-012",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 8.288,
+          "wall_latency_s": 10.479,
+          "rate_limit_wait_s": 2.191,
+          "llm_calls": 5,
+          "embedding_calls": 0,
+          "input_tokens": 16623,
+          "output_tokens": 1183,
+          "total_tokens": 17806,
+          "projected_cost_usd": 0.016348,
+          "route": "HYBRID_PARALLEL",
+          "template": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s03::c00",
+            "gao_2024_prolong::s11::c00",
+            "gao_2024_prolong::s10::c00",
+            "hoffmann_2022_chinchilla::s02::c01",
+            "hoffmann_2022_chinchilla::s04::c00",
+            "gao_2024_prolong::s10::c01",
+            "gao_2024_prolong::s06::c02",
+            "gao_2024_prolong::s06::c00",
+            "gao_2024_prolong::s05::c00",
+            "gao_2024_prolong::s04::c00"
+          ],
+          "passage_papers": [
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "gao_2024_prolong",
+            "hoffmann_2022_chinchilla",
+            "hoffmann_2022_chinchilla"
+          ],
+          "cited_ids": [
+            "gao_2024_prolong::s10::c00",
+            "hoffmann_2022_chinchilla::s02::c01"
+          ],
+          "answer": "Based on the SlimPajama analysis table in the retrieved context, the source with 15.3B long tokens is CommonCrawl (SP/CC) [gao_2024_prolong::s10::c00]. Regarding the 2020 OpenAI study of loss versus model size (Kaplan et al., 2020), the retrieved context shows that the study investigated the predictable relationship between model size and loss over many orders of magnitude and addressed how to choose the optimal model size for a given compute budget [hoffmann_2022_chinchilla::s02::c01], but the provided context does not contain specific evidence detailing what exact role CommonCrawl played in that 2020 study.",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1516,
+            "router_output_tokens": 197,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 5994,
+            "reranker_output_tokens": 654,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 9113,
+            "generator_output_tokens": 332,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 16623,
+            "total_output_tokens": 1183,
+            "total_tokens": 17806,
+            "llm_requests_used": 5,
+            "total_api_requests_used": 5,
+            "rate_limit_wait_s": 2.191,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1542.706,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "VECTOR_ONLY",
+              "query_intent": "SINGLE_FACT_DEFINITION",
+              "confidence": 0.95,
+              "template_assigned_by": "heuristic_fallback",
+              "cypher_template_id": "T6_DYNAMIC_SUBGRAPH_FALLBACK",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": true,
+              "structural_signals": [
+                "possible false premise: 8 disconnected entity groups among ['model_family::prolong', 'hyperparam_metric::cross_entropy_loss', 'hyperparam_metric::expansion_rate_n', 'benchmark_dataset::slimpajama', 'hyperparam_metric::dataset_size', 'benchmark_dataset::books', 'benchmark_dataset::code_repos', 'bottleneck::model_size']"
+              ],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "gao_2024_prolong::s10::c00",
+            "kaplan_2020_scaling::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "gao_2024_prolong::s02::c00",
+            "gao_2024_prolong::s03::c00",
+            "gao_2024_prolong::s11::c00",
+            "gao_2024_prolong::s10::c00",
+            "hoffmann_2022_chinchilla::s02::c01",
+            "hoffmann_2022_chinchilla::s04::c00"
+          ],
+          "fact_chunk_ids": [
+            "gao_2024_prolong::s04::c00",
+            "gao_2024_prolong::s05::c00",
+            "gao_2024_prolong::s06::c00",
+            "gao_2024_prolong::s06::c02",
+            "gao_2024_prolong::s10::c01"
+          ]
+        },
+        {
+          "qid": "chainF-022",
+          "source_qbank_id": "chainF-022",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 1.0,
+          "concept_recall": 1.0,
+          "groups_hit": [
+            true,
+            true
+          ],
+          "missing_group_indices": [],
+          "paper_recall_at_6": 1.0,
+          "context_precision": 0.1667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 11.359,
+          "wall_latency_s": 42.666,
+          "rate_limit_wait_s": 31.307,
+          "llm_calls": 5,
+          "embedding_calls": 0,
+          "input_tokens": 17875,
+          "output_tokens": 1665,
+          "total_tokens": 19540,
+          "projected_cost_usd": 0.011889,
+          "route": "HYBRID_PARALLEL",
+          "template": "T4_BRIDGE_PATH_2_TO_3_HOP",
+          "flow_pattern": {
+            "id": 2,
+            "total": 6,
+            "code": "HYBRID_TWO_TURN",
+            "label": "Bounded 2-Turn Evidence-Gap Re-Flow"
+          },
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s03::c04",
+            "deepseek_2025_v32_dsa::s04::c00",
+            "deepseek_2025_v32_dsa::s07::c00",
+            "deepseek_2026_v4::s01::c01",
+            "deepseek_2026_v4::s03::c04",
+            "deepseek_2026_v4::s03::c05",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s08::c00",
+            "deepseek_2024_v2::s01::c00",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v2::s03::c04",
+            "hoffmann_2022_chinchilla::s00::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2024_v2::s02::c00",
+            "deepseek_2024_v2::s02::c01",
+            "deepseek_2024_v2::s03::c01",
+            "deepseek_2024_v2::s04::c00",
+            "deepseek_2024_v2::s05::c00",
+            "deepseek_2024_v2::s06::c00",
+            "deepseek_2024_v2::s07::c00",
+            "deepseek_2024_v2::s08::c00",
+            "deepseek_2024_v2::s08::c01"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2025_v32_dsa",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4",
+            "deepseek_2026_v4"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s08::c00",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "answer": "Based on the provided context, we can answer the parts of your question as follows:\n\n* **Earlier DeepSeek model:** DeepSeek-V3 adopts the Multi-head Latent Attention (MLA) and DeepSeekMoE architectures, which were thoroughly validated in DeepSeek-V2 [deepseek_2024_v3::s01::c00] [deepseek_2024_v3::s03::c01] [deepseek_2024_v3::s08::c00].\n* **Length-controlled win rate on AlpacaEval 2.0:** DeepSeek-V2 Chat (RL) achieves a 38.9 length-controlled win rate on AlpacaEval 2.0 [deepseek_2024_v2::s03::c03]. (Note: The retrieved context establishes this win rate for DeepSeek-V2 rather than DeepSeek-V3 directly [deepseek_2024_v2::s03::c03]).",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1415,
+            "router_output_tokens": 275,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 3,
+            "reranker_input_tokens": 10954,
+            "reranker_output_tokens": 1161,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 1,
+            "generator_input_tokens": 5506,
+            "generator_output_tokens": 229,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 4,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 17875,
+            "total_output_tokens": 1665,
+            "total_tokens": 19540,
+            "llm_requests_used": 5,
+            "total_api_requests_used": 5,
+            "rate_limit_wait_s": 31.307,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 2009.416,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "HYBRID_PARALLEL",
+              "original_route": "HYBRID_PARALLEL",
+              "query_intent": "LINEAGE_MULTI_HOP",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T4_BRIDGE_PATH_2_TO_3_HOP",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "DeepSeek-V3"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s04::c00",
+            "deepseek_2024_v2::s03::c03"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s03::c04",
+            "deepseek_2025_v32_dsa::s04::c00",
+            "deepseek_2025_v32_dsa::s07::c00",
+            "deepseek_2026_v4::s01::c01",
+            "deepseek_2026_v4::s03::c04",
+            "deepseek_2026_v4::s03::c05"
+          ],
+          "fact_chunk_ids": [
+            "deepseek_2024_v2::s01::c00",
+            "deepseek_2024_v2::s02::c00",
+            "deepseek_2024_v2::s02::c01",
+            "deepseek_2024_v2::s03::c01",
+            "deepseek_2024_v2::s03::c03",
+            "deepseek_2024_v2::s03::c04",
+            "deepseek_2024_v2::s04::c00",
+            "deepseek_2024_v2::s05::c00",
+            "deepseek_2024_v2::s06::c00",
+            "deepseek_2024_v2::s07::c00",
+            "deepseek_2024_v2::s08::c00",
+            "deepseek_2024_v2::s08::c01",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2024_v3::s08::c00",
+            "hoffmann_2022_chinchilla::s00::c00"
+          ]
+        },
+        {
+          "qid": "chainG-025",
+          "source_qbank_id": "chainG-025",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.0,
+          "groups_hit": [
+            false,
+            false
+          ],
+          "missing_group_indices": [
+            0,
+            1
+          ],
+          "paper_recall_at_6": 0.0,
+          "context_precision": 0.0,
+          "gate_valid": false,
+          "faithfulness_score": null,
+          "refused": true,
+          "abstained": false,
+          "false_refusal": true,
+          "active_latency_s": 1.193,
+          "wall_latency_s": 1.193,
+          "rate_limit_wait_s": 0.0,
+          "llm_calls": 1,
+          "embedding_calls": 0,
+          "input_tokens": 1322,
+          "output_tokens": 138,
+          "total_tokens": 1460,
+          "projected_cost_usd": 0.000281,
+          "route": "OUT_OF_SCOPE",
+          "template": null,
+          "flow_pattern": {
+            "id": 6,
+            "total": 6,
+            "code": "REFUSAL_SHORT_CIRCUIT",
+            "label": "Refusal Short-Circuit"
+          },
+          "context_chunk_ids": [],
+          "passage_papers": [],
+          "cited_ids": [],
+          "answer": "I can only answer questions about the LLM architecture research corpus (2017-2026 papers on pre-training, architecture, mid-training, post-training and inference).",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1322,
+            "router_output_tokens": 138,
+            "reranker_model": "",
+            "reranker_requests": 0,
+            "reranker_input_tokens": 0,
+            "reranker_output_tokens": 0,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 0,
+            "generator_input_tokens": 0,
+            "generator_output_tokens": 0,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 2,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 1322,
+            "total_output_tokens": 138,
+            "total_tokens": 1460,
+            "llm_requests_used": 1,
+            "total_api_requests_used": 1,
+            "rate_limit_wait_s": 0.0,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 1099.776,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "OUT_OF_SCOPE",
+              "original_route": "OUT_OF_SCOPE",
+              "query_intent": "UNSUPPORTED_DOMAIN",
+              "confidence": 0.95,
+              "template_assigned_by": "none",
+              "cypher_template_id": null,
+              "refused_at": "router_llm",
+              "unverified_subjects": [],
+              "mentioned_models": [],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "li_2025_eagle3::s02::c00",
+            "yu_2025_dapo::s01::c00"
+          ],
+          "passage_chunk_ids": [],
+          "fact_chunk_ids": []
+        },
+        {
+          "qid": "chainF-018",
+          "source_qbank_id": "chainF-018",
+          "stratum": "strong_chain",
+          "hop_count": 0,
+          "answerable": true,
+          "strict": 0.0,
+          "concept_recall": 0.5,
+          "groups_hit": [
+            true,
+            false
+          ],
+          "missing_group_indices": [
+            1
+          ],
+          "paper_recall_at_6": 0.5,
+          "context_precision": 0.6667,
+          "gate_valid": true,
+          "faithfulness_score": null,
+          "refused": false,
+          "abstained": false,
+          "false_refusal": false,
+          "active_latency_s": 7.922,
+          "wall_latency_s": 12.331,
+          "rate_limit_wait_s": 4.409,
+          "llm_calls": 5,
+          "embedding_calls": 0,
+          "input_tokens": 16274,
+          "output_tokens": 1200,
+          "total_tokens": 17474,
+          "projected_cost_usd": 0.015203,
+          "route": "GRAPH_ONLY",
+          "template": "T4_BRIDGE_PATH_2_TO_3_HOP",
+          "flow_pattern": {
+            "id": 1,
+            "total": 6,
+            "code": "HYBRID_DIRECT",
+            "label": "Full Hybrid Graph + Vector (1-Turn)"
+          },
+          "context_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_v32_dsa::s05::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s03::c04",
+            "deepseek_2024_v3::s05::c00",
+            "deepseek_2025_r1::s09::c00",
+            "deepseek_2025_r1::s08::c00",
+            "deepseek_2024_v3::s08::c00",
+            "oapl_2026_offpolicy_rlvr::s00::c00"
+          ],
+          "passage_papers": [
+            "deepseek_2024_v3",
+            "deepseek_2025_r1",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2024_v3",
+            "deepseek_2025_v32_dsa"
+          ],
+          "cited_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s03::c03"
+          ],
+          "answer": "Based on the retrieved context, DeepSeek-V3's post-training distills reasoning capabilities from one of the DeepSeek-R1 series models [deepseek_2024_v3::s06::c00] [deepseek_2024_v3::s03::c03].",
+          "usage": {
+            "router_model": "gemini-3.5-flash-lite",
+            "router_requests": 1,
+            "router_input_tokens": 1344,
+            "router_output_tokens": 299,
+            "reranker_model": "gemini-3.5-flash-lite",
+            "reranker_requests": 2,
+            "reranker_input_tokens": 5692,
+            "reranker_output_tokens": 701,
+            "generator_model": "gemini-3.5-flash-lite",
+            "generator_requests": 2,
+            "generator_input_tokens": 9238,
+            "generator_output_tokens": 200,
+            "embedding_model": "gemini-embedding-001@768",
+            "embedding_requests_used": 0,
+            "embedding_cache_hits": 1,
+            "embedding_tokens_est": 0,
+            "total_input_tokens": 16274,
+            "total_output_tokens": 1200,
+            "total_tokens": 17474,
+            "llm_requests_used": 5,
+            "total_api_requests_used": 5,
+            "rate_limit_wait_s": 4.409,
+            "models_used": [
+              "gemini-3.5-flash-lite"
+            ],
+            "note": ""
+          },
+          "extra_trace": {
+            "routing": {
+              "latency_ms": 4675.091,
+              "router_model": "gemini-3.5-flash-lite",
+              "route": "GRAPH_ONLY",
+              "original_route": "GRAPH_ONLY",
+              "query_intent": "LINEAGE_MULTI_HOP",
+              "confidence": 0.95,
+              "template_assigned_by": "llm",
+              "cypher_template_id": "T4_BRIDGE_PATH_2_TO_3_HOP",
+              "refused_at": null,
+              "unverified_subjects": [],
+              "mentioned_models": [
+                "DeepSeek-V3",
+                "Chinchilla"
+              ],
+              "subject_gate_source": "llm_mentioned_models",
+              "structural_upgrade": false,
+              "structural_signals": [],
+              "confidence_upgrade": false
+            }
+          },
+          "bucket": "A",
+          "shape": "strong_chain",
+          "hop_quality": "strong",
+          "gold_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "gemma_2025_gemma3::s10::c00"
+          ],
+          "passage_chunk_ids": [
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2025_v32_dsa::s05::c00"
+          ],
+          "fact_chunk_ids": [
+            "deepseek_2024_v3::s01::c00",
+            "deepseek_2024_v3::s03::c01",
+            "deepseek_2024_v3::s03::c03",
+            "deepseek_2024_v3::s03::c04",
+            "deepseek_2024_v3::s05::c00",
+            "deepseek_2024_v3::s06::c00",
+            "deepseek_2024_v3::s07::c00",
+            "deepseek_2024_v3::s08::c00",
+            "deepseek_2025_r1::s02::c02",
+            "deepseek_2025_r1::s08::c00",
+            "deepseek_2025_r1::s09::c00",
+            "oapl_2026_offpolicy_rlvr::s00::c00"
+          ]
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-02T20:21:47.038203+00:00"
+}

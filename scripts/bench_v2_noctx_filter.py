@@ -59,18 +59,22 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--key-index", type=int, required=True)
     ap.add_argument("--of", type=int, default=5)
+    ap.add_argument("--pool", default=str(POOL), help="JSON list of questions to check")
+    ap.add_argument("--out-dir", default=str(OUT_DIR))
+    ap.add_argument("--use-key", type=int, default=None, help="use this key instead of key-index (when one key is exhausted)")
     args = ap.parse_args()
 
     from google import genai
 
     keys = load_keys()
-    client = genai.Client(api_key=keys[args.key_index])
-    pool = json.loads(POOL.read_text(encoding="utf-8"))
+    client = genai.Client(api_key=keys[args.use_key if args.use_key is not None else args.key_index])
+    pool = json.loads(Path(args.pool).read_text(encoding="utf-8"))
     # Only answerable questions that carry required facts need the memory check.
     todo = [q for q in pool if q["answerable"] and q["required_facts"]]
     mine = todo[args.key_index::args.of]
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"shard_{args.key_index}.jsonl"
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"shard_{args.key_index}.jsonl"
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text(encoding="utf-8").splitlines() if l.strip()}

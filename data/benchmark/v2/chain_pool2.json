@@ -1,0 +1,5234 @@
+[
+ {
+  "id": "chainE-001",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A model's RL-only precursor was trained straight on a pretrained base with only a thinking-then-answer template, and its AIME 2024 pass@1 rose from 15.6% to 77.9%. A later chat model absorbed two behaviours from that lineage's flagship series. Name the series and the two behaviours.",
+  "reference_answer": "The series is DeepSeek-R1 (its precursor is R1-Zero). DeepSeek-V3 distilled R1's long-CoT reasoning, incorporating its verification and reflection patterns.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c00"
+    ]
+   },
+   {
+    "fact": "verification pattern",
+    "accept": [
+     "verification",
+     "verify",
+     "verifying"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   },
+   {
+    "fact": "reflection pattern",
+    "accept": [
+     "reflection",
+     "reflect",
+     "reflective"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_r1::s07::c00",
+   "deepseek_2024_v3::s06::c00"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1",
+   "DeepSeek-R1-Zero"
+  ],
+  "notes": "P1 R1 s07c00 gives the AIME jump; P2 V3 s06c00 states what was distilled.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A 671B MoE report says it learned from one particular reasoning-model series. For that series' RL-only precursor, how many optimisation steps were run in total?",
+  "reference_answer": "The series is DeepSeek-R1. Its R1-Zero precursor ran 10,400 steps.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1 zero"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   },
+   {
+    "fact": "10,400 steps",
+    "accept": [
+     "10,400",
+     "10400"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s06::c00",
+   "deepseek_2025_r1::s04::c01"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1",
+   "DeepSeek-R1-Zero"
+  ],
+  "notes": "V3 s06 identifies the teacher series; R1 s04c01 has sampling hyperparameters.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The introduction of a native sparse attention paper names, right after OpenAI's o-series models, a reasoning model as an example motivating its work. Which special symbols did that model's RL-only precursor wrap around its thinking?",
+  "reference_answer": "The model is DeepSeek-R1. Its R1-Zero precursor was rewarded for putting reasoning inside <think> and </think> tags.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1 zero"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c00"
+    ]
+   },
+   {
+    "fact": "think tags",
+    "accept": [
+     "<think>",
+     "think tags",
+     "think tag"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c00",
+   "deepseek_2025_r1::s06::c01"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1",
+   "DeepSeek-R1-Zero"
+  ],
+  "notes": "NSA intro names the model; R1 s06 gives reward design.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In the Gemma 3 report's Chatbot Arena table, an open 671B-total, 37B-activated MoE shares rank 6 with an Elo of 1363. Name that model, and give the batch size of its helpfulness scorer's training.",
+  "reference_answer": "The model is DeepSeek-R1. Its helpful reward model used a batch size of 256.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   },
+   {
+    "fact": "batch size 256",
+    "accept": [
+     "256",
+     "256 samples",
+     "256 entries",
+     "batch size of 256"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s09::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gemma_2025_gemma3::s10::c00",
+   "deepseek_2025_r1::s09::c01"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1"
+  ],
+  "notes": "Elo/params in Gemma s10 pin the model; reward model details in R1 s09c01.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-005",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The long-context sparse-attention paper from DeepSeek cites a model next to OpenAI's o-series and Gemini 1.5 Pro. Name it, and say which single word's usage jumped during its RL-only precursor's training.",
+  "reference_answer": "The model is DeepSeek-R1 (R1-Zero stage). The surge was in the word 'wait' during reflections.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1 zero"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c00"
+    ]
+   },
+   {
+    "fact": "the word wait",
+    "accept": [
+     "wait",
+     "wait token"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c00",
+   "deepseek_2025_r1::s07::c02"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1",
+   "DeepSeek-R1-Zero"
+  ],
+  "notes": "NSA names it; R1 s07c02 describes the aha moment.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A 671B MoE report says it learned from a teacher series. What kind of data did the first stage of that teacher's final recipe begin with?",
+  "reference_answer": "The teacher is DeepSeek-R1. Its pipeline started from thousands of cold-start conversational thinking examples.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   },
+   {
+    "fact": "cold-start data",
+    "accept": [
+     "cold-start",
+     "cold start",
+     "coldstart"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s08::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s06::c00",
+   "deepseek_2025_r1::s08::c00"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1"
+  ],
+  "notes": "V3 s06 identifies the teacher; R1 s08c00 describes the pipeline.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A 671B MoE report learned from a certain reasoning-model series. In that series' RL-only precursor, how many distinct prompts go into each training step?",
+  "reference_answer": "The series is DeepSeek-R1. Each training step consists of 32 unique questions.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "deepseekr1",
+     "r1 series",
+     "r1-zero",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   },
+   {
+    "fact": "32 questions per step",
+    "accept": [
+     "32",
+     "thirty-two",
+     "thirty two",
+     "thirtytwo",
+     "32 unique"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s06::c00",
+   "deepseek_2025_r1::s04::c01"
+  ],
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1"
+  ],
+  "notes": "V3 s06 identifies the teacher; R1 s09c00 gives reward scoping.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-008",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A reasoning model's authors released smaller public models by transferring the big model's behaviour to them, rather than running RL on each. Gemma 3 uses the same family of technique in pre-training. Name the technique, and say how many entries per token Gemma 3 draws from the teacher.",
+  "reference_answer": "The technique is (knowledge) distillation. Gemma 3 samples 256 logits per token from the teacher.",
+  "required_facts": [
+   {
+    "fact": "Bridge: distillation",
+    "accept": [
+     "distillation",
+     "distilled",
+     "distill"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s02::c02",
+     "gemma_2025_gemma3::s05::c00"
+    ]
+   },
+   {
+    "fact": "256 entries",
+    "accept": [
+     "256",
+     "256 samples",
+     "256 entries"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s05::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_r1::s02::c02",
+   "gemma_2025_gemma3::s05::c00"
+  ],
+  "bridge": "distillation",
+  "bridge_aliases": [
+   "knowledge distillation",
+   "distilled"
+  ],
+  "notes": "R1 s02c02 describes distilled models; Gemma s05c00 gives sampling details.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-009",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The GSPO paper credits its gains to the latest models of an open-weight family. An inference-efficiency scaling-law paper shows an older 1.5B model from the same lab beating the smallest 0.6B member of that family. Which family is it, and which three design factors explain the older model's lead?",
+  "reference_answer": "The family is Qwen3. Qwen2.5-1.5B has higher throughput than Qwen3-0.6B thanks to a larger hidden size, GQA, and a higher MLP-to-attention ratio.",
+  "required_facts": [
+   {
+    "fact": "Bridge: Qwen3",
+    "accept": [
+     "qwen3",
+     "qwen 3",
+     "qwen3 family"
+    ],
+    "chunk_ids": [
+     "qwen_2025_gspo::s02::c00"
+    ]
+   },
+   {
+    "fact": "hidden size",
+    "accept": [
+     "hidden size",
+     "larger hidden size",
+     "hidden dimension"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s03::c02"
+    ]
+   },
+   {
+    "fact": "mlp-to-attention ratio",
+    "accept": [
+     "mlp-to-attention",
+     "mlp to attention",
+     "mlptoattention"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s03::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "qwen_2025_gspo::s02::c00",
+   "bian_2025_arch_scaling::s03::c02"
+  ],
+  "bridge": "Qwen3",
+  "bridge_aliases": [
+   "Qwen3-0.6B",
+   "Qwen3-30B-A3B"
+  ],
+  "notes": "GSPO s02c00 names Qwen3; Bian s03c02 gives the throughput explanation.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-010",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An inference-efficiency scaling-law paper builds architecture variants by modifying LLaMA-3.2 and one other open-weight dense family. Which algorithm do that family's developers credit for gains in its newest release?",
+  "reference_answer": "The family is Qwen3. Its developers credit Group Sequence Policy Optimization (GSPO).",
+  "required_facts": [
+   {
+    "fact": "Bridge: Qwen3",
+    "accept": [
+     "qwen3",
+     "qwen 3",
+     "qwen3 family"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "GSPO",
+    "accept": [
+     "gspo",
+     "group sequence policy optimization"
+    ],
+    "chunk_ids": [
+     "qwen_2025_gspo::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "qwen_2025_gspo::s02::c00"
+  ],
+  "bridge": "Qwen3",
+  "bridge_aliases": [
+   "Qwen3-30B-A3B-Base"
+  ],
+  "notes": "Bian s06c00 names Qwen3 dense variants; GSPO s11c00 states the MoE statistic.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-011",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "GSPO's authors say GRPO breaks down on one sparse architecture type because the experts chosen for a response shift after each update. In the newest DeepSeek model of that architecture type, which function replaced Sigmoid for computing expert affinity scores, and what routing is used for the first few layers in place of dense FFNs?",
+  "reference_answer": "The architecture is Mixture-of-Experts. DeepSeek-V4 computes affinity with Sqrt(Softplus(.)) instead of Sigmoid, and replaces the early dense FFN layers with MoE layers using Hash routing.",
+  "required_facts": [
+   {
+    "fact": "Bridge: Mixture-of-Experts",
+    "accept": [
+     "mixture-of-experts",
+     "mixture of experts",
+     "mixtureofexperts",
+     "moe"
+    ],
+    "chunk_ids": [
+     "qwen_2025_gspo::s11::c00",
+     "qwen_2025_gspo::s02::c00"
+    ]
+   },
+   {
+    "fact": "Sqrt(Softplus) affinity",
+    "accept": [
+     "softplus",
+     "sqrt softplus",
+     "sqrt(softplus)"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s06::c00"
+    ]
+   },
+   {
+    "fact": "Hash routing",
+    "accept": [
+     "hash routing",
+     "hash",
+     "hash function"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "qwen_2025_gspo::s02::c00",
+   "qwen_2025_gspo::s11::c00",
+   "deepseek_2026_v4::s06::c00"
+  ],
+  "bridge": "Mixture-of-Experts",
+  "bridge_aliases": [
+   "MoE"
+  ],
+  "notes": "GSPO s02c00 ties instability to MoE; V4 s06c00 gives gating/routing changes.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-012",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DAPO's introduction credits an OpenAI model line with starting the test-time-scaling paradigm of longer chain-of-thought. Which benchmark does a 671B MoE report single out as one where it beats that line's early preview?",
+  "reference_answer": "The line is OpenAI o1. DeepSeek-V3 outperforms o1-preview on MATH-500.",
+  "required_facts": [
+   {
+    "fact": "Bridge: o1",
+    "accept": [
+     "o1",
+     "o1-preview",
+     "openai o1",
+     "o1 preview",
+     "o1preview"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s02::c00",
+     "deepseek_2024_v3::s07::c00"
+    ]
+   },
+   {
+    "fact": "MATH-500",
+    "accept": [
+     "math-500",
+     "math 500",
+     "math500"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "yu_2025_dapo::s02::c00",
+   "deepseek_2024_v3::s07::c00"
+  ],
+  "bridge": "o1",
+  "bridge_aliases": [
+   "o1-preview"
+  ],
+  "notes": "DAPO s02c00 identifies o1; V3 s07c00 gives the benchmark.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-013",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "InstructGPT's RLHF fine-tuning regressed on several public datasets, the first of which is an extractive question-answering benchmark. Name it, and say which Transformer feed-forward variant tops the F1 column on it in a published comparison.",
+  "reference_answer": "The benchmark is SQuAD. In the GLU-variants study, FFN-ReGLU got the best F1 at 91.18.",
+  "required_facts": [
+   {
+    "fact": "Bridge: SQuAD",
+    "accept": [
+     "squad",
+     "squad v1.1",
+     "squad dataset"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c04",
+     "shazeer_2020_glu::s08::c01"
+    ]
+   },
+   {
+    "fact": "ReGLU variant",
+    "accept": [
+     "reglu",
+     "ffnreglu",
+     "ffn reglu"
+    ],
+    "chunk_ids": [
+     "shazeer_2020_glu::s08::c01"
+    ]
+   },
+   {
+    "fact": "91.18 F1",
+    "accept": [
+     "91.18",
+     "91.18 f1",
+     "91.2",
+     "91_18"
+    ],
+    "chunk_ids": [
+     "shazeer_2020_glu::s08::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "ouyang_2022_instructgpt::s02::c04",
+   "shazeer_2020_glu::s08::c01"
+  ],
+  "bridge": "SQuAD",
+  "bridge_aliases": [
+   "Stanford Question-Answering Dataset"
+  ],
+  "notes": "InstructGPT s02c04 lists SQuAD regression; GLU s08c01 has Table 4.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-014",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In InstructGPT's list of public datasets where RLHF caused regressions, the second item follows an extractive-QA benchmark. DeepSeek's lookup-memory model is scored against a matched baseline on that second dataset. By how many points does it improve?",
+  "reference_answer": "The dataset is DROP. Engram-27B improves DROP by +3.3 over the MoE-27B baseline.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DROP",
+    "accept": [
+     "drop",
+     "drop benchmark",
+     "drop dataset"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c04",
+     "deepseek_2026_engram::s02::c03"
+    ]
+   },
+   {
+    "fact": "+3.3 points",
+    "accept": [
+     "3.3",
+     "+3.3",
+     "3.3 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "ouyang_2022_instructgpt::s02::c04",
+   "deepseek_2026_engram::s02::c03"
+  ],
+  "bridge": "DROP",
+  "bridge_aliases": [],
+  "notes": "InstructGPT lists DROP; Engram s02c03 reports +3.3.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-015",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "InstructGPT saw an alignment-tax regression on a French-to-English task from a yearly machine-translation shared-task series. Name the series, and give the original Transformer's BLEU on that series' 2014 English-to-German task.",
+  "reference_answer": "The series is WMT. The original Transformer scored 28.4 BLEU on WMT 2014 English-to-German (and 41.8 on English-to-French).",
+  "required_facts": [
+   {
+    "fact": "Bridge: WMT",
+    "accept": [
+     "wmt",
+     "wmt 2014",
+     "wmt14"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c04",
+     "vaswani_2017_transformer::s02::c00"
+    ]
+   },
+   {
+    "fact": "28.4 BLEU",
+    "accept": [
+     "28.4",
+     "28.4 bleu",
+     "28.40"
+    ],
+    "chunk_ids": [
+     "vaswani_2017_transformer::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "ouyang_2022_instructgpt::s02::c04",
+   "vaswani_2017_transformer::s02::c00"
+  ],
+  "bridge": "WMT",
+  "bridge_aliases": [
+   "WMT 2014"
+  ],
+  "notes": "InstructGPT lists WMT 2015; Vaswani abstract gives 28.4.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-016",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The process-supervision paper solves 78% of a representative subset of a challenging set of competition problems. Name that set, and say by how many points DeepSeek's lookup-memory model beats its matched baseline on it.",
+  "reference_answer": "The dataset is MATH. Engram-27B improves it by +2.4.",
+  "required_facts": [
+   {
+    "fact": "Bridge: MATH",
+    "accept": [
+     "math",
+     "math dataset",
+     "math benchmark"
+    ],
+    "chunk_ids": [
+     "lightman_2023_prm::s01::c00",
+     "deepseek_2026_engram::s02::c03"
+    ]
+   },
+   {
+    "fact": "+2.4 points",
+    "accept": [
+     "2.4",
+     "+2.4",
+     "2.4 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "lightman_2023_prm::s01::c00",
+   "deepseek_2026_engram::s02::c03"
+  ],
+  "bridge": "MATH",
+  "bridge_aliases": [
+   "MATH dataset"
+  ],
+  "notes": "PRM abstract names MATH; Engram gives +2.4.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-017",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Anthropic's constitutional-AI paper rates models of different sizes by crowdworker comparisons with a particular rating system. Gemma 3's report uses the same rating system for its Chatbot Arena table. What score and rank did the Gemma-3 27B instruction-tuned model get?",
+  "reference_answer": "The rating system is Elo. Gemma-3-27B-IT scored 1338 at rank 9.",
+  "required_facts": [
+   {
+    "fact": "Bridge: Elo",
+    "accept": [
+     "elo",
+     "elo rating",
+     "elo scores"
+    ],
+    "chunk_ids": [
+     "bai_2022_constitutional_ai::s03::c02",
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   },
+   {
+    "fact": "1338",
+    "accept": [
+     "1338",
+     "1,338",
+     "1338 elo"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bai_2022_constitutional_ai::s03::c02",
+   "gemma_2025_gemma3::s10::c00"
+  ],
+  "bridge": "Elo",
+  "bridge_aliases": [
+   "Elo score"
+  ],
+  "notes": "CAI s03c02 uses Elo; Gemma s10c00 table.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-018",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name that model, and say which nonlinearity its lightweight scorer uses.",
+  "reference_answer": "The model is DeepSeek-V3.2. Its lightning indexer uses ReLU.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "ReLU activation",
+    "accept": [
+     "relu",
+     "relu activation",
+     "rectified linear"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s03::c00"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00 describes sequence masking; V3.2 s03c00 gives indexer activation.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-019",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and say which divergence-based objective its scorer is first trained with.",
+  "reference_answer": "The model is DeepSeek-V3.2. Indexer warm-up uses a KL-divergence loss against the L1-normalised main attention distribution.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "KL-divergence loss",
+    "accept": [
+     "kl-divergence",
+     "kl divergence",
+     "kldivergence",
+     "kl loss"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s04::c01"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s04c01.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-020",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and say how many tokens each query attends to in its second training phase and how many tokens that phase consumes in total.",
+  "reference_answer": "The model is DeepSeek-V3.2. Sparse stage selects 2048 KV tokens per query and trains on 943.7B tokens.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "2048 tokens",
+    "accept": [
+     "2048",
+     "2,048",
+     "2048 tokens"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c02"
+    ]
+   },
+   {
+    "fact": "943.7B tokens",
+    "accept": [
+     "943.7",
+     "943.7b",
+     "943.7 billion"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s04::c02"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s04c02.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-021",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and how many specialised areas does its pipeline cover?",
+  "reference_answer": "The model is DeepSeek-V3.2. It covers six specialized domains and distills domain-specific data from specialist models.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "six domains",
+    "accept": [
+     "six",
+     "6"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s07::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s07::c01"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s02c01.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-022",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and what complexity does its core attention reduce to?",
+  "reference_answer": "The model is DeepSeek-V3.2. DSA reduces core attention complexity from O(L^2) to O(Lk).",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "O(Lk) complexity",
+    "accept": [
+     "o(lk)",
+     "o(l k)",
+     "lk"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s06::c00"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s07c02.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-023",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and which earlier checkpoint was it initialised from before continued training?",
+  "reference_answer": "The model is DeepSeek-V3.2. It starts from DeepSeek-V3.1-Terminus.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "V3.1-Terminus checkpoint",
+    "accept": [
+     "v3.1-terminus",
+     "v3.1 terminus",
+     "v3.1terminus",
+     "deepseek-v3.1-terminus",
+     "deepseek v3.1 terminus",
+     "deepseekv3.1terminus"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s04::c00"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s08c00.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainE-024",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small under the current policy. Name it, and in which mode is its selection mechanism implemented?",
+  "reference_answer": "The model is DeepSeek-V3.2. It implements DSA in the MQA mode of MLA.",
+  "required_facts": [
+   {
+    "fact": "Bridge: DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "deepseek v3.2",
+     "deepseekv3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s07::c00"
+    ]
+   },
+   {
+    "fact": "MQA mode",
+    "accept": [
+     "mqa",
+     "mqa mode",
+     "multi-query attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s03::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s07::c00",
+   "deepseek_2025_v32_dsa::s03::c01"
+  ],
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "DeepSeek-v3.2"
+  ],
+  "notes": "OAPL s07c00; V3.2 s03c01.",
+  "answerable": true,
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-001",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Due to memory constraints, the largest models (over 1B parameters) in the first neural scaling-law paper were trained with a particular method. A later head-grouping paper adopted it too. Which sublayer type did that paper leave out when converting?",
+  "reference_answer": "The scaling-law study trained its largest models with Adafactor. The conversion paper also used Adafactor (with the T5 hyperparameters) and applied MQA and GQA to decoder self-attention and cross-attention, but not to encoder self-attention.",
+  "required_facts": [
+   {
+    "fact": "Optimizer is Adafactor",
+    "accept": [
+     "adafactor",
+     "adafactor optimizer"
+    ],
+    "chunk_ids": [
+     "kaplan_2020_scaling::s09::c00"
+    ]
+   },
+   {
+    "fact": "Cross-attention and decoder self-attention were converted",
+    "accept": [
+     "cross-attention",
+     "cross attention"
+    ],
+    "chunk_ids": [
+     "ainslie_2023_gqa::s05::c00"
+    ]
+   },
+   {
+    "fact": "Encoder self-attention was left unchanged",
+    "accept": [
+     "encoder self-attention",
+     "encoder self attention"
+    ],
+    "chunk_ids": [
+     "ainslie_2023_gqa::s05::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "kaplan_2020_scaling::s09::c00",
+   "ainslie_2023_gqa::s05::c00"
+  ],
+  "answerable": true,
+  "notes": "Kaplan names Adafactor for >1B models; the GQA paper states which attention modules were converted. Neither chunk has both.",
+  "bridge": "Adafactor",
+  "bridge_aliases": [
+   "adafactor optimizer"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Due to memory constraints, the largest models (over 1B parameters) in the first neural scaling-law paper were trained with a particular method. A later study of sigmoid-gated feed-forward layers used it as well. What did that study remove relative to the original recipe it followed?",
+  "reference_answer": "Both used Adafactor. The gated feed-forward variants paper followed T5 but used no dropout during pre-training, which it found gave better results.",
+  "required_facts": [
+   {
+    "fact": "Optimizer is Adafactor",
+    "accept": [
+     "adafactor",
+     "adafactor optimizer"
+    ],
+    "chunk_ids": [
+     "kaplan_2020_scaling::s09::c00"
+    ]
+   },
+   {
+    "fact": "No dropout during pre-training",
+    "accept": [
+     "no dropout",
+     "without dropout",
+     "dropout was removed",
+     "removed dropout"
+    ],
+    "chunk_ids": [
+     "shazeer_2020_glu::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "kaplan_2020_scaling::s09::c00",
+   "shazeer_2020_glu::s06::c00"
+  ],
+  "answerable": true,
+  "notes": "Kaplan identifies the optimizer; the GLU chunk gives the deviation from T5.",
+  "bridge": "Adafactor",
+  "bridge_aliases": [
+   "adafactor optimizer"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 pioneered an auxiliary-loss-free strategy on top of the efficient architecture of which earlier model, and what context window did that earlier model support?",
+  "reference_answer": "The earlier model is DeepSeek-V2, which supports a context length of 128K tokens.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "128K context window",
+    "accept": [
+     "128k",
+     "128,000",
+     "128 thousand"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "V3 abstract names V2 as the validation ground; V2 abstract gives parameter counts.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "V3's auxiliary-loss-free strategy builds on an earlier DeepSeek model. Which policy-optimization algorithm did that earlier model use for its RL stage?",
+  "reference_answer": "The earlier model, DeepSeek-V2, used Group Relative Policy Optimization (following DeepSeekMath) for its RL stage.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "RL algorithm is GRPO",
+    "accept": [
+     "grpo",
+     "group relative policy optimization"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s03::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s03::c02"
+  ],
+  "answerable": true,
+  "notes": "V3 chunk says it builds on V2 architecture; V2 chunk gives corpus size.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-005",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 still adopts a latent attention design that was thoroughly validated in an earlier model. In that earlier model, which positional-encoding component had to be handled separately from the compressed keys, and what did the incompatibility prevent?",
+  "reference_answer": "In DeepSeek-V2, rotary embedding is position-sensitive, so a RoPE matrix would sit between the key up-projection and the query projection and block the up-projection from being absorbed, forcing recomputation of all prefix keys. The fix was a decoupled RoPE strategy with extra queries and a shared key that carry the positional information.",
+  "required_facts": [
+   {
+    "fact": "Predecessor is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s03::c01"
+    ]
+   },
+   {
+    "fact": "Decoupled RoPE strategy with a separate shared key",
+    "accept": [
+     "decoupled rope",
+     "decoupled"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s08::c00"
+    ]
+   },
+   {
+    "fact": "Up-projection cannot be absorbed / keys must be recomputed",
+    "accept": [
+     "absorbed",
+     "absorb",
+     "recompute"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s08::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s03::c01",
+   "deepseek_2024_v2::s08::c00"
+  ],
+  "answerable": true,
+  "notes": "V3 intro says MLA validated in V2; V2 chunk explains RoPE incompatibility.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 says its attention and MoE designs were thoroughly validated in an earlier model. For that earlier model, what exactly must be cached per token and layer at inference, counting both the compressed part and the part that carries position?",
+  "reference_answer": "DeepSeek-V2 caches only the compressed KV latent vector plus the decoupled shared key that carries RoPE, so the cache has (d_c + d_h^R) elements per layer per token.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s01::c00"
+    ]
+   },
+   {
+    "fact": "Compressed latent vector is cached",
+    "accept": [
+     "latent vector",
+     "compressed latent"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s07::c00"
+    ]
+   },
+   {
+    "fact": "Decoupled shared key is also cached",
+    "accept": [
+     "decoupled key",
+     "shared key",
+     "rope key"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s08::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s01::c00",
+   "deepseek_2024_v2::s07::c00",
+   "deepseek_2024_v2::s08::c01"
+  ],
+  "answerable": true,
+  "notes": "Needs two V2 chunks plus V3 for identification.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Alongside the main release, the predecessor that DeepSeek-V3 builds on also shipped a small open model for the research community. What were that small model's total and activated parameter counts?",
+  "reference_answer": "DeepSeek-V2 shipped DeepSeek-V2-Lite with 15.7B total parameters and 2.4B activated per token.",
+  "required_facts": [
+   {
+    "fact": "Predecessor is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "15.7B total parameters",
+    "accept": [
+     "15.7b",
+     "15.7 billion"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s03::c04"
+    ]
+   },
+   {
+    "fact": "2.4B activated parameters",
+    "accept": [
+     "2.4b",
+     "2.4 billion"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s03::c04"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s03::c04"
+  ],
+  "answerable": true,
+  "notes": "V3 chunk identifies V2; V2 chunk gives the Lite sizes.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-008",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A residual-connection paper says it overlaps communication within a scheduling scheme from an earlier DeepSeek report. What does that report say makes the scheme beneficial, and what quantity must be kept fixed as the model grows?",
+  "reference_answer": "The schedule is DualPipe. It has fewer pipeline bubbles and hides most communication behind computation; as long as the computation-to-communication ratio stays constant, near-zero all-to-all overhead is maintained when scaling.",
+  "required_facts": [
+   {
+    "fact": "Schedule is DualPipe",
+    "accept": [
+     "dualpipe",
+     "dual pipe"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   },
+   {
+    "fact": "Fewer pipeline bubbles",
+    "accept": [
+     "fewer pipeline bubbles",
+     "fewer bubbles",
+     "pipeline bubbles"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s03::c02"
+    ]
+   },
+   {
+    "fact": "Computation-to-communication ratio stays constant",
+    "accept": [
+     "computation-to-communication ratio",
+     "computation to communication ratio",
+     "compute-to-communication ratio"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s03::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_mhc::s03::c03",
+   "deepseek_2024_v3::s03::c02"
+  ],
+  "answerable": true,
+  "notes": "mHC chunk mentions DualPipe only in passing; V3 chunk gives its benefit and the constant-ratio condition.",
+  "bridge": "DualPipe",
+  "bridge_aliases": [
+   "dualpipe schedule"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-009",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The paper on inference-efficient architecture scaling laws names a second-generation open-weight Google family among the models that inspired its variants. In that family's successor, which logit-control mechanism was swapped out, and what replaced it?",
+  "reference_answer": "The family is Gemma 2. Its successor, Gemma 3, replaced Gemma 2's soft-capping with QK-norm.",
+  "required_facts": [
+   {
+    "fact": "Family is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "Soft-capping was replaced",
+    "accept": [
+     "soft-capping",
+     "soft capping",
+     "softcapping"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Replaced by QK-norm",
+    "accept": [
+     "qk-norm",
+     "qk norm"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "notes": "Bian chunk names the Gemma-2 family; Gemma 3 chunk gives the change.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma 2",
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-010",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The paper on inference-efficient architecture scaling laws names a second-generation open-weight Google family among the models that inspired its variants. How does that family's successor arrange normalization around each sub-layer, and which normalization type does it use?",
+  "reference_answer": "The family is Gemma 2. Gemma 3 applies both post-norm and pre-norm around sub-layers, using RMSNorm.",
+  "required_facts": [
+   {
+    "fact": "Family is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "Both post-norm and pre-norm",
+    "accept": [
+     "post-norm",
+     "post norm"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "RMSNorm",
+    "accept": [
+     "rmsnorm",
+     "rms norm"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "notes": "Bian identifies the family; Gemma 3 intro gives pattern and span.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma 2",
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-011",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The paper on inference-efficient architecture scaling laws names a second-generation open-weight Google family among the models that inspired its variants. How were all the models of that family's successor pre-trained, in terms of what supervised them?",
+  "reference_answer": "The family is Gemma 2. Gemma 3 raised the RoPE base frequency on global self-attention layers from 10k to 1M, keeping local layers at 10k.",
+  "required_facts": [
+   {
+    "fact": "Family is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "Raised from 10k to 1M",
+    "accept": [
+     "1m",
+     "1 million",
+     "1,000,000"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "notes": "Bian identifies the family; Gemma 3 gives the base frequency change.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma 2",
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-012",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The paper on inference-efficient architecture scaling laws names a second-generation open-weight Google family among the models that inspired its variants. What teacher-based training technique was applied to every model of that family's successor during pre-training?",
+  "reference_answer": "The family is Gemma 2. All Gemma 3 models are trained with knowledge distillation.",
+  "required_facts": [
+   {
+    "fact": "Family is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "Knowledge distillation",
+    "accept": [
+     "knowledge distillation",
+     "distillation"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s02::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "gemma_2025_gemma3::s02::c01"
+  ],
+  "answerable": true,
+  "notes": "Bian identifies the family; Gemma 3 states distillation in pre-training.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma 2",
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-013",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Another technical report says its recipe resembles that of the previous generation, sized comparably. Name that predecessor, and the two models whose configs a scaling-law paper tweaked to build its variants.",
+  "reference_answer": "The previous generation is Gemma 2. The scaling-law paper modified the configurations of LLaMA-3.2 and Qwen3 dense models.",
+  "required_facts": [
+   {
+    "fact": "Previous generation is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s02::c01"
+    ]
+   },
+   {
+    "fact": "Qwen3 configurations",
+    "accept": [
+     "qwen3",
+     "qwen 3"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "LLaMA-3.2 configurations",
+    "accept": [
+     "llama-3.2",
+     "llama 3.2",
+     "llama3.2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gemma_2025_gemma3::s02::c01",
+   "bian_2025_arch_scaling::s06::c00"
+  ],
+  "answerable": true,
+  "notes": "Gemma 3 chunk points to Gemma 2; Bian chunk lists the variant sources.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma 2",
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-014",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 says its designs were thoroughly validated in an earlier model. By what multiple did that earlier model improve token-generation speed over its dense 67B predecessor?",
+  "reference_answer": "The earlier model is DeepSeek-V2, which boosts maximum generation throughput to 5.76 times that of DeepSeek 67B.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2",
+     "deepseekv2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s01::c00"
+    ]
+   },
+   {
+    "fact": "5.76 times throughput",
+    "accept": [
+     "5.76",
+     "5.76x",
+     "5.76 times"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s01::c00",
+   "deepseek_2024_v2::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "V3 abstract identifies V2; V2 abstract gives the factor.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-015",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 built its auxiliary-loss-free strategy on an earlier DeepSeek model. In that model, which tensor is down-projected only to save training-time memory, and what is saved?",
+  "reference_answer": "The earlier model is DeepSeek-V2. It also compresses the queries, which reduces activation memory during training even though it does not reduce the KV cache.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2",
+     "deepseekv2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "Queries are compressed",
+    "accept": [
+     "queries",
+     "query"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s07::c00"
+    ]
+   },
+   {
+    "fact": "Reduces activation memory in training",
+    "accept": [
+     "activation memory",
+     "training memory"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s07::c00"
+  ],
+  "answerable": true,
+  "notes": "V3 chunk names V2 as validation ground; V2 chunk explains query compression.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-016",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 built its auxiliary-loss-free strategy on an earlier DeepSeek model. At inference, what algebraic trick lets that model skip building full-size K and V?",
+  "reference_answer": "The earlier model is DeepSeek-V2. The key up-projection matrix can be absorbed into the query projection and the value up-projection into the output projection, so only the compressed latent needs caching and keys and values need not be computed.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2",
+     "deepseekv2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "Up-projection matrices are absorbed",
+    "accept": [
+     "absorbed",
+     "absorb"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s07::c00"
+  ],
+  "answerable": true,
+  "notes": "V2 chunk gives the absorption argument.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-017",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 builds on an earlier DeepSeek model. Compared with its dense 67B predecessor, by what percentages did that earlier model cut training cost and cache size?",
+  "reference_answer": "The earlier model is DeepSeek-V2, which saves 42.5% of training costs and reduces the KV cache by 93.3%.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2",
+     "deepseekv2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "42.5% training cost saving",
+    "accept": [
+     "42.5%",
+     "42.5 percent"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s01::c00"
+    ]
+   },
+   {
+    "fact": "93.3% cache reduction",
+    "accept": [
+     "93.3%",
+     "93.3 percent"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "V2 abstract gives both percentages.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-018",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3's post-training distills reasoning from one specific long chain-of-thought model series. A Google open-model report lists that series; what rating does it show for it?",
+  "reference_answer": "The series is DeepSeek-R1. In Gemma 3's table it has an Elo of 1363 and is listed as a mixture-of-experts model (671B total / 37B active).",
+  "required_facts": [
+   {
+    "fact": "Series is DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s06::c00"
+    ]
+   },
+   {
+    "fact": "Elo 1363",
+    "accept": [
+     "1363",
+     "1363 elo"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   },
+   {
+    "fact": "Mixture-of-experts type",
+    "accept": [
+     "moe",
+     "mixture-of-experts",
+     "mixture of experts"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s06::c00",
+   "gemma_2025_gemma3::s10::c00"
+  ],
+  "answerable": true,
+  "notes": "V3 chunk names R1 as the distillation source; Gemma 3 table gives its Elo and type.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek r1",
+   "r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-019",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A residual-connection paper says it overlaps communication within a scheduling scheme from an earlier DeepSeek report. In large-scale training, what additional time overhead did that paper report for an expansion rate of 4?",
+  "reference_answer": "The scheme is DualPipe. The residual-connection paper (mHC) reports only a 6.7% additional time overhead at expansion rate 4.",
+  "required_facts": [
+   {
+    "fact": "Scheme is DualPipe",
+    "accept": [
+     "dualpipe",
+     "dual pipe"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   },
+   {
+    "fact": "6.7% additional time",
+    "accept": [
+     "6.7%",
+     "6.7 percent"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c04"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_mhc::s03::c03",
+   "deepseek_2025_mhc::s03::c04",
+   "deepseek_2024_v3::s03::c02"
+  ],
+  "answerable": true,
+  "notes": "Needs mHC (two chunks) and V3 DualPipe chunk to identify the schedule; this variant asks for the overhead number.",
+  "bridge": "DualPipe",
+  "bridge_aliases": [
+   "dual pipe"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-020",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The Gemma 3 report compares the Elo of its flagship model with that of the earlier generation of the family. The scaling-law paper on inference-efficient architectures cites that earlier generation as a template. What Elo does the earlier generation have?",
+  "reference_answer": "The earlier generation is Gemma 2, with an Elo of 1220 according to the Gemma 3 report.",
+  "required_facts": [
+   {
+    "fact": "Earlier generation is Gemma 2",
+    "accept": [
+     "gemma 2",
+     "gemma-2",
+     "gemma2"
+    ],
+    "chunk_ids": [
+     "bian_2025_arch_scaling::s06::c00"
+    ]
+   },
+   {
+    "fact": "Elo 1220",
+    "accept": [
+     "1220",
+     "1220 elo"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "bian_2025_arch_scaling::s06::c00",
+   "gemma_2025_gemma3::s10::c01"
+  ],
+  "answerable": true,
+  "notes": "Bian names Gemma-2; Gemma 3 chunk gives its Elo.",
+  "bridge": "Gemma 2",
+  "bridge_aliases": [
+   "gemma-2",
+   "gemma2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainF-022",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V3 was built on an earlier DeepSeek model. What length-controlled win rate did that model's RL chat variant reach on AlpacaEval 2.0?",
+  "reference_answer": "The earlier model is DeepSeek-V2; its Chat (RL) variant reached a 38.9 length-controlled win rate on AlpacaEval 2.0.",
+  "required_facts": [
+   {
+    "fact": "Earlier model is DeepSeek-V2",
+    "accept": [
+     "deepseek-v2",
+     "deepseek v2",
+     "deepseekv2"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s04::c00"
+    ]
+   },
+   {
+    "fact": "38.9 win rate",
+    "accept": [
+     "38.9",
+     "38.9%"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s03::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2024_v3::s04::c00",
+   "deepseek_2024_v2::s03::c03"
+  ],
+  "answerable": true,
+  "notes": "V2 chunk gives the AlpacaEval number.",
+  "bridge": "DeepSeek-V2",
+  "bridge_aliases": [
+   "deepseek v2",
+   "deepseekv2",
+   "deepseek-v2"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper uses a particular engine as its example for generating rollouts. When that engine's authors profiled older systems, what range of utilization did they find?",
+  "reference_answer": "vLLM's profiling showed only about 20.4% to 38.2% of KV cache memory stored actual token states in existing systems.",
+  "required_facts": [
+   {
+    "fact": "identifies the serving engine as vLLM",
+    "accept": [
+     "vllm",
+     "vllm engine"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00",
+     "kwon_2023_pagedattention::s02::c03"
+    ]
+   },
+   {
+    "fact": "lower bound 20.4%",
+    "accept": [
+     "20.4%",
+     "20.4 percent",
+     "20.4"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s02::c03"
+    ]
+   },
+   {
+    "fact": "upper bound 38.2%",
+    "accept": [
+     "38.2%",
+     "38.2 percent",
+     "38.2"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s01::c00",
+   "kwon_2023_pagedattention::s02::c03"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl: vLLM named as inference engine; P2 kwon utilisation range.",
+  "bridge": "vLLM",
+  "bridge_aliases": [
+   "vllm"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper uses a particular engine as its example for generating rollouts. Its authors say older systems lose capacity in which three ways?",
+  "reference_answer": "Reserved slots for future tokens, internal fragmentation from over-provisioning to the maximum length, and external fragmentation from the memory allocator.",
+  "required_facts": [
+   {
+    "fact": "identifies the serving engine as vLLM",
+    "accept": [
+     "vllm",
+     "vllm engine"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00",
+     "kwon_2023_pagedattention::s08::c00"
+    ]
+   },
+   {
+    "fact": "reserved slots",
+    "accept": [
+     "reserved",
+     "reserveds"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s08::c00"
+    ]
+   },
+   {
+    "fact": "internal fragmentation",
+    "accept": [
+     "internal fragmentation",
+     "internal fragmentations"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s08::c00"
+    ]
+   },
+   {
+    "fact": "external fragmentation",
+    "accept": [
+     "external fragmentation",
+     "external fragmentations"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s08::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s01::c00",
+   "kwon_2023_pagedattention::s08::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl names vLLM; P2 kwon three waste types.",
+  "bridge": "vLLM",
+  "bridge_aliases": [
+   "vllm"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper uses a particular engine as its example for generating rollouts. Its debut claimed what multiple of improvement over which two older systems?",
+  "reference_answer": "vLLM improved throughput by roughly 2-4x over FasterTransformer and Orca at the same latency.",
+  "required_facts": [
+   {
+    "fact": "identifies the serving engine as vLLM",
+    "accept": [
+     "vllm",
+     "vllm engine"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s01::c00"
+    ]
+   },
+   {
+    "fact": "2-4x throughput gain",
+    "accept": [
+     "2-4x",
+     "2-4",
+     "2 to 4",
+     "2x to 4x",
+     "2 4x"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s01::c00"
+    ]
+   },
+   {
+    "fact": "FasterTransformer baseline",
+    "accept": [
+     "fastertransformer",
+     "fastertransformers"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s01::c00"
+    ]
+   },
+   {
+    "fact": "Orca baseline",
+    "accept": [
+     "orca",
+     "orcas"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s03::c00",
+   "kwon_2023_pagedattention::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl; P2 kwon abstract numbers.",
+  "bridge": "vLLM",
+  "bridge_aliases": [
+   "vllm"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper uses a particular engine as its example for generating rollouts. In that engine's own background section, which arithmetic operation makes each decoding step inefficient?",
+  "reference_answer": "In vLLM's description, the autoregressive phase uses matrix-vector multiplication for each new token, which underutilizes GPU compute and is memory-bound.",
+  "required_facts": [
+   {
+    "fact": "identifies the serving engine as vLLM",
+    "accept": [
+     "vllm",
+     "vllm engine"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s05::c01"
+    ]
+   },
+   {
+    "fact": "matrix-vector multiplication",
+    "accept": [
+     "matrix-vector",
+     "matrix vector"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s05::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s03::c00",
+   "kwon_2023_pagedattention::s05::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl; P2 kwon s05 c01.",
+  "bridge": "vLLM",
+  "bridge_aliases": [
+   "vllm"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper uses a particular engine as its example for generating rollouts. Its authors point out two unusual properties of the state kept per sequence. What are they?",
+  "reference_answer": "In vLLM's analysis, the KV cache grows and shrinks dynamically as tokens are generated, and its lifetime and length are not known in advance.",
+  "required_facts": [
+   {
+    "fact": "identifies the serving engine as vLLM",
+    "accept": [
+     "vllm",
+     "vllm engine"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00",
+     "kwon_2023_pagedattention::s02::c02"
+    ]
+   },
+   {
+    "fact": "grows and shrinks dynamically",
+    "accept": [
+     "grows and shrinks",
+     "grow and shrink",
+     "dynamically"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s02::c02"
+    ]
+   },
+   {
+    "fact": "length unknown a priori",
+    "accept": [
+     "not known",
+     "unknown",
+     "a priori"
+    ],
+    "chunk_ids": [
+     "kwon_2023_pagedattention::s02::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s01::c00",
+   "kwon_2023_pagedattention::s02::c02"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl; P2 kwon.",
+  "bridge": "vLLM",
+  "bridge_aliases": [
+   "vllm"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-009",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A speculative-decoding paper motivates itself with models that deliberate at length, and it speeds up a distilled 8B variant of an open one. For that model's predecessor, how large was the group of sampled answers?",
+  "reference_answer": "The model is DeepSeek-R1; its RL-only precursor R1-Zero sampled 16 outputs per question.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "deepseek_2025_r1::s04::c01"
+    ]
+   },
+   {
+    "fact": "16 outputs per question",
+    "accept": [
+     "16 outputs",
+     "16 responses",
+     "16 samples",
+     "group of 16",
+     "sample 16",
+     "16"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "deepseek_2025_r1::s04::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3 mentions R1; P2 R1 s04c01 16 outputs.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-010",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A decoding-acceleration paper cites an open reasoning model as costly because of lengthy deliberation. What two categories of programmatic scoring signals trained that model's predecessor?",
+  "reference_answer": "DeepSeek-R1-Zero used rule-based accuracy rewards and format rewards.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "deepseek_2025_r1::s06::c00"
+    ]
+   },
+   {
+    "fact": "accuracy reward",
+    "accept": [
+     "accuracy reward",
+     "accuracy rewards"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c00"
+    ]
+   },
+   {
+    "fact": "format reward",
+    "accept": [
+     "format reward",
+     "format rewards"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "deepseek_2025_r1::s06::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 R1 rewards.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-011",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A paper on accelerating decoding gives a distilled 8B version of an open reasoning model as a test target. For the RL stage of that model's predecessor, its creators chose not to use learned scorers for reasoning problems. What was their stated worry?",
+  "reference_answer": "DeepSeek-R1 avoided outcome and process neural reward models because they are susceptible to reward hacking in large-scale RL, and retraining them costs compute and complicates the pipeline.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c01"
+    ]
+   },
+   {
+    "fact": "reward hacking",
+    "accept": [
+     "reward hacking",
+     "reward hackings"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c01",
+   "deepseek_2025_r1::s06::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3 s02c01 figure shows R1 LLaMA 8B; P2 R1.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-013",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A decoding acceleration paper names a closed reasoning model next to an open one. An open RL recipe paper on Qwen2.5-32B says the open one's Qwen-32B variant scored how many points on a 2024 invitational exam?",
+  "reference_answer": "The open model's R1-Zero-Qwen-32B variant scored 47 points on AIME 2024, versus 50 for DAPO.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "yu_2025_dapo::s02::c01"
+    ]
+   },
+   {
+    "fact": "47 points",
+    "accept": [
+     "47 points",
+     "47"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s02::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "yu_2025_dapo::s02::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 dapo s02c01.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1",
+   "deepseek-r1-zero-qwen-32b"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-015",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "An off-policy RL paper says GRPO powers the post-training of one landmark reasoning model. What downside for users do inference-acceleration authors cite for reasoning models of that kind, beyond compute cost?",
+  "reference_answer": "DeepSeek-R1-style models require lengthy reasoning, so the response time is long and hurts user satisfaction.",
+  "required_facts": [
+   {
+    "fact": "identifies DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00",
+     "li_2025_eagle3::s02::c00"
+    ]
+   },
+   {
+    "fact": "long response time hurts user satisfaction",
+    "accept": [
+     "user satisfaction",
+     "satisfaction"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s01::c00",
+   "li_2025_eagle3::s02::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl; P2 eagle3 s02c00.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-016",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A speculative-sampling paper speeds up a distilled version of a known open reasoning model. For its predecessor, at which iteration did the cap on response size increase, and to what size?",
+  "reference_answer": "DeepSeek-R1-Zero raised the maximum length from 32,768 to 65,536 tokens at about step 8.2k.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   },
+   {
+    "fact": "65,536 tokens",
+    "accept": [
+     "65,536",
+     "65536",
+     "65k"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   },
+   {
+    "fact": "step 8.2k",
+    "accept": [
+     "8.2k",
+     "8,200",
+     "8.2"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c01",
+   "deepseek_2025_r1::s04::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 R1.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-017",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A paper accelerating decoding names an open model that deliberates at length as costly. What flaws in its predecessor's outputs led its creators to a staged recipe?",
+  "reference_answer": "DeepSeek-R1-Zero had poor readability and language mixing (English and Chinese mixed in one chain of thought).",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "deepseek_2025_r1::s02::c02"
+    ]
+   },
+   {
+    "fact": "language mixing",
+    "accept": [
+     "language mixing",
+     "mixing english and chinese",
+     "mixes english and chinese",
+     "mix english and chinese"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s02::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "deepseek_2025_r1::s02::c02"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 R1.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-018",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A speculative-sampling paper evaluates a distilled 8B version of a known open reasoning model. How often did its predecessor swap in a new baseline policy?",
+  "reference_answer": "DeepSeek-R1-Zero replaced the reference model with the latest policy every 400 steps.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   },
+   {
+    "fact": "every 400 steps",
+    "accept": [
+     "400 steps",
+     "every 400",
+     "400"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c01",
+   "deepseek_2025_r1::s04::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 R1.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-019",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A decoding-acceleration paper evaluates a distilled version of an open reasoning model. During its RL-only precursor's training, which common reflective word became suddenly much more frequent at an 'aha moment'?",
+  "reference_answer": "DeepSeek-R1-Zero showed a sudden increase in the word 'wait' during reflections.",
+  "required_facts": [
+   {
+    "fact": "identifies the model as DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "deepseek r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c02"
+    ]
+   },
+   {
+    "fact": "the word wait",
+    "accept": [
+     "wait",
+     "waits"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c01",
+   "deepseek_2025_r1::s07::c02"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 R1.",
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "deepseek-r1",
+   "deepseek r1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-020",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A language-model-program system lists a prompting pattern that draws many independent solutions and takes the consensus. Applied to a model trained with RL alone, this pattern pushed its score on a 2024 invitational math exam to what percentage?",
+  "reference_answer": "Self-consistency decoding raised DeepSeek-R1-Zero's AIME 2024 accuracy to 86.7%.",
+  "required_facts": [
+   {
+    "fact": "identifies self-consistency",
+    "accept": [
+     "self-consistency",
+     "self consistency"
+    ],
+    "chunk_ids": [
+     "zheng_2023_sglang::s02::c00",
+     "deepseek_2025_r1::s07::c00"
+    ]
+   },
+   {
+    "fact": "86.7%",
+    "accept": [
+     "86.7%",
+     "86.7"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "zheng_2023_sglang::s02::c00",
+   "deepseek_2025_r1::s07::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 sglang; P2 R1.",
+  "bridge": "self-consistency",
+  "bridge_aliases": [
+   "self consistency"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-021",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A consensus-of-many-samples technique raised a pure-RL reasoner from 77.9% on a 2024 invitational exam to a higher value. Which data structure does one language-model-program runtime use to serve such repeated sampling cheaply?",
+  "reference_answer": "Self-consistency; SGLang's RadixAttention keeps a radix tree of KV cache so repeated samples reuse the shared prefix.",
+  "required_facts": [
+   {
+    "fact": "identifies self-consistency",
+    "accept": [
+     "self-consistency",
+     "self consistency"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s07::c00",
+     "zheng_2023_sglang::s04::c04"
+    ]
+   },
+   {
+    "fact": "radix tree",
+    "accept": [
+     "radix tree",
+     "radixattention"
+    ],
+    "chunk_ids": [
+     "zheng_2023_sglang::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_r1::s07::c00",
+   "zheng_2023_sglang::s04::c04",
+   "zheng_2023_sglang::s04::c01"
+  ],
+  "answerable": true,
+  "notes": "P1 R1; P2 sglang.",
+  "bridge": "self-consistency",
+  "bridge_aliases": [
+   "self consistency"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-022",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "One RL post-training paper cites a particular library's model implementation as an example trainer. In a compression paper's headline claim, what average multiple did it report over that library's baseline?",
+  "reference_answer": "AWQ's TinyChat reported an average 3.2-3.3x speedup over the Hugging Face FP16 implementation.",
+  "required_facts": [
+   {
+    "fact": "identifies Hugging Face",
+    "accept": [
+     "huggingface",
+     "hugging face"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00",
+     "lin_2023_awq::s02::c03"
+    ]
+   },
+   {
+    "fact": "3.2-3.3x",
+    "accept": [
+     "3.2-3.3",
+     "3.2",
+     "3.3x"
+    ],
+    "chunk_ids": [
+     "lin_2023_awq::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "oapl_2026_offpolicy_rlvr::s01::c00",
+   "lin_2023_awq::s02::c03"
+  ],
+  "answerable": true,
+  "notes": "P1 oapl; P2 awq.",
+  "bridge": "HuggingFace",
+  "bridge_aliases": [
+   "Hugging Face"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-023",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A compression paper reports speed gains against one library's baseline. In RL training, a model from that library can serve as which component, and what discrepancy can result?",
+  "reference_answer": "A HuggingFace model serves as the trainer, and its log-probabilities can differ from the inference engine's even with identical weights.",
+  "required_facts": [
+   {
+    "fact": "identifies Hugging Face",
+    "accept": [
+     "huggingface",
+     "hugging face"
+    ],
+    "chunk_ids": [
+     "lin_2023_awq::s02::c03",
+     "oapl_2026_offpolicy_rlvr::s01::c00"
+    ]
+   },
+   {
+    "fact": "role as trainer",
+    "accept": [
+     "trainer",
+     "trainers"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00"
+    ]
+   },
+   {
+    "fact": "different log-probabilities",
+    "accept": [
+     "log-probabilities",
+     "log probabilities",
+     "log probs"
+    ],
+    "chunk_ids": [
+     "oapl_2026_offpolicy_rlvr::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "lin_2023_awq::s02::c03",
+   "oapl_2026_offpolicy_rlvr::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 awq; P2 oapl.",
+  "bridge": "HuggingFace",
+  "bridge_aliases": [
+   "Hugging Face"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-024",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A decoding acceleration paper opens by noting a trend where models spend more compute while answering. A large-scale RL recipe paper says the central technique behind that trend elicits which two behaviors?",
+  "reference_answer": "In DAPO, large-scale RL elicits self-verification and iterative refinement.",
+  "required_facts": [
+   {
+    "fact": "identifies test-time scaling",
+    "accept": [
+     "test-time scaling",
+     "test time scaling"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "yu_2025_dapo::s02::c00"
+    ]
+   },
+   {
+    "fact": "self-verification",
+    "accept": [
+     "self-verification",
+     "self verification"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s02::c00"
+    ]
+   },
+   {
+    "fact": "iterative refinement",
+    "accept": [
+     "iterative refinement",
+     "iterative refinements"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "yu_2025_dapo::s02::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 dapo.",
+  "bridge": "test-time scaling",
+  "bridge_aliases": [
+   "test time scaling"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainG-025",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A decoding acceleration paper names a closed reasoning model next to an open one. According to an open RL recipe paper, where are the closed model's technical details concealed?",
+  "reference_answer": "OpenAI's o1 details are hidden in its blog (post), per DAPO.",
+  "required_facts": [
+   {
+    "fact": "identifies o1",
+    "accept": [
+     "o1",
+     "openai o1",
+     "chatgpt o1"
+    ],
+    "chunk_ids": [
+     "li_2025_eagle3::s02::c00",
+     "yu_2025_dapo::s01::c00"
+    ]
+   },
+   {
+    "fact": "blog",
+    "accept": [
+     "blog",
+     "blogs"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "li_2025_eagle3::s02::c00",
+   "yu_2025_dapo::s01::c00"
+  ],
+  "answerable": true,
+  "notes": "P1 eagle3; P2 dapo.",
+  "bridge": "o1",
+  "bridge_aliases": [
+   "OpenAI o1",
+   "ChatGPT o1"
+  ],
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-001",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Llama-3-8B scores 82.1 on the first of the five Open LLM Leaderboard tasks that ProLong uses to check short-context ability. Which training trick did a 2022 paper use to win back accuracy lost on that same task?",
+  "reference_answer": "The benchmark is HellaSwag. InstructGPT reduces the regression (an alignment tax) by mixing PPO updates with log-likelihood updates on the pretraining distribution (PPO-ptx).",
+  "required_facts": [
+   {
+    "fact": "Bridge is HellaSwag",
+    "accept": [
+     "hellaswag",
+     "hella swag"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s08::c00",
+     "ouyang_2022_instructgpt::s02::c04"
+    ]
+   },
+   {
+    "fact": "Fix is PPO-ptx: mixing in pretraining-distribution updates",
+    "accept": [
+     "ppo-ptx",
+     "pretraining mix",
+     "pretraining distribution",
+     "ptx"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c05"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s08::c00",
+   "ouyang_2022_instructgpt::s02::c04",
+   "ouyang_2022_instructgpt::s02::c05"
+  ],
+  "answerable": true,
+  "bridge": "HellaSwag",
+  "bridge_aliases": [
+   "Hellaswag"
+  ],
+  "notes": "P1 lists HellaSwag first in the short-context suite with 82.1; P2 InstructGPT names regression on HellaSwag and the PPO-ptx fix.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's short-context check includes a grade-school math task where Llama-3-8B scores 44.7. A 2026 DeepSeek paper reports a gain on that same task. By how many points?",
+  "reference_answer": "The benchmark is GSM8K. The Engram 27B model improves by 2.2 points over the MoE-27B baseline.",
+  "required_facts": [
+   {
+    "fact": "Bridge is GSM8K",
+    "accept": [
+     "gsm8k",
+     "gsm-8k"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s08::c00",
+     "deepseek_2026_engram::s02::c03"
+    ]
+   },
+   {
+    "fact": "Gain of 2.2 points",
+    "accept": [
+     "2.2",
+     "2.2 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s08::c00",
+   "deepseek_2026_engram::s02::c03"
+  ],
+  "answerable": true,
+  "bridge": "GSM8K",
+  "bridge_aliases": [
+   "gsm8k"
+  ],
+  "notes": "P1 ProLong Table 2 lists GSM8K 44.7; P2 Engram intro gives GSM8K +2.2.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's short-context check has a task where Llama-3-8B scores 59.4. What gain on it does a 2026 DeepSeek abstract report?",
+  "reference_answer": "The benchmark is ARC-Challenge (ARC-c); the memory model gains 3.7 points.",
+  "required_facts": [
+   {
+    "fact": "Bridge is ARC-Challenge",
+    "accept": [
+     "arc-challenge",
+     "arc-c",
+     "arc challenge"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s08::c00",
+     "deepseek_2026_engram::s01::c00"
+    ]
+   },
+   {
+    "fact": "Gain of 3.7 points",
+    "accept": [
+     "3.7",
+     "3.7 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s08::c00",
+   "deepseek_2026_engram::s01::c00"
+  ],
+  "answerable": true,
+  "bridge": "ARC-Challenge",
+  "bridge_aliases": [
+   "ARC-c",
+   "ARC-Challenge"
+  ],
+  "notes": "P1 ProLong table row ARC-c 59.4; P2 Engram abstract ARC-Challenge +3.7.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "On the benchmark where ProLong's table shows Llama-3-8B at 66.5, what does DeepSeek's late-2024 flagship report?",
+  "reference_answer": "The benchmark is MMLU; the model (DeepSeek-V3) reports 88.5 on it.",
+  "required_facts": [
+   {
+    "fact": "Bridge is MMLU",
+    "accept": [
+     "mmlu",
+     "massive multitask"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s08::c00",
+     "deepseek_2024_v3::s07::c00"
+    ]
+   },
+   {
+    "fact": "88.5",
+    "accept": [
+     "88.5",
+     "88.5%"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v3::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s08::c00",
+   "deepseek_2024_v3::s07::c00"
+  ],
+  "answerable": true,
+  "bridge": "MMLU",
+  "bridge_aliases": [
+   "mmlu",
+   "massive multitask"
+  ],
+  "notes": "P1 ProLong Table 2; P2 V3 knowledge evaluation 88.5 on MMLU.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-005",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Besides NIAH, ProLong names another synthetic long-context benchmark. What improved score does a 2026 DeepSeek paper report on its sub-task that traces chained assignments?",
+  "reference_answer": "The benchmark is RULER. Engram reaches 89.0 on Variable Tracking versus 77.0 for the baseline.",
+  "required_facts": [
+   {
+    "fact": "Bridge is RULER",
+    "accept": [
+     "ruler",
+     "ruler benchmark"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s05::c00",
+     "deepseek_2026_engram::s02::c03"
+    ]
+   },
+   {
+    "fact": "89.0",
+    "accept": [
+     "89.0",
+     "89"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   },
+   {
+    "fact": "77.0",
+    "accept": [
+     "77.0",
+     "77"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s05::c00",
+   "deepseek_2026_engram::s02::c03"
+  ],
+  "answerable": true,
+  "bridge": "RULER",
+  "bridge_aliases": [
+   "ruler",
+   "ruler benchmark"
+  ],
+  "notes": "P1 ProLong s05 names RULER; P2 Engram intro variable tracking.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "YaRN's intro says the original Transformer used one kind of absolute scheme for token order, later superseded by trainable tables. Back in 2017, what did the authors report when they swapped it for those trainable tables, and what benefit did they hope to get from keeping it?",
+  "reference_answer": "The scheme is sinusoidal encoding. It gave nearly identical results to learned positional embeddings, and was chosen because it may extrapolate to sequence lengths longer than those seen in training.",
+  "required_facts": [
+   {
+    "fact": "Bridge is sinusoidal encoding",
+    "accept": [
+     "sinusoidal",
+     "sine and cosine"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s01::c00",
+     "vaswani_2017_transformer::s14::c00"
+    ]
+   },
+   {
+    "fact": "Nearly identical to learned",
+    "accept": [
+     "nearly identical",
+     "almost identical",
+     "same results"
+    ],
+    "chunk_ids": [
+     "vaswani_2017_transformer::s14::c00"
+    ]
+   },
+   {
+    "fact": "Extrapolate to longer sequences",
+    "accept": [
+     "extrapolate",
+     "longer than"
+    ],
+    "chunk_ids": [
+     "vaswani_2017_transformer::s14::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s01::c00",
+   "vaswani_2017_transformer::s14::c00"
+  ],
+  "answerable": true,
+  "bridge": "sinusoidal",
+  "bridge_aliases": [
+   "sinusoidal position encoding"
+  ],
+  "notes": "P1 YaRN intro; P2 Vaswani 3.5.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "YaRN's intro cites a 2018 relative encoding scheme. What reasoning did that scheme rely on to cap the offsets it handles?",
+  "reference_answer": "The Shaw et al. scheme adds trainable relative position embeddings to keys and values and clips the relative distance, on the hypothesis that precise relative position information is not useful beyond a certain distance.",
+  "required_facts": [
+   {
+    "fact": "Bridge is Shaw et al.",
+    "accept": [
+     "shaw",
+     "shaw et al"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s01::c00",
+     "su_2021_rope::s05::c00"
+    ]
+   },
+   {
+    "fact": "Distance is clipped",
+    "accept": [
+     "clip",
+     "clipped",
+     "clipping"
+    ],
+    "chunk_ids": [
+     "su_2021_rope::s05::c00"
+    ]
+   },
+   {
+    "fact": "Precise position not useful beyond some distance",
+    "accept": [
+     "beyond a certain distance",
+     "not useful"
+    ],
+    "chunk_ids": [
+     "su_2021_rope::s05::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s01::c00",
+   "su_2021_rope::s05::c00"
+  ],
+  "answerable": true,
+  "bridge": "Shaw et al.",
+  "bridge_aliases": [
+   "shaw",
+   "shaw et al"
+  ],
+  "notes": "P1 YaRN cites Shaw 2018; P2 RoFormer 2.3.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-008",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "YaRN's footnote says Code Llama's NTK-aware scaling goes by another name. What is it, and which part of Gemma 3's stack gets a comparable treatment?",
+  "reference_answer": "YaRN calls it adjusted base frequency (ABF). Gemma 3 raises the base frequency from 10k to 1M only on the global self-attention layers and keeps 10k on the local layers.",
+  "required_facts": [
+   {
+    "fact": "Bridge is adjusted base frequency (ABF)",
+    "accept": [
+     "adjusted base frequency",
+     "abf",
+     "base frequency"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s07::c00",
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Applied on global layers",
+    "accept": [
+     "global",
+     "global layers"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Local layers keep 10k",
+    "accept": [
+     "10k",
+     "10,000",
+     "10000"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s07::c00",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "bridge": "base frequency",
+  "bridge_aliases": [
+   "adjusted base frequency",
+   "ABF"
+  ],
+  "notes": "P1 YaRN footnote ABF; P2 Gemma 3 long context.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-009",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In YaRN's intro, RoPE is applied to LLaMA, GPT-NeoX and a third family. How does that third family's attention layer organize its heads?",
+  "reference_answer": "The family is PaLM. The GQA paper says PaLM already uses multi-query attention.",
+  "required_facts": [
+   {
+    "fact": "Bridge is PaLM",
+    "accept": [
+     "palm",
+     "palm family"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s01::c01",
+     "ainslie_2023_gqa::s02::c00"
+    ]
+   },
+   {
+    "fact": "Uses multi-query attention",
+    "accept": [
+     "multi-query",
+     "multiquery",
+     "mqa"
+    ],
+    "chunk_ids": [
+     "ainslie_2023_gqa::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s01::c01",
+   "ainslie_2023_gqa::s02::c00"
+  ],
+  "answerable": true,
+  "bridge": "PaLM",
+  "bridge_aliases": [
+   "palm",
+   "palm family"
+  ],
+  "notes": "P1 YaRN s01c01; P2 GQA intro.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-010",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong cites a 2022 paper when explaining the stage that turns a base LM into a chat model, and evaluates all ablations after it. Which stages come after it in that paper?",
+  "reference_answer": "The stage is supervised fine-tuning (SFT). In InstructGPT it is followed by reward model training and RL with PPO against that reward model.",
+  "required_facts": [
+   {
+    "fact": "Bridge is SFT",
+    "accept": [
+     "sft",
+     "supervised fine-tuning"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s07::c00",
+     "ouyang_2022_instructgpt::s02::c03"
+    ]
+   },
+   {
+    "fact": "Reward model training",
+    "accept": [
+     "reward model",
+     "rm"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c03"
+    ]
+   },
+   {
+    "fact": "RL with PPO",
+    "accept": [
+     "ppo",
+     "proximal policy"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s07::c00",
+   "ouyang_2022_instructgpt::s02::c03"
+  ],
+  "answerable": true,
+  "bridge": "SFT",
+  "bridge_aliases": [
+   "supervised fine-tuning"
+  ],
+  "notes": "P1 ProLong s07c00 defines SFT; P2 InstructGPT Fig 2.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-011",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong finds that a short-prompt step using UltraChat already gives strong long-context results. How many conversations were gathered for that step by DeepSeek's 236B model?",
+  "reference_answer": "The stage is SFT. DeepSeek-V2 collected 1.5M conversational sessions for it.",
+  "required_facts": [
+   {
+    "fact": "Bridge is SFT",
+    "accept": [
+     "sft",
+     "supervised fine-tuning"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s03::c00",
+     "deepseek_2024_v2::s03::c02"
+    ]
+   },
+   {
+    "fact": "1.5M sessions",
+    "accept": [
+     "1.5m",
+     "1.5 million",
+     "1.5m sessions"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s03::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s03::c00",
+   "deepseek_2024_v2::s03::c02"
+  ],
+  "answerable": true,
+  "bridge": "SFT",
+  "bridge_aliases": [
+   "supervised fine-tuning"
+  ],
+  "notes": "P1 ProLong takeaways; P2 V2 intro.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-012",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's SlimPajama table credits one source with 15.3B long tokens, behind books. What was that source's role in the 2020 OpenAI study of loss versus model size?",
+  "reference_answer": "The source is Common Crawl. The scaling-laws paper trained on WebText2 and used Common Crawl only as one of several other text distributions for testing generalization.",
+  "required_facts": [
+   {
+    "fact": "Bridge is Common Crawl",
+    "accept": [
+     "common crawl",
+     "commoncrawl"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s10::c00",
+     "kaplan_2020_scaling::s10::c00"
+    ]
+   },
+   {
+    "fact": "Used as a test distribution",
+    "accept": [
+     "test",
+     "evaluat"
+    ],
+    "chunk_ids": [
+     "kaplan_2020_scaling::s10::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s10::c00",
+   "kaplan_2020_scaling::s10::c00"
+  ],
+  "answerable": true,
+  "bridge": "Common Crawl",
+  "bridge_aliases": [
+   "CommonCrawl"
+  ],
+  "notes": "P1 ProLong s10 SP/CC; P2 Kaplan datasets.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-013",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's long-token table has a scientific-preprint row at 5.2B. Which score does the 8-group variant get there?",
+  "reference_answer": "The source is arXiv. GQA-8-XXL gets 45.4 ROUGE-1 on arXiv summarization.",
+  "required_facts": [
+   {
+    "fact": "Bridge is arXiv",
+    "accept": [
+     "arxiv",
+     "arxiv dataset"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s10::c00",
+     "ainslie_2023_gqa::s05::c00"
+    ]
+   },
+   {
+    "fact": "45.4",
+    "accept": [
+     "45.4",
+     "45.4 rouge"
+    ],
+    "chunk_ids": [
+     "ainslie_2023_gqa::s05::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s10::c00",
+   "ainslie_2023_gqa::s05::c00"
+  ],
+  "answerable": true,
+  "bridge": "arXiv",
+  "bridge_aliases": [
+   "arxiv"
+  ],
+  "notes": "P1 ProLong Table 3 SP/Arxiv; P2 GQA table row GQA-8-XXL arXiv 45.4.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-014",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "YaRN says one open 7B model already shipped with an inference-time NTK trick. What AIME score is reported starting from a larger sibling of that family?",
+  "reference_answer": "The family is Qwen. DAPO reaches 50 points on AIME 2024 from Qwen2.5-32B.",
+  "required_facts": [
+   {
+    "fact": "Bridge is Qwen",
+    "accept": [
+     "qwen",
+     "qwen2.5",
+     "qwen 7b"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s01::c01",
+     "yu_2025_dapo::s01::c00"
+    ]
+   },
+   {
+    "fact": "50 points",
+    "accept": [
+     "50",
+     "50 points"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s01::c01",
+   "yu_2025_dapo::s01::c00"
+  ],
+  "answerable": true,
+  "bridge": "Qwen",
+  "bridge_aliases": [
+   "Qwen2.5",
+   "Qwen 7B"
+  ],
+  "notes": "P1 YaRN intro Qwen 7B; P2 DAPO abstract 50 on Qwen2.5-32B.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-015",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Which DeepSeek model omitted the step ProLong evaluates after, and what reason was given?",
+  "reference_answer": "DeepSeek-R1-Zero bypassed SFT before RL, hypothesizing that human-defined reasoning patterns may limit model exploration.",
+  "required_facts": [
+   {
+    "fact": "Bridge is SFT",
+    "accept": [
+     "sft",
+     "supervised fine-tuning"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s07::c00",
+     "deepseek_2025_r1::s02::c01"
+    ]
+   },
+   {
+    "fact": "Model is R1-Zero",
+    "accept": [
+     "r1-zero",
+     "r1 zero"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s02::c01"
+    ]
+   },
+   {
+    "fact": "Human-defined patterns limit exploration",
+    "accept": [
+     "limit model exploration",
+     "limit exploration",
+     "human-defined"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s02::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s07::c00",
+   "deepseek_2025_r1::s02::c01"
+  ],
+  "answerable": true,
+  "bridge": "SFT",
+  "bridge_aliases": [
+   "supervised fine-tuning"
+  ],
+  "notes": "P1 ProLong s07; P2 R1 intro.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-016",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's post-evaluation stage on prompt-answer pairs is the first phase of an RLHF pipeline. In the direct-preference paper's description, how is the reward network initialized from its output?",
+  "reference_answer": "The stage is SFT. The reward model r(x,y) is initialized from the SFT model with a linear layer on top of the final layer that outputs a scalar reward.",
+  "required_facts": [
+   {
+    "fact": "Bridge is SFT",
+    "accept": [
+     "sft",
+     "supervised fine-tuning"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s07::c00",
+     "rafailov_2023_dpo::s04::c01"
+    ]
+   },
+   {
+    "fact": "Linear layer producing a scalar",
+    "accept": [
+     "linear layer",
+     "scalar"
+    ],
+    "chunk_ids": [
+     "rafailov_2023_dpo::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s07::c00",
+   "rafailov_2023_dpo::s04::c01"
+  ],
+  "answerable": true,
+  "bridge": "SFT",
+  "bridge_aliases": [
+   "supervised fine-tuning"
+  ],
+  "notes": "P1 ProLong s07; P2 DPO preliminaries.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-017",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "YaRN ties its fitted temperature to a quantity that rises when windows are stretched. Which DAPO technique addresses its decline?",
+  "reference_answer": "The quantity is entropy. DAPO uses Clip-Higher, decoupling the lower and upper clipping ranges to avoid entropy collapse.",
+  "required_facts": [
+   {
+    "fact": "Bridge is entropy",
+    "accept": [
+     "entropy",
+     "policy entropy"
+    ],
+    "chunk_ids": [
+     "peng_2023_yarn::s08::c01",
+     "yu_2025_dapo::s02::c01"
+    ]
+   },
+   {
+    "fact": "Clip-Higher",
+    "accept": [
+     "clip-higher",
+     "clip higher"
+    ],
+    "chunk_ids": [
+     "yu_2025_dapo::s02::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "peng_2023_yarn::s08::c01",
+   "yu_2025_dapo::s02::c01"
+  ],
+  "answerable": true,
+  "bridge": "entropy",
+  "bridge_aliases": [
+   "entropy"
+  ],
+  "notes": "P1 YaRN s08c01 'increased entropy'; P2 DAPO Clip-Higher.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainH-018",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "ProLong's table gives Llama-3-8B 66.5 on a broad multi-subject task. How many points does a 2026 DeepSeek paper's abstract report for its memory-lookup model on that task?",
+  "reference_answer": "The task is MMLU; the Engram abstract reports +3.4.",
+  "required_facts": [
+   {
+    "fact": "Bridge is MMLU",
+    "accept": [
+     "mmlu",
+     "massive multitask"
+    ],
+    "chunk_ids": [
+     "gao_2024_prolong::s08::c00",
+     "deepseek_2026_engram::s01::c00"
+    ]
+   },
+   {
+    "fact": "+3.4",
+    "accept": [
+     "3.4",
+     "3.4 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s01::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gao_2024_prolong::s08::c00",
+   "deepseek_2026_engram::s01::c00"
+  ],
+  "answerable": true,
+  "bridge": "MMLU",
+  "bridge_aliases": [
+   "mmlu"
+  ],
+  "notes": "P1 ProLong Table 2; P2 Engram abstract MMLU +3.4.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-001",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. What fixed per-query budget did that inherited method use?",
+  "reference_answer": "The method is DeepSeek Sparse Attention (DSA) from DeepSeek-V3.2. In its sparse training stage each query token selects 2048 key-value tokens.",
+  "required_facts": [
+   {
+    "fact": "The method is DeepSeek Sparse Attention",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "2048 tokens selected per query",
+    "accept": [
+     "2048",
+     "2,048"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s04::c02"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "P1 V4 intro names DSA via CSA; P2 DSA sparse-stage hyperparameters.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. Its final phase updated the whole network. How many optimizer steps did that phase last, and what total token count did it consume?",
+  "reference_answer": "DSA's sparse training stage ran for 15000 steps of 480 sequences of 128K tokens, 943.7B tokens in total.",
+  "required_facts": [
+   {
+    "fact": "The method is DSA",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "15000 steps",
+    "accept": [
+     "15000",
+     "15,000"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c02"
+    ]
+   },
+   {
+    "fact": "943.7B tokens",
+    "accept": [
+     "943.7b",
+     "943.7 billion"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s04::c02"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "Numbers only in DSA chunk.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. Which piece of the inherited method still scales quadratically with length even though its overall cost drops to roughly length times budget?",
+  "reference_answer": "DSA reduces core attention from O(L^2) to O(Lk). The lightning indexer still costs O(L^2), but it is far cheaper than MLA.",
+  "required_facts": [
+   {
+    "fact": "The method is DSA",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "Core attention complexity O(Lk)",
+    "accept": [
+     "o(lk)",
+     "lk",
+     "l k",
+     "l*k"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s06::c00"
+    ]
+   },
+   {
+    "fact": "The lightning indexer remains quadratic",
+    "accept": [
+     "lightning indexer",
+     "indexer"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s06::c00"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "Complexity only in DSA inference-cost chunk.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. Which mode of the underlying design was that method built upon?",
+  "reference_answer": "DSA is implemented in the MQA mode of MLA, so each latent key-value vector is shared by all query heads of a token.",
+  "required_facts": [
+   {
+    "fact": "The method is DSA",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "MQA mode of MLA",
+    "accept": [
+     "mqa",
+     "multi-query attention",
+     "multi-query"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s03::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s03::c01"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "Kernel-level instantiation in DSA chunk.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-005",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. Before its final reinforcement learning, that release was trained via distillation from narrow experts. How many fields were they built for?",
+  "reference_answer": "DSA is part of DeepSeek-V3.2, whose post-training built specialists in six domains (math, programming, logical reasoning, agentic tasks, agentic coding, agentic search).",
+  "required_facts": [
+   {
+    "fact": "The method is DSA",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "Six specialized domains",
+    "accept": [
+     "six",
+     "6"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s07::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s07::c01"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "Needs two DSA chunks plus V4 chunk for identity.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In DeepSeek-V4, the hybrid design's CSA branch compresses along the sequence and then hands off to a selection method inherited from an earlier DeepSeek release. What special mode did that release adopt for brief prompts?",
+  "reference_answer": "For short-sequence prefilling it implemented a masked MHA mode that simulates DSA, which is more efficient in short-context conditions.",
+  "required_facts": [
+   {
+    "fact": "The method is DSA",
+    "accept": [
+     "dsa",
+     "deepseek sparse attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c02"
+    ]
+   },
+   {
+    "fact": "A masked MHA mode simulates it",
+    "accept": [
+     "masked mha",
+     "masked mha mode"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s06::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c02",
+   "deepseek_2025_v32_dsa::s06::c00"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek Sparse Attention",
+  "bridge_aliases": [
+   "DSA"
+  ],
+  "notes": "Prefill trick only in DSA chunk.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V4 applies FP4 quantization-aware training to the MoE expert weights and to the QK path of one extra component that decides which context entries get picked. Which nonlinearity does that component use?",
+  "reference_answer": "The lightning indexer uses ReLU.",
+  "required_facts": [
+   {
+    "fact": "The component is the lightning indexer",
+    "accept": [
+     "lightning indexer",
+     "indexer"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c03"
+    ]
+   },
+   {
+    "fact": "ReLU activation",
+    "accept": [
+     "relu",
+     "rectified linear"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c03",
+   "deepseek_2025_v32_dsa::s03::c00"
+  ],
+  "answerable": true,
+  "bridge": "lightning indexer",
+  "bridge_aliases": [
+   "indexer"
+  ],
+  "notes": "P1 V4 mentions indexer QK path; P2 DSA defines it.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-008",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V4 applies FP4 quantization-aware training to the MoE expert weights and to the QK path of one extra component that decides which context entries get picked. How is that component first fitted, and against what target?",
+  "reference_answer": "It is warmed up with dense attention with everything else frozen, using a KL-divergence loss against the main attention distribution (head-summed, L1-normalized).",
+  "required_facts": [
+   {
+    "fact": "The component is the lightning indexer",
+    "accept": [
+     "lightning indexer",
+     "indexer"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c03"
+    ]
+   },
+   {
+    "fact": "KL-divergence loss",
+    "accept": [
+     "kl",
+     "kl-divergence",
+     "kl divergence"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c01"
+    ]
+   },
+   {
+    "fact": "Target is the L1-normalized summed main attention scores",
+    "accept": [
+     "l1-normalized",
+     "l1 normalized",
+     "l1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c03",
+   "deepseek_2025_v32_dsa::s04::c01"
+  ],
+  "answerable": true,
+  "bridge": "lightning indexer",
+  "bridge_aliases": [
+   "indexer"
+  ],
+  "notes": "Warm-up target only in DSA chunk.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-009",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V4-Pro at 1M tokens needs only 27% of the single-token FLOPs of a predecessor. From which checkpoint was that predecessor derived?",
+  "reference_answer": "DeepSeek-V3.2 was continued from the DeepSeek-V3.1-Terminus checkpoint.",
+  "required_facts": [
+   {
+    "fact": "The predecessor is DeepSeek-V3.2",
+    "accept": [
+     "deepseek-v3.2",
+     "v3.2"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c04"
+    ]
+   },
+   {
+    "fact": "Started from V3.1-Terminus",
+    "accept": [
+     "terminus",
+     "v3.1-terminus"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s04::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c04",
+   "deepseek_2025_v32_dsa::s04::c00"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek-V3.2",
+  "bridge_aliases": [
+   "V3.2"
+  ],
+  "notes": "P1 V4 comparison; P2 V3.2 checkpoint.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-010",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Gemma 3's report ranks its 27B chat model on a crowd-sourced voting leaderboard. Which two checkpoints did one DeepSeek report compare on that same venue?",
+  "reference_answer": "The framework is Chatbot Arena. Gemma-3-27B-IT scored 1338 (preliminary) and Gemma 2 scored 1220.",
+  "required_facts": [
+   {
+    "fact": "The framework is Chatbot Arena",
+    "accept": [
+     "chatbot arena",
+     "chatbotarena",
+     "lmsys"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_v32_dsa::s05::c00"
+    ]
+   },
+   {
+    "fact": "Gemma 3 27B IT 1338",
+    "accept": [
+     "1338",
+     "1,338"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c01"
+    ]
+   },
+   {
+    "fact": "Gemma 2 1220",
+    "accept": [
+     "1220",
+     "1,220"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_v32_dsa::s05::c00",
+   "gemma_2025_gemma3::s10::c01"
+  ],
+  "answerable": true,
+  "bridge": "Chatbot Arena",
+  "bridge_aliases": [
+   "ChatbotArena",
+   "LMSYS Chatbot Arena"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-011",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Gemma 3 mixes local-window and global layers. One DeepSeek long-context architecture builds the same local mechanism into each layer, in parallel with two other pathways. What are those two other pathways?",
+  "reference_answer": "NSA's other two paths are token compression and token selection.",
+  "required_facts": [
+   {
+    "fact": "Local mechanism is sliding window",
+    "accept": [
+     "sliding window",
+     "sliding attention"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Compression pathway",
+    "accept": [
+     "compression",
+     "compressed"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c02"
+    ]
+   },
+   {
+    "fact": "Selection pathway",
+    "accept": [
+     "selection",
+     "selected"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "gemma_2025_gemma3::s03::c00",
+   "deepseek_2025_nsa::s02::c02"
+  ],
+  "answerable": true,
+  "bridge": "sliding window attention",
+  "bridge_aliases": [
+   "sliding window",
+   "sliding attention"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-012",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A DeepSeek long-context architecture runs three pathways in parallel, one for local context. In Gemma 3's ablation on the local-to-global layer ratio, what happened to validation perplexity even at 7 local layers per global?",
+  "reference_answer": "The impact on perplexity was minimal, even at 7-to-1.",
+  "required_facts": [
+   {
+    "fact": "Local mechanism is sliding window",
+    "accept": [
+     "sliding window",
+     "sliding attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c02",
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Impact on perplexity was minimal",
+    "accept": [
+     "minimal",
+     "negligible",
+     "small"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s13::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c02",
+   "gemma_2025_gemma3::s03::c00",
+   "gemma_2025_gemma3::s13::c01"
+  ],
+  "answerable": true,
+  "bridge": "sliding window attention",
+  "bridge_aliases": [
+   "sliding window",
+   "sliding attention"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-013",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A DeepSeek long-context architecture runs three pathways in parallel, one for local context. Another lab's open multimodal family limits cache growth with that same local mechanism; in that family, what window span does it use?",
+  "reference_answer": "Gemma 3 uses a 1024-token span for its local layers.",
+  "required_facts": [
+   {
+    "fact": "Local mechanism is sliding window",
+    "accept": [
+     "sliding window",
+     "sliding attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c02",
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "1024-token span",
+    "accept": [
+     "1024",
+     "1,024"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c02",
+   "gemma_2025_gemma3::s03::c00",
+   "gemma_2025_gemma3::s02::c00"
+  ],
+  "answerable": true,
+  "bridge": "sliding window attention",
+  "bridge_aliases": [
+   "sliding window",
+   "sliding attention"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-014",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "A DeepSeek long-context architecture runs three pathways in parallel, one for local context. Another lab's open multimodal family limits cache growth with that same local mechanism. In that family, how large is the rotary-position base for layers that see the full context?",
+  "reference_answer": "Gemma 3 uses an RoPE base frequency of 1M on its global layers.",
+  "required_facts": [
+   {
+    "fact": "Local mechanism is sliding window",
+    "accept": [
+     "sliding window",
+     "sliding attention"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c02",
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Global base 1M",
+    "accept": [
+     "1m",
+     "1 million",
+     "1,000,000"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c02",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "bridge": "sliding window attention",
+  "bridge_aliases": [
+   "sliding window",
+   "sliding attention"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-015",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Engram normalizes the query and key of its gate with RMSNorm, citing prior work. Which Google open model family adopted that same trick, replacing what from its predecessor?",
+  "reference_answer": "Gemma 3 replaced Gemma 2's soft-capping with QK-norm, following Dehghani et al. (2023), the work Engram also cites.",
+  "required_facts": [
+   {
+    "fact": "Cited stabilization work is Dehghani et al.",
+    "accept": [
+     "dehghani",
+     "qk-norm",
+     "qk norm"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s05::c00",
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   },
+   {
+    "fact": "Replaced soft-capping",
+    "accept": [
+     "soft-capping",
+     "soft capping",
+     "softcapping"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_engram::s05::c00",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "bridge": "Dehghani et al. (2023)",
+  "bridge_aliases": [
+   "Dehghani"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-016",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The fused mixed-precision kernels of a residual-connection method were written in a domain-specific language. DeepSeek-V4 also adopts that language; what trade-off does it aim to balance?",
+  "reference_answer": "TileLang; it is used to balance development productivity against runtime efficiency.",
+  "required_facts": [
+   {
+    "fact": "Language is TileLang",
+    "accept": [
+     "tilelang",
+     "tile lang"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   },
+   {
+    "fact": "Balance productivity and runtime efficiency",
+    "accept": [
+     "productivity",
+     "development productivity",
+     "developer productivity"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_mhc::s03::c03",
+   "deepseek_2026_v4::s03::c03"
+  ],
+  "answerable": true,
+  "bridge": "TileLang",
+  "bridge_aliases": [
+   "Tilelang"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-017",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V4 employs a domain-specific language to balance development productivity and runtime efficiency. In the earlier residual-connection paper, which two kernel-level techniques were built with that language?",
+  "reference_answer": "mHC used TileLang for kernel fusion and mixed-precision kernels.",
+  "required_facts": [
+   {
+    "fact": "Language is TileLang",
+    "accept": [
+     "tilelang",
+     "tile lang"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s03::c03"
+    ]
+   },
+   {
+    "fact": "Kernel fusion",
+    "accept": [
+     "kernel fusion",
+     "fused kernel",
+     "kernel fusing"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   },
+   {
+    "fact": "Mixed precision kernels",
+    "accept": [
+     "mixed precision",
+     "mixed-precision"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s03::c03",
+   "deepseek_2025_mhc::s03::c03"
+  ],
+  "answerable": true,
+  "bridge": "TileLang",
+  "bridge_aliases": [
+   "Tilelang"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-018",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Engram's default backbone widens the residual stream into M parallel branches governed by learnable connection weights. The original, unconstrained form of that scheme was criticized for a failure of its composite residual mapping across many layers. What failure, and what results from it?",
+  "reference_answer": "In Hyper-Connections the composite mapping does not preserve the global mean of the features, so signals are amplified or attenuated without bound, destabilizing large-scale training.",
+  "required_facts": [
+   {
+    "fact": "Scheme is Hyper-Connections",
+    "accept": [
+     "hyper-connections",
+     "hc"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s06::c01"
+    ]
+   },
+   {
+    "fact": "Does not preserve identity mapping / global mean",
+    "accept": [
+     "global mean",
+     "identity mapping",
+     "mean"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   },
+   {
+    "fact": "Unbounded amplification or attenuation",
+    "accept": [
+     "amplification",
+     "attenuation",
+     "explosion",
+     "vanishing"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_engram::s06::c01",
+   "deepseek_2025_mhc::s03::c03"
+  ],
+  "answerable": true,
+  "bridge": "Hyper-Connections",
+  "bridge_aliases": [
+   "HC"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-019",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Engram's default backbone widens the residual stream into M parallel branches governed by learnable connection weights. Beyond signal behaviour, what other practical cost did the original scheme's design leave unresolved?",
+  "reference_answer": "The memory-access cost of the widened residual stream, which hurts hardware efficiency even though FLOPs are unchanged.",
+  "required_facts": [
+   {
+    "fact": "Scheme is Hyper-Connections",
+    "accept": [
+     "hyper-connections",
+     "hc"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s06::c01"
+    ]
+   },
+   {
+    "fact": "Memory access cost of the widened stream",
+    "accept": [
+     "memory access",
+     "memory-access"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s03::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_engram::s06::c01",
+   "deepseek_2025_mhc::s03::c03"
+  ],
+  "answerable": true,
+  "bridge": "Hyper-Connections",
+  "bridge_aliases": [
+   "HC"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-020",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Engram's default backbone widens the residual stream into M parallel branches governed by learnable connection weights. In an ablation of that scheme's three learnable mappings, what absolute loss gap does enabling only the residual-mixing mapping give, and what with all three?",
+  "reference_answer": "Residual mapping alone gives -0.022; all three mappings give -0.027.",
+  "required_facts": [
+   {
+    "fact": "Scheme is Hyper-Connections",
+    "accept": [
+     "hyper-connections",
+     "hc"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s06::c01"
+    ]
+   },
+   {
+    "fact": "Residual mapping alone gap",
+    "accept": [
+     "0.022",
+     "-0.022",
+     "minus 0.022"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s07::c02"
+    ]
+   },
+   {
+    "fact": "All three mappings gap",
+    "accept": [
+     "0.027",
+     "-0.027",
+     "minus 0.027"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s07::c02"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_engram::s06::c01",
+   "deepseek_2025_mhc::s07::c02"
+  ],
+  "answerable": true,
+  "bridge": "Hyper-Connections",
+  "bridge_aliases": [
+   "HC"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-021",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek-V4's residual upgrade is framed against a naive baseline. Per the earlier DeepSeek paper on it, how is each coefficient set of that baseline built from two sources?",
+  "reference_answer": "Each mapping combines a dynamic, input-dependent part and a static, global part.",
+  "required_facts": [
+   {
+    "fact": "Baseline is Hyper-Connections",
+    "accept": [
+     "hyper-connections",
+     "hc"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_v4::s07::c00"
+    ]
+   },
+   {
+    "fact": "Dynamic and static coefficients",
+    "accept": [
+     "dynamic",
+     "input-dependent",
+     "input dependent"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s07::c00"
+    ]
+   },
+   {
+    "fact": "Static",
+    "accept": [
+     "static",
+     "global coefficients",
+     "global part"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_mhc::s07::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2026_v4::s07::c00",
+   "deepseek_2025_mhc::s07::c00"
+  ],
+  "answerable": true,
+  "bridge": "Hyper-Connections",
+  "bridge_aliases": [
+   "HC"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainI-022",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "DeepSeek's native sparse attention paper cites one DeepSeek reasoning model in its introduction. How does Google's Gemma 3 report score it?",
+  "reference_answer": "DeepSeek-R1 is listed at 1363 Elo with 671B total and 37B activated parameters.",
+  "required_facts": [
+   {
+    "fact": "Model is DeepSeek-R1",
+    "accept": [
+     "deepseek-r1",
+     "r1"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s02::c00"
+    ]
+   },
+   {
+    "fact": "Elo 1363",
+    "accept": [
+     "1363",
+     "1,363"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   },
+   {
+    "fact": "37B activated",
+    "accept": [
+     "37b",
+     "37 billion",
+     "37b activated"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s10::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "deepseek_2025_nsa::s02::c00",
+   "gemma_2025_gemma3::s10::c00"
+  ],
+  "answerable": true,
+  "bridge": "DeepSeek-R1",
+  "bridge_aliases": [
+   "R1"
+  ],
+  "notes": "Bridge identified in first chunk; asked fact only in last chunk, different paper.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-001",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "The original Transformer paper uses an attention design with several parallel, reduced-dimension projections in its base configuration. How many of them does it use, and which serving constraint does a 2024 DeepSeek MoE paper blame on that same design's cached keys and values for long batches?",
+  "reference_answer": "The base Transformer uses h = 8 parallel attention heads (d_k = d_v = 64). DeepSeek-V2 says standard MHA must cache 2 n_h d_h l elements per token, and this heavy cache limits the maximum batch size and sequence length.",
+  "required_facts": [
+   {
+    "fact": "Base model uses eight parallel heads",
+    "accept": [
+     "eight heads",
+     "8 heads",
+     "8 parallel",
+     "eight parallel",
+     "eight"
+    ],
+    "chunk_ids": [
+     "vaswani_2017_transformer::s10::c00"
+    ]
+   },
+   {
+    "fact": "Cache limits batch size and sequence length",
+    "accept": [
+     "batch size",
+     "maximum batch size"
+    ],
+    "chunk_ids": [
+     "deepseek_2024_v2::s06::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "vaswani_2017_transformer::s10::c00",
+   "deepseek_2024_v2::s06::c01"
+  ],
+  "answerable": true,
+  "bridge": "Multi-Head Attention",
+  "bridge_aliases": [
+   "MHA",
+   "multi-head attention"
+  ],
+  "notes": "Vaswani chunk gives h=8 heads; V2 chunk gives the cache bottleneck of standard MHA. Neither has both.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-002",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Chinchilla's second estimation approach fixes a set of training-compute budgets and varies model size to read the loss minimum from each curve. What is that approach called, and by how many points did DeepSeek's 27B conditional-memory model beat its compute-matched MoE baseline on BBH?",
+  "reference_answer": "It is the IsoFLOP profiles approach. Engram-27B was compared to an iso-parameter, iso-FLOPs MoE-27B baseline and gained +5.0 on BBH.",
+  "required_facts": [
+   {
+    "fact": "Approach is IsoFLOP profiles",
+    "accept": [
+     "isoflop",
+     "isoflops",
+     "iso-flop"
+    ],
+    "chunk_ids": [
+     "hoffmann_2022_chinchilla::s05::c00"
+    ]
+   },
+   {
+    "fact": "BBH gain +5.0",
+    "accept": [
+     "5.0",
+     "5 points"
+    ],
+    "chunk_ids": [
+     "deepseek_2026_engram::s02::c03"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "hoffmann_2022_chinchilla::s05::c00",
+   "deepseek_2026_engram::s02::c03"
+  ],
+  "answerable": true,
+  "bridge": "IsoFLOP",
+  "bridge_aliases": [
+   "isoflops",
+   "iso-flops",
+   "IsoFLOP profiles"
+  ],
+  "notes": "Chinchilla names the approach; Engram chunk states the isoFLOPs baseline and the BBH gain.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-003",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Xiong et al. show that one layer-norm placement, with normalization between residual blocks, collapses to about 8 BLEU without learning-rate warm-up. Which placement is that, and what extra normalization step did a 2025 Google open-weight family introduce alongside it?",
+  "reference_answer": "The placement is Post-LN (post-norm). Gemma 3 uses post-norm together with pre-norm RMSNorm and replaces Gemma 2's soft-capping with QK-norm.",
+  "required_facts": [
+   {
+    "fact": "Placement is Post-LN",
+    "accept": [
+     "post-ln",
+     "post-norm",
+     "post norm",
+     "postln"
+    ],
+    "chunk_ids": [
+     "xiong_2020_preln::s04::c03"
+    ]
+   },
+   {
+    "fact": "Replaced soft-capping with QK-norm",
+    "accept": [
+     "qk-norm",
+     "qk norm"
+    ],
+    "chunk_ids": [
+     "gemma_2025_gemma3::s03::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "xiong_2020_preln::s04::c03",
+   "gemma_2025_gemma3::s03::c00"
+  ],
+  "answerable": true,
+  "bridge": "Post-LN",
+  "bridge_aliases": [
+   "post-norm",
+   "post norm"
+  ],
+  "notes": "Xiong chunk gives warm-up dependence of Post-LN; Gemma chunk gives its use plus QK-norm.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-004",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "InstructGPT's first step fine-tunes GPT-3 on labeler demonstrations. What is that stage called, roughly how many training prompts did its dataset contain, and why did DeepSeek skip the equivalent stage before RL for R1-Zero?",
+  "reference_answer": "The stage is supervised fine-tuning (SFT). InstructGPT's SFT dataset had about 13k prompts. DeepSeek skipped it because human-defined reasoning patterns may limit model exploration.",
+  "required_facts": [
+   {
+    "fact": "Stage is SFT",
+    "accept": [
+     "sft",
+     "supervised fine-tuning",
+     "supervised fine tuning"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s05::c01"
+    ]
+   },
+   {
+    "fact": "About 13k prompts",
+    "accept": [
+     "13k",
+     "13,000"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s05::c01"
+    ]
+   },
+   {
+    "fact": "Skipped because human reasoning patterns limit exploration",
+    "accept": [
+     "limit exploration",
+     "limit model exploration",
+     "restrict exploration",
+     "limit exploration too"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s02::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "ouyang_2022_instructgpt::s05::c01",
+   "deepseek_2025_r1::s02::c01"
+  ],
+  "answerable": true,
+  "bridge": "SFT",
+  "bridge_aliases": [
+   "supervised fine-tuning"
+  ],
+  "notes": "InstructGPT chunk gives SFT dataset size; R1 chunk gives the reason for bypassing SFT.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-005",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "Dauphin's gated linear unit multiplies two linear projections, one of which first passes through a squashing nonlinearity. Which nonlinearity is that, and which two of the three branches does a 2025 DeepSeek long-context design merge with scores from that same function, apart from key/value selection?",
+  "reference_answer": "The GLU gate uses a sigmoid. NSA computes gate scores with an MLP and sigmoid to combine compression, selection and sliding-window branches.",
+  "required_facts": [
+   {
+    "fact": "Gate uses sigmoid",
+    "accept": [
+     "sigmoid",
+     "sigmoid function",
+     "logistic sigmoid"
+    ],
+    "chunk_ids": [
+     "shazeer_2020_glu::s03::c00"
+    ]
+   },
+   {
+    "fact": "Branches include compression",
+    "accept": [
+     "compression",
+     "compressed",
+     "compress"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s09::c00"
+    ]
+   },
+   {
+    "fact": "Branches include sliding window",
+    "accept": [
+     "sliding window",
+     "sliding windows",
+     "window"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_nsa::s09::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "shazeer_2020_glu::s03::c00",
+   "deepseek_2025_nsa::s09::c00"
+  ],
+  "answerable": true,
+  "bridge": "sigmoid",
+  "bridge_aliases": [
+   "sigmoid gate"
+  ],
+  "notes": "GLU chunk defines the sigmoid gate; NSA chunk uses sigmoid gate scores over three branches.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-006",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "In the original Transformer, each sub-layer's output is wrapped as LayerNorm(x + Sublayer(x)). What is the skip pathway in that formula called, and what did a 2026 Moonshot paper propose in its place?",
+  "reference_answer": "It is the residual connection. Attention Residuals replaces the fixed unit-weight accumulation of layer outputs with softmax attention over preceding layer outputs.",
+  "required_facts": [
+   {
+    "fact": "Skip pathway is the residual connection",
+    "accept": [
+     "residual connection",
+     "residual connections",
+     "residual"
+    ],
+    "chunk_ids": [
+     "vaswani_2017_transformer::s06::c00"
+    ]
+   },
+   {
+    "fact": "Replaced by softmax attention over preceding layer outputs",
+    "accept": [
+     "softmax attention",
+     "attention over preceding",
+     "depth-wise attention",
+     "attention over depth"
+    ],
+    "chunk_ids": [
+     "kimi_2026_attnres::s02::c00"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "vaswani_2017_transformer::s06::c00",
+   "kimi_2026_attnres::s02::c00"
+  ],
+  "answerable": true,
+  "bridge": "residual connection",
+  "bridge_aliases": [
+   "residual connections",
+   "residual"
+  ],
+  "notes": "Vaswani chunk shows LayerNorm(x+Sublayer(x)); AttnRes abstract describes replacing fixed accumulation.",
+  "hop_quality": "strong"
+ },
+ {
+  "id": "chainJ-007",
+  "bucket": "A",
+  "shape": "strong_chain",
+  "question": "InstructGPT trains a separate learned model on labeler rankings of outputs. What is it called, roughly how many training prompts did its dataset have, and why did DeepSeek-R1 refuse to use that kind of learned model for reasoning tasks?",
+  "reference_answer": "It is a reward model (RM). InstructGPT's RM dataset has about 33k training prompts. DeepSeek-R1 avoids neural reward models for reasoning because they are susceptible to reward hacking in large-scale RL, and retraining them is costly.",
+  "required_facts": [
+   {
+    "fact": "Learned model is a reward model",
+    "accept": [
+     "reward model",
+     "reward models",
+     "rm"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s05::c01"
+    ]
+   },
+   {
+    "fact": "About 33k prompts",
+    "accept": [
+     "33k",
+     "33,000"
+    ],
+    "chunk_ids": [
+     "ouyang_2022_instructgpt::s05::c01"
+    ]
+   },
+   {
+    "fact": "Susceptible to reward hacking",
+    "accept": [
+     "reward hacking",
+     "reward hack",
+     "hacking"
+    ],
+    "chunk_ids": [
+     "deepseek_2025_r1::s06::c01"
+    ]
+   }
+  ],
+  "gold_chunk_ids": [
+   "ouyang_2022_instructgpt::s05::c01",
+   "deepseek_2025_r1::s06::c01"
+  ],
+  "answerable": true,
+  "bridge": "reward model",
+  "bridge_aliases": [
+   "RM",
+   "neural reward models"
+  ],
+  "notes": "InstructGPT chunk gives RM dataset size; R1 chunk gives reason for abstaining from neural reward models.",
+  "hop_quality": "strong"
+ }
+]

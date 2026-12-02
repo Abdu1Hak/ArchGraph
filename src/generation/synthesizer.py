@@ -58,6 +58,17 @@ Rules:
 
 _SENT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 INSUFFICIENT_TEXT = "The retrieved context does not contain enough evidence to answer this question."
+
+# Opt-in alternative (benchmark_v2.py --answer-prompt v2 swaps it in for every system). Differences from v1:
+# answer each part of a multi-part question separately, connect an entity named in one passage to its description
+# in another, and decline only when no passage bears on ANY part (otherwise name the missing part).
+GENERATION_SYSTEM_PROMPT_V2 = GENERATION_SYSTEM_PROMPT.replace(
+    "3. Only if nothing in the context is relevant to the topic of the question at all, reply:",
+    "3. If the question has several parts, answer EACH part separately and cite the passage(s) that support it. "
+    "When one passage names an entity and another passage describes it, connect them explicitly. If a part is not "
+    "supported by any passage, say which part is missing and still answer the parts that are supported. Only if no "
+    "passage bears on ANY part of the question, reply:",
+)
 _ABSTAIN_RE = re.compile(r"(does not contain enough evidence|no (relevant )?evidence|not (enough|sufficient) (evidence|information)|"
                          r"cannot (be )?answer|not (mentioned|covered) in the (context|corpus))", re.I)
 

@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import glob
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 recs = {}
-for f in glob.glob(str(ROOT / "data" / "benchmark" / "v2" / "audit" / "rec_k*.jsonl")):
+AUDIT_DIR = sys.argv[1] if len(sys.argv) > 1 else "audit"
+for f in glob.glob(str(ROOT / "data" / "benchmark" / "v2" / AUDIT_DIR / "rec_k*.jsonl")):
     for l in Path(f).read_text(encoding="utf-8").splitlines():
         if l.strip():
             r = json.loads(l)

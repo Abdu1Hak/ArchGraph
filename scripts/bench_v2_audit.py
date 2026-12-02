@@ -46,7 +46,11 @@ def chunks_of(paths) -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--key-index", type=int, required=True)
+    ap.add_argument("--queue", choices=["devtest", "chain"], default="devtest")
     args = ap.parse_args()
+    global OUT
+    if args.queue == "chain":
+        OUT = V2 / "audit_chain"
     settings.reload()
     set_governor(None)
     excluded = set(json.loads((V2 / "excluded.json").read_text(encoding="utf-8-sig")))
@@ -54,6 +58,9 @@ def main() -> int:
     test = [q for q in json.loads((V2 / "test_set.json").read_text(encoding="utf-8"))["questions"]
             if q["bucket"] == "A" and q["id"] not in excluded]
     queue = dev + test                      # dev first
+    if args.queue == "chain":
+        queue = json.loads((V2 / "chain_set.json").read_text(encoding="utf-8"))["questions"]
+        dev, test = [], queue
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "claims").mkdir(exist_ok=True)
     done = set()

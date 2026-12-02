@@ -54,6 +54,16 @@ def main() -> int:
     ap.add_argument("--tag", default="r1")
     ap.add_argument("--bucket", choices=["A", "B", "C"], help="Only questions of this bucket (repetition 2 uses A)")
     ap.add_argument("--systems", nargs="*", default=list(DEFAULT_SYSTEMS))
+    ap.add_argument("--set", default="test_set.json", help="question file under data/benchmark/v2 (test_set.json, dev_set.json, ...)")
+    # Improved retrieval configuration (all off/default = the configuration that produced run r1)
+    ap.add_argument("--unified", action="store_true", help="ArchGraph: score graph + vector candidates together")
+    ap.add_argument("--raw-question", action="store_true", help="ArchGraph: vector lane searches the raw question")
+    ap.add_argument("--rerank-depth", type=int, default=8, help="reranker max candidates (shared by Hybrid and ArchGraph)")
+    ap.add_argument("--rerank-chars", type=int, default=480, help="characters per passage seen by the reranker")
+    ap.add_argument("--candidate-k", type=int, default=None, help="first-stage RRF depth (Hybrid default 15)")
+    ap.add_argument("--vector-k", type=int, default=3)
+    ap.add_argument("--graph-k", type=int, default=3)
+    ap.add_argument("--answer-prompt", choices=["v1", "v2"], default="v1", help="v2 = answer each part separately (all systems)")
     args = ap.parse_args()
 
     # Faithfulness judging is not part of the v2 report; skip it to save time.
@@ -63,7 +73,7 @@ def main() -> int:
     key = keys[args.key_index]
     settings.reload()
     set_governor(None)
-    questions = json.loads(TEST_SET.read_text(encoding="utf-8"))["questions"]
+    questions = json.loads((TEST_SET.parent / args.set).read_text(encoding="utf-8"))["questions"]
     if args.bucket:
         questions = [q for q in questions if q["bucket"] == args.bucket]
     mine = questions[args.key_index::args.of]
@@ -79,18 +89,26 @@ def main() -> int:
         if obj is not None and hasattr(obj, "_client"):
             obj._client = client
 
-    reranker = bl.GeminiApiReranker(client=client)
+    reranker = bl.GeminiApiReranker(client=client, max_candidates=args.rerank_depth, max_passage_chars=args.rerank_chars)
+    shared_rr = getattr(svc.corpus.vectors, "default_reranker", None)
+    if shared_rr is not None:
+        shared_rr.max_candidates, shared_rr.max_passage_chars = args.rerank_depth, args.rerank_chars
+    svc.engine.unified_rerank, svc.engine.vector_use_question = args.unified, args.raw_question
+    svc.engine.vector_candidate_k = args.candidate_k
+    if args.answer_prompt == "v2":
+        from src.generation import synthesizer as _syn
+        _syn.GENERATION_SYSTEM_PROMPT = _syn.GENERATION_SYSTEM_PROMPT_V2   # read at call time by every system
     adapters = {
         "S1_HYBRID": bl.LiveHybridVectorBaseline(svc.corpus.vectors, svc.synthesizer.generator, reranker=reranker,
-                                                 top_k=6, candidate_k=15),
+                                                 top_k=6, candidate_k=args.candidate_k or 15),
         "S2_HIPPORAG2": bl.HippoRAG2Baseline(svc.corpus.graph, svc.corpus.vectors, svc.synthesizer.generator,
                                              top_k=6, client=client),
-        "S4_ARCHGRAPH": bl.ArchGraphLiveAdapter(svc, graph_top_k=3, vector_top_k=3),
+        "S4_ARCHGRAPH": bl.ArchGraphLiveAdapter(svc, graph_top_k=args.graph_k, vector_top_k=args.vector_k),
     }
     out = OUT_DIR / f"{args.tag}_k{args.key_index}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {
-        "benchmark": "benchmark_v2", "tag": args.tag, "key_index": args.key_index, "of": args.of,
+        "benchmark": "benchmark_v2", "tag": args.tag, "config": {k: v for k, v in vars(args).items() if k not in ("key_index", "of")}, "key_index": args.key_index, "of": args.of,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "model_config": {"router": settings.router_model, "generator": settings.generation_model,
                          "embedding": settings.embedding_model},
@@ -123,8 +141,13 @@ def main() -> int:
                 usage["rate_limit_wait_s"] = round(max(float(usage.get("rate_limit_wait_s", 0.0) or 0.0),
                                                        max(0.0, gov.total_wait_s - w0)), 3)
                 rec = bl._evaluate_one(lq, res, ans, usage, wall, svc.corpus.vectors)
+                _ctx = ans.context
                 rec.update({"bucket": q["bucket"], "shape": q["shape"], "hop_quality": q.get("hop_quality", "n/a"),
-                            "gold_chunk_ids": q["gold_chunk_ids"]})
+                            "gold_chunk_ids": q["gold_chunk_ids"],
+                            # `context_chunk_ids` also lists chunks that only graph FACTS cite (their text is not in the
+                            # prompt). These two fields separate what the generator can actually read.
+                            "passage_chunk_ids": [p.chunk.chunk_id for p in (_ctx.passages if _ctx else [])],
+                            "fact_chunk_ids": sorted({c for f in (_ctx.facts if _ctx else []) for c in f.chunk_ids})})
                 recs.append(rec)
                 blk["per_question"] = recs
                 payload["updated_at"] = datetime.now(timezone.utc).isoformat()

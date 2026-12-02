@@ -45,6 +45,9 @@ def main() -> int:
     ap.add_argument("--vector-k", type=int, default=3)
     ap.add_argument("--graph-k", type=int, default=3)
     ap.add_argument("--selector", action="store_true", help="final passages chosen by the coverage selector (graph paths as hints for ArchGraph)")
+    ap.add_argument("--path-pool", action="store_true", help="add all chunks cited by the top-3 graph paths to the final pool")
+    ap.add_argument("--bridge", action="store_true", help="second retrieval pass driven by the bridge resolver (1 extra LLM call)")
+    ap.add_argument("--bridge-slots", type=int, default=2)
     ap.add_argument("--raw-question", action="store_true", help="vector lane searches the raw question, not the router rewrite")
     ap.add_argument("--hybrid", action="store_true", help="trace the Hybrid RAG baseline instead (top 6, uses --candidate-k)")
     args = ap.parse_args()
@@ -66,6 +69,13 @@ def main() -> int:
     svc.engine.unified_rerank = args.unified
     svc.engine.vector_candidate_k = args.candidate_k
     svc.engine.vector_use_question = args.raw_question
+    svc.engine.path_pool = args.path_pool
+    resolver = None
+    if args.bridge:
+        from src.retrieval.bridge_resolver import BridgeResolver
+        resolver = BridgeResolver(client=client)
+        if not args.hybrid:
+            svc.engine.bridge_resolver, svc.engine.bridge_slots = resolver, args.bridge_slots
     selector = None
     if args.selector:
         from src.retrieval.evidence_selector import CoverageSelector
@@ -88,7 +98,20 @@ def main() -> int:
                     else:
                         hits = svc.corpus.vectors.search_hybrid_reranked(q["question"], top_k=6, candidate_k=args.candidate_k or 15, reranker=rr)
                         ids = [h.chunk_id for h in hits]
-                    fh.write(json.dumps({"qid": q["id"], "gold_chunk_ids": q["gold_chunk_ids"], "final_context": ids, "pipeline_trace": {}}) + "\n")
+                    btrace = {}
+                    if resolver is not None:   # Hybrid RAG + the identical bridge step, no graph entity hints
+                        qs, bt = resolver.resolve(q["question"], [h2.context_prefixed_text for h2 in hits[:6]], [])
+                        btrace = {"bridge_resolver": bt}
+                        if qs:
+                            keep = ids[: 6 - args.bridge_slots]
+                            lists = [[c.chunk_id for c in svc.corpus.vectors.search_hybrid_rrf(qq, top_k=8) if c.chunk_id not in keep] for qq in qs]
+                            extra = []
+                            for rk in range(8):
+                                for lst in lists:
+                                    if rk < len(lst) and lst[rk] not in extra and len(extra) < args.bridge_slots:
+                                        extra.append(lst[rk])
+                            ids = keep + extra
+                    fh.write(json.dumps({"qid": q["id"], "gold_chunk_ids": q["gold_chunk_ids"], "final_context": ids, "pipeline_trace": btrace}) + "\n")
                     fh.flush()
                     print(f"[{n}/{len(qs)}] {q[chr(105)+chr(100)]} hybrid gold {len(set(q[chr(103)+chr(111)+chr(108)+chr(100)+chr(95)+chr(99)+chr(104)+chr(117)+chr(110)+chr(107)+chr(95)+chr(105)+chr(100)+chr(115)]) & set(ids))}", flush=True)
                     continue
