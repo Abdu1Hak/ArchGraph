@@ -910,7 +910,22 @@ class GraphVectorEngine:
         enable_diverse_path_selection: bool = False,
         ppr_retriever: Optional[PersonalizedPageRankRetriever] = None,
         gap_refiner: Optional[EvidenceGapRefiner] = None,
+        unified_rerank: bool = False,
+        graph_pool_k: int = 8,
+        final_k: int = 6,
+        vector_candidate_k: Optional[int] = None,
+        vector_use_question: bool = False,
     ) -> None:
+        # unified_rerank: graph-lane candidates (graph_pool_k) and vector-lane candidates are scored together by
+        # the vector store's reranker in ONE call and the best `final_k` kept. Without it, graph chunks are
+        # ranked by a local lexical scorer and their scores are max-normalised to 1.0, so they always outrank
+        # vector chunks in the merge regardless of relevance.
+        # vector_candidate_k: first-stage (RRF) depth fed to the vector lane's reranker.
+        self.unified_rerank = unified_rerank
+        self.graph_pool_k = graph_pool_k
+        self.final_k = final_k
+        self.vector_candidate_k = vector_candidate_k
+        self.vector_use_question = vector_use_question  # search with the user question, not the router rewrite
         self.router = router
         self.reranker = reranker or TokenInteractionReranker()
         self.catalog = catalog or CypherTemplateCatalog(reranker=self.reranker)
@@ -1526,19 +1541,25 @@ class GraphVectorEngine:
             return res
 
         # Run vector channel first so its top chunks provide semantic Endpoint B seeds for graph bridging.
-        vec_query = d.vector_subquery or question
+        vec_query = question if self.vector_use_question else (d.vector_subquery or question)
         t_vp1 = time.perf_counter()
         stage_holder: Dict[str, Any] = {}
+        if self.unified_rerank:
+            graph_top_k = max(graph_top_k, self.graph_pool_k)
+        depth_kw: Dict[str, Any] = (
+            {"candidate_k": max(int(self.vector_candidate_k), vector_top_k)} if self.vector_candidate_k else {}
+        )
         try:
             res.vector_chunks = self.router.vectors.search_hybrid_reranked(
                 vec_query,
                 top_k=vector_top_k,
                 filters=d.metadata_filters or None,
                 stage_trace=stage_holder,
+                **depth_kw,
             )
         except TypeError:
             res.vector_chunks = self.router.vectors.search_hybrid_reranked(
-                vec_query, top_k=vector_top_k, filters=d.metadata_filters or None
+                vec_query, top_k=vector_top_k, filters=d.metadata_filters or None, **depth_kw
             )
         res.vector_stage_trace = stage_holder.get("trace")
         vp1_ms = (time.perf_counter() - t_vp1) * 1000
@@ -1779,6 +1800,7 @@ class GraphVectorEngine:
                 })
             eg_trace["latency_ms"] = round((time.perf_counter() - t_eg0) * 1000, 3)
 
+        unified_trace = self._unified_rerank_merge(question, res) if self.unified_rerank else None
         vec_ids = {c.chunk_id for c in res.vector_chunks}
         graph_ids = {c.chunk_id for c in res.supporting_chunks}
         res.pipeline_trace = {
@@ -1801,4 +1823,39 @@ class GraphVectorEngine:
                 "final_count": len(vec_ids | graph_ids),
             },
         }
+        if unified_trace is not None:
+            res.pipeline_trace["unified_rerank"] = unified_trace
         return res
+
+    def _unified_rerank_merge(self, question: str, res: RetrievalResult) -> Optional[Dict[str, Any]]:
+        """Score graph and vector candidates together (one reranker call), keep the best `final_k`.
+
+        Both lanes then carry scores on the same [0, 1] scale, so the merge in `assemble_context` ranks them
+        by relevance instead of by which lane produced them.
+        """
+        reranker = getattr(self.router.vectors, "default_reranker", None)
+        if reranker is None or not res.supporting_chunks:
+            return None
+        t0 = time.perf_counter()
+        in_v = {c.chunk_id for c in res.vector_chunks}
+        in_g = {c.chunk_id for c in res.supporting_chunks}
+        pool: Dict[str, RetrievedChunk] = {}
+        for c in list(res.vector_chunks) + list(res.supporting_chunks):
+            pool.setdefault(c.chunk_id, c)
+        ids = list(pool)
+        cap = getattr(reranker, "max_candidates", None)
+        if cap is not None and len(ids) > int(cap):
+            ids = ids[: int(cap)]
+        scores = reranker.score(question, [pool[i].context_prefixed_text for i in ids])
+        top = sorted(zip(ids, scores), key=lambda t: -t[1])[: self.final_k]
+        res.vector_chunks = [replace(pool[i], score=float(s), rank=r) for r, (i, s) in enumerate(top, 1) if i in in_v]
+        res.supporting_chunks = [replace(pool[i], score=float(s), rank=r) for r, (i, s) in enumerate(top, 1) if i in in_g]
+        kept = {i for i, _ in top}
+        return {
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
+            "pool": len(ids),
+            "kept": len(kept),
+            "graph_kept": len(kept & in_g),
+            "vector_kept": len(kept & in_v),
+            "both_kept": len(kept & in_g & in_v),
+        }

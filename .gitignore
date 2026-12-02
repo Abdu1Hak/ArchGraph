@@ -33,3 +33,8 @@ data/raw_pdfs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Benchmark v2 scratch output (regenerable)
+data/benchmark/v2/logs/
+data/benchmark/v2/audit/claims/
+data/benchmark/v2/diag/

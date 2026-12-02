@@ -114,7 +114,7 @@ class GeminiEmbedder:
         path = cache_path if cache_path is not None else settings.cache_dir / "embeddings.sqlite"
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(str(path), check_same_thread=False)
+        self._db = sqlite3.connect(str(path), check_same_thread=False, timeout=60)
         self._db_lock = threading.RLock()
         with self._db:
             self._db.execute(

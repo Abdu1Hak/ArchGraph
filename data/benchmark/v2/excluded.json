@@ -1,0 +1,15 @@
+﻿{
+    "post-064":  "1: accepted phrases miss \u002720\u0027",
+    "infra-004":  "2: single passage holds both facts",
+    "arch-082":  "3: phrases miss \u00278\u0027/\u0027eight\u0027",
+    "infra-010":  "6: phrases miss 1,600 TFLOPS / 1.6 PFLOPS",
+    "post-058":  "7: phrases miss lower clipping threshold",
+    "cross-031":  "9: phrases miss higher frequencies / 1000000",
+    "neg-017":  "11: reference ignores the actual question",
+    "cross-030":  "12: phrases miss \u0027cannot handle sequences beyond training length\u0027",
+    "infra-061":  "13: phrases miss \u0027contiguous along inner K\u0027",
+    "infra-028":  "14: phrases miss valid paraphrases",
+    "post-059":  "16: phrases miss 2 orders of magnitude / 100-fold",
+    "arch-075":  "18: phrases miss root mean square normalization",
+    "arch-039":  "19: phrases miss valid descriptions"
+}

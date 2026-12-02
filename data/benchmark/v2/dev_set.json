@@ -1,0 +1,2874 @@
+{
+ "n": 71,
+ "questions": [
+  {
+   "id": "arch-011",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Gemma 3 raises the base frequency of a rotation-based position scheme on its global layers. Name the scheme, and what base constant appears in the original paper's definition of its angles theta_i?",
+   "reference_answer": "The scheme is RoPE (rotary position embedding). The original paper defines theta_i = 10000^(-2(i-1)/d), so the base is 10000.",
+   "required_facts": [
+    {
+     "fact": "scheme is RoPE",
+     "accept": [
+      "rope",
+      "rotary position embedding",
+      "rotary position embeddings",
+      "rotary"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s03::c00"
+     ]
+    },
+    {
+     "fact": "base constant 10000",
+     "accept": [
+      "10000",
+      "10,000",
+      "10k"
+     ],
+     "chunk_ids": [
+      "su_2021_rope::s09::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gemma_2025_gemma3::s03::c00",
+    "su_2021_rope::s09::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-016",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which expert architecture, with fine-grained segmentation and shared experts, does DeepSeek-V2 use for its FFNs, and what activation does DeepSeek-V4 apply to compute affinity scores in place of Sigmoid?",
+   "reference_answer": "DeepSeek-V2 uses DeepSeekMoE. DeepSeek-V4 changes the affinity activation to Sqrt(Softplus(.)).",
+   "required_facts": [
+    {
+     "fact": "architecture is DeepSeekMoE",
+     "accept": [
+      "deepseekmoe",
+      "deepseek moe"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s03::c01"
+     ]
+    },
+    {
+     "fact": "V4 uses Sqrt(Softplus)",
+     "accept": [
+      "sqrt softplus",
+      "softplus",
+      "square root of softplus"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2024_v2::s03::c01",
+    "deepseek_2026_v4::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-017",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "In DeepSeek-V3.2, a small module computes ReLU-based scores between a query token and earlier tokens to pick which ones to attend to. What is it called, and to which precision does V4's post-training quantization-aware training reduce its QK path?",
+   "reference_answer": "It is the lightning indexer. V4 applies FP4 quantization-aware training to the indexer QK path.",
+   "required_facts": [
+    {
+     "fact": "module is the lightning indexer",
+     "accept": [
+      "lightning indexer",
+      "indexer"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s03::c00"
+     ]
+    },
+    {
+     "fact": "FP4 for the indexer QK path",
+     "accept": [
+      "fp4",
+      "4-bit floating point"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s03::c03"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_v32_dsa::s03::c00",
+    "deepseek_2026_v4::s03::c03"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-018",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "What is the name of the procedure that converts an existing multi-head checkpoint into a multi-query one using a small share of the original pre-training steps, and to what hidden width did Shazeer's multi-query translation experiments widen the feed-forward layers to match the baseline's parameter count?",
+   "reference_answer": "The procedure is uptraining. In the multi-query translation model the feed-forward hidden size was widened from 4096 to 5440.",
+   "required_facts": [
+    {
+     "fact": "procedure is uptraining",
+     "accept": [
+      "uptraining",
+      "uptrain",
+      "uptrained"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s03::c00"
+     ]
+    },
+    {
+     "fact": "FFN widened to 5440",
+     "accept": [
+      "5440",
+      "5,440"
+     ],
+     "chunk_ids": [
+      "shazeer_2019_mqa::s12::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ainslie_2023_gqa::s03::c00",
+    "shazeer_2019_mqa::s12::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-023",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "DeepSeek-V3.2's attention is built on a scheme from DeepSeek-V2. Name the scheme, and what fraction of V3.2's KV cache did V4-Pro need in a one-million-token context?",
+   "reference_answer": "The scheme is Multi-head Latent Attention (MLA). DeepSeek-V4-Pro needs only about 10% of V3.2's KV cache at 1M tokens.",
+   "required_facts": [
+    {
+     "fact": "scheme is MLA",
+     "accept": [
+      "mla",
+      "multi-head latent attention"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s03::c01"
+     ]
+    },
+    {
+     "fact": "V4-Pro uses 10% of KV cache",
+     "accept": [
+      "10%",
+      "10 percent",
+      "ten percent"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_v32_dsa::s03::c01",
+    "deepseek_2026_v4::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-025",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "In an attention design that caches only a compressed latent vector, the key up-projection is meant to be folded into the query projection at inference. Why does applying RoPE to the decompressed keys break this folding, what must then be recomputed, and what geometric operation does RoPE perform on the vectors?",
+   "reference_answer": "RoPE multiplies by a position-dependent matrix that lands between the query projection and the key up-projection, and matrix multiplication is not commutative, so the up-projection can no longer be absorbed and keys for all prefix tokens must be recomputed. RoPE works by rotating vectors by an angle proportional to position.",
+   "required_facts": [
+    {
+     "fact": "matrix multiplication non-commutative blocks absorption",
+     "accept": [
+      "commutative",
+      "commutative law",
+      "does not commute"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s08::c00"
+     ]
+    },
+    {
+     "fact": "keys of prefix tokens must be recomputed",
+     "accept": [
+      "recompute the keys",
+      "recompute keys",
+      "prefix tokens",
+      "recomputing"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s08::c00"
+     ]
+    },
+    {
+     "fact": "RoPE rotates vectors by position-dependent angle",
+     "accept": [
+      "rotation",
+      "rotates",
+      "rotate",
+      "rotating"
+     ],
+     "chunk_ids": [
+      "su_2021_rope::s08::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2024_v2::s08::c00",
+    "su_2021_rope::s08::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-026",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Why does head-wise KV-cache subset selection fail to reduce memory access on models whose query heads share key/value heads in groups, and how many key/value heads does each such group have?",
+   "reference_answer": "The memory traffic equals the union of the subsets chosen by all query heads in a group, so savings vanish. Each group shares a single key head and a single value head.",
+   "required_facts": [
+    {
+     "fact": "Traffic is the union of selections across heads",
+     "accept": [
+      "union",
+      "union of selections",
+      "union of the selections"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_nsa::s04::c01"
+     ]
+    },
+    {
+     "fact": "Each group has a single key and value head",
+     "accept": [
+      "single key",
+      "one key",
+      "single key and value",
+      "single key head"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s04::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ainslie_2023_gqa::s04::c00",
+    "deepseek_2025_nsa::s04::c01"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "arch-037",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "How might moving local patterns into lookups help long-context tasks, and what share of 64k-token decoding latency did the NSA authors attribute to softmax attention?",
+   "reference_answer": "Delegating local dependencies to lookups frees up attention capacity to focus on global context. NSA's estimate is that softmax attention accounts for 70-80% of decoding latency at 64k.",
+   "required_facts": [
+    {
+     "fact": "lookups free attention capacity for global context",
+     "accept": [
+      "attention capacity",
+      "frees up attention",
+      "global context"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_engram::s01::c00",
+      "deepseek_2026_engram::s02::c03"
+     ]
+    },
+    {
+     "fact": "attention is 70-80% of latency at 64k",
+     "accept": [
+      "70-80%",
+      "70 to 80%",
+      "70% to 80%",
+      "70–80%"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_nsa::s02::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_engram::s01::c00",
+    "deepseek_2026_engram::s02::c03",
+    "deepseek_2025_nsa::s02::c01"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-043",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "In the original Transformer, how is each sublayer's residual connection combined with normalization, and what property does the mHC paper say residual connections provide that keeps large-scale training stable?",
+   "reference_answer": "Each sublayer output is LayerNorm(x + Sublayer(x)). The identity mapping property of residual connections maintains stability and efficiency in large-scale training.",
+   "required_facts": [
+    {
+     "fact": "LayerNorm(x + Sublayer(x))",
+     "accept": [
+      "layernorm(x + sublayer",
+      "layernorm x sublayer x",
+      "followed by layer normalization",
+      "followed by layernorm"
+     ],
+     "chunk_ids": [
+      "vaswani_2017_transformer::s06::c00"
+     ]
+    },
+    {
+     "fact": "identity mapping property",
+     "accept": [
+      "identity mapping",
+      "identity mapping property"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_mhc::s03::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_mhc::s03::c00",
+    "vaswani_2017_transformer::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "arch-046",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "DeepSeek-V2 says MQA and GQA shrink the KV cache but fall short of MHA. What shortcoming does V2 name, and how many key/value groups did the GQA authors settle on for their T5 XXL model?",
+   "reference_answer": "V2 says their performance does not match MHA. The GQA authors chose 8 groups as a favorable middle ground.",
+   "required_facts": [
+    {
+     "fact": "V2: MQA/GQA performance does not match MHA",
+     "accept": [
+      "does not match",
+      "not match mha",
+      "performance does not"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s05::c00"
+     ]
+    },
+    {
+     "fact": "GQA picked 8 groups",
+     "accept": [
+      "8 groups",
+      "eight groups",
+      "gqa-8",
+      "eight"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s07::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ainslie_2023_gqa::s07::c01",
+    "deepseek_2024_v2::s05::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "arch-047",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "How many key-value tokens per query does DeepSeek-V3.2's sparse training stage select, and what share of total attention scores did Chen et al. (cited in NSA) find the top 20% of attention covers?",
+   "reference_answer": "V3.2 selects 2048 key-value tokens per query. According to the cited work, top 20% attention covers only 70% of total attention scores.",
+   "required_facts": [
+    {
+     "fact": "2048 tokens selected per query",
+     "accept": [
+      "2048",
+      "2,048"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s04::c02"
+     ]
+    },
+    {
+     "fact": "top 20% covers 70% of scores",
+     "accept": [
+      "70%",
+      "70 percent",
+      "seventy percent"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_nsa::s05::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_v32_dsa::s04::c02",
+    "deepseek_2025_nsa::s05::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-048",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "For how many steps does Gemma 3 fine-tune its quantization-aware checkpoints, and besides the indexer QK path, which V4 weights receive FP4 quantization-aware training?",
+   "reference_answer": "Gemma 3 runs QAT for typically 5,000 steps. DeepSeek-V4 applies FP4 QAT to the MoE expert weights.",
+   "required_facts": [
+    {
+     "fact": "QAT runs about 5,000 steps",
+     "accept": [
+      "5000",
+      "5,000"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s06::c00"
+     ]
+    },
+    {
+     "fact": "V4 FP4 QAT on MoE expert weights",
+     "accept": [
+      "expert weights",
+      "moe expert weights",
+      "moe experts"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s03::c03"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gemma_2025_gemma3::s06::c00",
+    "deepseek_2026_v4::s03::c03"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-051",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "At a one-million-token context, what fraction of DeepSeek-V3.2's single-token FLOPs does V4-Pro need, and what complexity does DSA give the main attention of V3.2?",
+   "reference_answer": "V4-Pro needs only 27% of V3.2's single-token FLOPs. DSA reduces core attention complexity from O(L^2) to O(Lk).",
+   "required_facts": [
+    {
+     "fact": "V4-Pro uses 27% of FLOPs",
+     "accept": [
+      "27%",
+      "27 percent"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s03::c04"
+     ]
+    },
+    {
+     "fact": "DSA gives O(Lk) complexity",
+     "accept": [
+      "o(lk)",
+      "o lk",
+      "o(l k)",
+      "lk"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_v4::s03::c04",
+    "deepseek_2025_v32_dsa::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-052",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What inference latency overhead bound does Block AttnRes report on typical workloads, and what overhead bound does Engram report for offloading a 100B-parameter table to host memory?",
+   "reference_answer": "Block AttnRes has under 2% inference latency overhead. Engram's offloading overhead is under 3%.",
+   "required_facts": [
+    {
+     "fact": "AttnRes under 2% latency overhead",
+     "accept": [
+      "2%",
+      "two percent",
+      "less than 2%"
+     ],
+     "chunk_ids": [
+      "kimi_2026_attnres::s04::c00"
+     ]
+    },
+    {
+     "fact": "Engram under 3% overhead",
+     "accept": [
+      "3%",
+      "three percent",
+      "less than 3%"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_engram::s02::c04"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kimi_2026_attnres::s04::c00",
+    "deepseek_2026_engram::s02::c04"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-053",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Engram applies RMSNorm to which two projections before computing its scalar gate, and what fraction p of inputs does pRMSNorm use to estimate RMS in practice?",
+   "reference_answer": "Engram normalizes the Query and the Key. pRMSNorm works in practice with a partial ratio of 6.25%.",
+   "required_facts": [
+    {
+     "fact": "RMSNorm on Query and Key",
+     "accept": [
+      "query and key",
+      "key and query",
+      "queries and keys",
+      "keys and queries"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_engram::s05::c00"
+     ]
+    },
+    {
+     "fact": "pRMSNorm uses 6.25%",
+     "accept": [
+      "6.25%",
+      "6.25 percent",
+      "0.0625"
+     ],
+     "chunk_ids": [
+      "zhang_2019_rmsnorm::s08::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_engram::s05::c00",
+    "zhang_2019_rmsnorm::s08::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "arch-055",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "How many conversational sessions did DeepSeek-V2 collect for SFT, and how many distinct synthetic environments did the V3.2 agentic pipeline generate?",
+   "reference_answer": "DeepSeek-V2 used 1.5M conversational sessions. V3.2 generated over 1,800 distinct environments.",
+   "required_facts": [
+    {
+     "fact": "1.5M SFT sessions",
+     "accept": [
+      "1.5m",
+      "1.5 million"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s03::c02"
+     ]
+    },
+    {
+     "fact": "1,800 environments",
+     "accept": [
+      "1800",
+      "1,800"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s02::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2024_v2::s03::c02",
+    "deepseek_2025_v32_dsa::s02::c01"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-058",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "How many tokens did NSA's 27B backbone pretrain on, and what token budget did Gemma 3 27B use?",
+   "reference_answer": "NSA pretrained on 260B tokens. Gemma 3 27B was trained on 14T tokens.",
+   "required_facts": [
+    {
+     "fact": "NSA 260B tokens",
+     "accept": [
+      "260b",
+      "260 billion"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_nsa::s02::c04"
+     ]
+    },
+    {
+     "fact": "Gemma 3 27B 14T tokens",
+     "accept": [
+      "14t",
+      "14 trillion"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s05::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_nsa::s02::c04",
+    "gemma_2025_gemma3::s05::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-060",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Which pre-training regularization choice did the GLU-variants study depart from T5 on, and what dropout rate did GQA use when fine-tuning?",
+   "reference_answer": "The GLU study used no dropout during pre-training. GQA fine-tuned with a dropout rate of 0.1.",
+   "required_facts": [
+    {
+     "fact": "No dropout during GLU pre-training",
+     "accept": [
+      "no dropout",
+      "without dropout",
+      "did not use dropout",
+      "dropout-free"
+     ],
+     "chunk_ids": [
+      "shazeer_2020_glu::s06::c00"
+     ]
+    },
+    {
+     "fact": "GQA fine-tuning dropout 0.1",
+     "accept": [
+      "0.1",
+      "10%",
+      "10 percent"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s05::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ainslie_2023_gqa::s05::c01",
+    "shazeer_2020_glu::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "arch-061",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "How many tokens did V4-Pro pre-train on, and how many tokens was DeepSeek-V2's corpus?",
+   "reference_answer": "DeepSeek-V4-Pro pre-trained on 33T tokens, versus 8.1T for DeepSeek-V2.",
+   "required_facts": [
+    {
+     "fact": "V4-Pro 33T tokens",
+     "accept": [
+      "33t",
+      "33 trillion"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s03::c05"
+     ]
+    },
+    {
+     "fact": "V2 8.1T tokens",
+     "accept": [
+      "8.1t",
+      "8.1 trillion"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_v4::s03::c05",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-063",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What was the amortized per-token decoder time of Shazeer's multi-query model, and what time per sample did GQA-8-XXL need?",
+   "reference_answer": "The multi-query decoder cost 3.8 microseconds per token amortized. GQA-8-XXL took 0.28 s per sample in Table 1.",
+   "required_facts": [
+    {
+     "fact": "multi-query decoder 3.8 us per token",
+     "accept": [
+      "3.8",
+      "3.8 µs",
+      "3.8 microseconds"
+     ],
+     "chunk_ids": [
+      "shazeer_2019_mqa::s14::c00"
+     ]
+    },
+    {
+     "fact": "GQA-8-XXL 0.28",
+     "accept": [
+      "0.28",
+      "0.28 s"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s05::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "shazeer_2019_mqa::s14::c00",
+    "ainslie_2023_gqa::s05::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-064",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What beam-4 test BLEU did the multi-query model reach on WMT14 En-De, and what BLEU did the original Transformer big result achieve on the same pair?",
+   "reference_answer": "The multi-query model had the highest BLEU of 28.5 with beam-4. The original Transformer reached 28.4 BLEU on WMT 2014 English-to-German.",
+   "required_facts": [
+    {
+     "fact": "MQA 28.5 BLEU",
+     "accept": [
+      "28.5",
+      "28.5 bleu"
+     ],
+     "chunk_ids": [
+      "shazeer_2019_mqa::s13::c00"
+     ]
+    },
+    {
+     "fact": "Transformer 28.4 BLEU",
+     "accept": [
+      "28.4",
+      "28.4 bleu"
+     ],
+     "chunk_ids": [
+      "vaswani_2017_transformer::s02::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "shazeer_2019_mqa::s13::c00",
+    "vaswani_2017_transformer::s02::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-069",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What constant learning rate did GQA use when fine-tuning, and how many fine-tuning steps did the GLU-variants study run?",
+   "reference_answer": "GQA fine-tuned with a constant learning rate of 0.001. The GLU study fine-tuned for 131072 steps.",
+   "required_facts": [
+    {
+     "fact": "GQA lr 0.001",
+     "accept": [
+      "0.001",
+      "1e-3"
+     ],
+     "chunk_ids": [
+      "ainslie_2023_gqa::s05::c01"
+     ]
+    },
+    {
+     "fact": "GLU 131072 steps",
+     "accept": [
+      "131072",
+      "131,072"
+     ],
+     "chunk_ids": [
+      "shazeer_2020_glu::s07::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ainslie_2023_gqa::s05::c01",
+    "shazeer_2020_glu::s07::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-070",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What per-head key dimension d_k does the original Transformer use, and what d_k did Shazeer's multi-query baseline use?",
+   "reference_answer": "The original Transformer uses d_k = d_v = 64, whereas Shazeer's baseline used d_k = d_v = 128.",
+   "required_facts": [
+    {
+     "fact": "original d_k 64",
+     "accept": [
+      "64",
+      "64 dimensions"
+     ],
+     "chunk_ids": [
+      "vaswani_2017_transformer::s10::c00"
+     ]
+    },
+    {
+     "fact": "Shazeer d_k 128",
+     "accept": [
+      "128",
+      "128 dimensions"
+     ],
+     "chunk_ids": [
+      "shazeer_2019_mqa::s12::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "vaswani_2017_transformer::s10::c00",
+    "shazeer_2019_mqa::s12::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-071",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What is the total parameter count of Engram's smaller sparsity-allocation compute regime, and what total does DeepSeek-V2-Lite have?",
+   "reference_answer": "The 2e20-FLOPs regime has about 5.7B total parameters. DeepSeek-V2-Lite has 15.7B parameters.",
+   "required_facts": [
+    {
+     "fact": "Engram regime 5.7B total",
+     "accept": [
+      "5.7b",
+      "5.7 billion"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_engram::s09::c00"
+     ]
+    },
+    {
+     "fact": "V2-Lite 15.7B",
+     "accept": [
+      "15.7b",
+      "15.7 billion"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s03::c04"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_engram::s09::c00",
+    "deepseek_2024_v2::s03::c04"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "arch-072",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "On which GPU type did NSA benchmark its Triton kernels, and on which GPUs were V3.2's token costs estimated?",
+   "reference_answer": "NSA's kernels were compared on A100 GPUs. V3.2's costs were estimated on H800 GPUs.",
+   "required_facts": [
+    {
+     "fact": "NSA kernels on A100",
+     "accept": [
+      "a100",
+      "a100 gpus"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_nsa::s02::c04"
+     ]
+    },
+    {
+     "fact": "V3.2 costs on H800",
+     "accept": [
+      "h800",
+      "h800 gpus"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_v32_dsa::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_nsa::s02::c04",
+    "deepseek_2025_v32_dsa::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Required facts come from different chunks; no single chunk answers the whole question.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-001",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Gemma 3 raises the rotary base frequency on its global attention layers from 10k to 1M. Which named interpolation method from the YaRN paper amounts to this kind of base change, and what happened to scores on standard benchmarks such as MMLU and GSM8K when ProLong's authors applied a RoPE base change to Llama-3-8B?",
+   "reference_answer": "Changing the base is the \"NTK-aware\" interpolation (Code Llama's adjusted base frequency, with base 1M). ProLong found that applying such position extrapolation to Llama-3-8B degraded short-context benchmark scores (e.g. MMLU 66.5 to 64.7, GSM8K 44.7 to 40.1).",
+   "required_facts": [
+    {
+     "fact": "Base-change interpolation is NTK-aware (adjusted base frequency)",
+     "accept": [
+      "ntk-aware",
+      "ntk aware",
+      "adjusted base frequency",
+      "abf"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s06::c00",
+      "peng_2023_yarn::s07::c00"
+     ]
+    },
+    {
+     "fact": "Changing RoPE base degraded Llama-3-8B short-context scores",
+     "accept": [
+      "degraded",
+      "degrades",
+      "deteriorated",
+      "deteriorates",
+      "dropped",
+      "decreased"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s08::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gao_2024_prolong::s08::c00",
+    "gemma_2025_gemma3::s03::c00",
+    "peng_2023_yarn::s06::c00",
+    "peng_2023_yarn::s07::c00"
+   ],
+   "answerable": true,
+   "notes": "Gemma gives the 10k to 1M change, YaRN names the base-change method, ProLong Table 2 gives the cost; no single chunk has all three.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "cross-002",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "For a 13B OPT-style multi-head model with 40 layers, hidden size 5120 and FP16 storage, how many KB of KV cache does one token need, and which DeepSeek-V2 attention design shrinks the cache by what percentage compared with its dense 67B predecessor?",
+   "reference_answer": "One token needs 2 x 5120 x 40 x 2 bytes, about 800 KB. DeepSeek-V2's Multi-head Latent Attention (MLA) compresses keys and values into a latent vector and cuts the KV cache by 93.3% relative to DeepSeek 67B.",
+   "required_facts": [
+    {
+     "fact": "Per-token KV cache of the 13B OPT model is about 800 KB",
+     "accept": [
+      "800 kb",
+      "800kb",
+      "800 kilobytes",
+      "0.8 mb"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s07::c00"
+     ]
+    },
+    {
+     "fact": "The design is multi-head latent attention",
+     "accept": [
+      "multi-head latent attention",
+      "mla",
+      "latent attention"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s03::c01"
+     ]
+    },
+    {
+     "fact": "KV cache reduced by 93.3%",
+     "accept": [
+      "93.3%",
+      "93.3 percent",
+      "93.3"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s07::c00",
+    "deepseek_2024_v2::s03::c01",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "vLLM paper gives the per-token KV arithmetic for OPT-13B; DeepSeek-V2 gives the method and reduction.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-008",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DeepSeek's study of how to split sparse capacity between MoE experts and a second component produces a U-shaped curve. What is that second component, and what rule did Chinchilla give for how model size and training tokens should grow when compute increases?",
+   "reference_answer": "The second component is conditional memory (Engram, an N-gram lookup module). Chinchilla found model size and training tokens should be scaled in equal proportions.",
+   "required_facts": [
+    {
+     "fact": "Second sparse component is conditional memory / Engram N-gram lookup",
+     "accept": [
+      "conditional memory",
+      "engram",
+      "n-gram",
+      "static memory"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_engram::s01::c00"
+     ]
+    },
+    {
+     "fact": "Chinchilla: scale parameters and tokens equally",
+     "accept": [
+      "equal proportions",
+      "equally",
+      "equal proportion",
+      "same proportion"
+     ],
+     "chunk_ids": [
+      "hoffmann_2022_chinchilla::s01::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_engram::s01::c00",
+    "hoffmann_2022_chinchilla::s01::c01"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-009",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Gemma 3 limits most layers to a short attention span to curb KV cache growth. How many tokens is that span, and which of the three memory-waste sources in contiguous KV pre-allocation (as analysed in the vLLM paper) comes from over-provisioning for the maximum sequence length?",
+   "reference_answer": "Gemma 3's local layers attend over 1024 tokens. In the vLLM paper, internal fragmentation comes from over-provisioning slots for the potential maximum sequence length.",
+   "required_facts": [
+    {
+     "fact": "Local span is 1024 tokens",
+     "accept": [
+      "1024",
+      "1,024",
+      "1024 tokens"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s02::c00"
+     ]
+    },
+    {
+     "fact": "Over-provisioning causes internal fragmentation",
+     "accept": [
+      "internal fragmentation",
+      "internal memory fragmentation"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s08::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gemma_2025_gemma3::s02::c00",
+    "kwon_2023_pagedattention::s08::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-010",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DeepSeek-V4's inference framework couples a heterogeneous KV-cache structure with a particular kind of storage to reuse shared prefixes. What kind of storage is it, and which SGLang technique does the equivalent KV reuse across LLM calls?",
+   "reference_answer": "DeepSeek-V4 uses on-disk KV cache storage for shared-prefix reuse. SGLang does KV cache reuse with RadixAttention.",
+   "required_facts": [
+    {
+     "fact": "V4 stores KV cache on disk",
+     "accept": [
+      "on-disk",
+      "on disk",
+      "disk"
+     ],
+     "chunk_ids": [
+      "deepseek_2026_v4::s03::c03"
+     ]
+    },
+    {
+     "fact": "SGLang uses RadixAttention",
+     "accept": [
+      "radixattention",
+      "radix attention"
+     ],
+     "chunk_ids": [
+      "zheng_2023_sglang::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2026_v4::s03::c03",
+    "zheng_2023_sglang::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-013",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Gemma 3 replaced one logit-bounding mechanism from Gemma 2 with QK-norm. Which mechanism was it, and which fast attention kernel does YaRN say it stays directly compatible with because it only rescales queries and keys by a constant?",
+   "reference_answer": "Gemma 3 replaced Gemma 2's soft-capping with QK-norm. YaRN's attention scaling just multiplies q and k by a constant, so it remains compatible with FlashAttention-2.",
+   "required_facts": [
+    {
+     "fact": "Gemma 3 dropped soft-capping",
+     "accept": [
+      "soft-capping",
+      "softcapping",
+      "soft capping",
+      "logit soft-capping"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s03::c00"
+     ]
+    },
+    {
+     "fact": "YaRN is compatible with FlashAttention-2",
+     "accept": [
+      "flash attention 2",
+      "flashattention-2",
+      "flashattention 2",
+      "flashattention2",
+      "fa2"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s08::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gemma_2025_gemma3::s03::c00",
+    "peng_2023_yarn::s08::c01"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-022",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "What functional form do Kaplan et al. find for loss as a function of model size, dataset size and compute, and how does EAGLE-3's speedup ratio change as the draft model's training data grows?",
+   "reference_answer": "Kaplan et al. found loss follows a power law in model size, dataset size and compute. EAGLE-3's speedup ratio increases proportionally with the amount of draft-model training data.",
+   "required_facts": [
+    {
+     "fact": "Power law",
+     "accept": [
+      "power-law",
+      "power law",
+      "power laws"
+     ],
+     "chunk_ids": [
+      "kaplan_2020_scaling::s01::c00"
+     ]
+    },
+    {
+     "fact": "Speedup grows proportionally with draft training data",
+     "accept": [
+      "proportional",
+      "proportionally",
+      "proportional increase"
+     ],
+     "chunk_ids": [
+      "li_2025_eagle3::s02::c07"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kaplan_2020_scaling::s01::c00",
+    "li_2025_eagle3::s02::c07"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "cross-025",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which OS-paging-inspired attention algorithm underpins vLLM, and which 236B-total-parameter MoE model (21B activated) reported 5.76x maximum generation throughput? Name both.",
+   "reference_answer": "PagedAttention is the OS-paging-inspired algorithm in vLLM; the 236B MoE is DeepSeek-V2.",
+   "required_facts": [
+    {
+     "fact": "Algorithm is PagedAttention",
+     "accept": [
+      "pagedattention",
+      "paged attention"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s02::c04"
+     ]
+    },
+    {
+     "fact": "Model is DeepSeek-V2",
+     "accept": [
+      "deepseek-v2",
+      "deepseek v2"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s02::c04",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-043",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Which throughput boost did the optimised architectures of Bian et al. achieve over LLaMA-3.2, and what maximum generation throughput multiple did DeepSeek-V2 report over DeepSeek 67B?",
+   "reference_answer": "Bian et al.'s optimised architectures achieve 42% greater inference throughput than LLaMA-3.2; DeepSeek-V2 boosts maximum generation throughput to 5.76 times that of DeepSeek 67B.",
+   "required_facts": [
+    {
+     "fact": "42% greater throughput",
+     "accept": [
+      "42%",
+      "42 percent"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s02::c00"
+     ]
+    },
+    {
+     "fact": "5.76 times",
+     "accept": [
+      "5.76",
+      "5.76x",
+      "5.76 times"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "bian_2025_arch_scaling::s02::c00",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-045",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which interpolation method, tuned with two ramp thresholds (1 and 32 for Llama models), leaves short-wavelength RoPE dimensions alone, and which component did DeepSeek-V2 add so that rotary position can coexist with compressed keys? Name both.",
+   "reference_answer": "The method is NTK-by-parts interpolation (the basis of YaRN); DeepSeek-V2 added decoupled RoPE using extra multi-head queries and a shared key to carry RoPE.",
+   "required_facts": [
+    {
+     "fact": "NTK-by-parts",
+     "accept": [
+      "ntk-by-parts",
+      "ntk by parts"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s07::c02"
+     ]
+    },
+    {
+     "fact": "Decoupled RoPE",
+     "accept": [
+      "decoupled rope",
+      "decoupled rotary",
+      "decoupled"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s08::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "peng_2023_yarn::s07::c02",
+    "deepseek_2024_v2::s08::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-047",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DeepSeek-V2 says KV-cache-reducing schemes that share keys and values across heads lose to one baseline in quality. Which baseline is that, and besides head-sharing, which two architectural factors does Bian et al.'s conditional scaling law study?",
+   "reference_answer": "DeepSeek-V2 says MQA and GQA do not match MHA (multi-head attention) performance. Bian et al. study hidden size and the MLP-to-attention ratio (alongside GQA).",
+   "required_facts": [
+    {
+     "fact": "Baseline is MHA",
+     "accept": [
+      "mha",
+      "multi-head attention",
+      "multi head attention"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v2::s05::c00"
+     ]
+    },
+    {
+     "fact": "Hidden size",
+     "accept": [
+      "hidden size",
+      "d_model"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s02::c00"
+     ]
+    },
+    {
+     "fact": "MLP-to-attention ratio",
+     "accept": [
+      "mlp-to-attention",
+      "mlp to attention",
+      "mlp-to-attention ratio"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s02::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2024_v2::s05::c00",
+    "bian_2025_arch_scaling::s02::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "cross-051",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which context-extension method rescales both queries and keys by a constant fitted to perplexity, and which per-head normalisation did Gemma 3 adopt in place of logit soft-capping? Name the method and the normalisation.",
+   "reference_answer": "The method is YaRN (attention scaling plus NTK-by-parts); Gemma 3 uses QK-norm.",
+   "required_facts": [
+    {
+     "fact": "Method is YaRN",
+     "accept": [
+      "yarn",
+      "yet another rope extension"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s08::c00"
+     ]
+    },
+    {
+     "fact": "Normalisation is QK-norm",
+     "accept": [
+      "qk-norm",
+      "qk norm",
+      "query-key normalization",
+      "qknorm"
+     ],
+     "chunk_ids": [
+      "gemma_2025_gemma3::s03::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "peng_2023_yarn::s08::c00",
+    "gemma_2025_gemma3::s03::c00"
+   ],
+   "answerable": true,
+   "notes": "Facts come from different chunk files; no single chunk has all.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-001",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Earlier LLM serving systems used only about 20-38% of their KV-cache memory for real token states. Which OS-inspired attention technique fixed that, and in the radix-tree prefix cache built by the SGLang authors, under what condition may a node be evicted?",
+   "reference_answer": "The fix is PagedAttention (paged KV blocks, as in vLLM). In SGLang's radix tree a node can be evicted only when its reference counter is zero, meaning no running request uses it.",
+   "required_facts": [
+    {
+     "fact": "Identifies PagedAttention",
+     "accept": [
+      "pagedattention",
+      "paged attention",
+      "paging"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s02::c03",
+      "kwon_2023_pagedattention::s02::c04"
+     ]
+    },
+    {
+     "fact": "Node evictable when reference counter is zero",
+     "accept": [
+      "counter is zero",
+      "counter of zero",
+      "count of zero",
+      "count is zero",
+      "counter reaches zero",
+      "counter equals zero",
+      "no running requests",
+      "zero references"
+     ],
+     "chunk_ids": [
+      "zheng_2023_sglang::s04::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s02::c03",
+    "kwon_2023_pagedattention::s02::c04",
+    "zheng_2023_sglang::s04::c02"
+   ],
+   "answerable": true,
+   "notes": "Name only in kwon s02c04 (and s02c03 gives 20.4-38.2%); eviction rule only in sglang s04c02.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "infra-005",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which open-source serving engine, listed among the adopters of activation-aware weight quantization, pioneered block-based KV-cache management? In that engine's paper, how much KV-cache memory does one token need for a 13B OPT model?",
+   "reference_answer": "vLLM, built on PagedAttention. One token of the 13B OPT model needs about 800 KB of KV cache.",
+   "required_facts": [
+    {
+     "fact": "Engine is vLLM",
+     "accept": [
+      "vllm",
+      "vllm engine",
+      "vllm system"
+     ],
+     "chunk_ids": [
+      "lin_2023_awq::s02::c03",
+      "kwon_2023_pagedattention::s02::c04"
+     ]
+    },
+    {
+     "fact": "About 800 KB per token",
+     "accept": [
+      "800 kb",
+      "800kb",
+      "0.8 mb"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s07::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "lin_2023_awq::s02::c03",
+    "kwon_2023_pagedattention::s02::c04",
+    "kwon_2023_pagedattention::s07::c00"
+   ],
+   "answerable": true,
+   "notes": "vLLM named in awq s02c03 and kwon s02c04; 800 KB only in kwon s07c00.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-014",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which attention design does DeepSeek-V3 inherit from V2 for efficient inference, and which two effects make larger hidden sizes and higher mlp-to-attention ratios raise throughput in the architecture-scaling study?",
+   "reference_answer": "Multi-head Latent Attention (MLA). Those choices reduce total FLOPs and shrink the KV cache, which lowers I/O cost.",
+   "required_facts": [
+    {
+     "fact": "Attention design is MLA",
+     "accept": [
+      "multi-head latent attention",
+      "mla",
+      "latent attention"
+     ],
+     "chunk_ids": [
+      "deepseek_2024_v3::s03::c01"
+     ]
+    },
+    {
+     "fact": "Reduces total FLOPs",
+     "accept": [
+      "total flops",
+      "fewer flops",
+      "lower flops",
+      "reduce flops",
+      "flops"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s06::c01"
+     ]
+    },
+    {
+     "fact": "Shrinks the KV cache",
+     "accept": [
+      "kv cache",
+      "kv-cache",
+      "key-value cache",
+      "key value cache"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s06::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2024_v3::s03::c01",
+    "bian_2025_arch_scaling::s06::c01"
+   ],
+   "answerable": true,
+   "notes": "MLA only in deepseek chunk; throughput reasons only in bian s06c01.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-017",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which dataset serves as the x-axis reference unit for EAGLE-3's data-scaling figure, and what rule does the compute-optimal training paper give for how training tokens should change as model size grows?",
+   "reference_answer": "ShareGPT. Tokens should scale in equal proportion to model size: doubling the model means doubling the tokens.",
+   "required_facts": [
+    {
+     "fact": "Dataset is ShareGPT",
+     "accept": [
+      "sharegpt",
+      "share gpt",
+      "sharegpt dataset"
+     ],
+     "chunk_ids": [
+      "li_2025_eagle3::s02::c00"
+     ]
+    },
+    {
+     "fact": "Tokens scale equally with model size",
+     "accept": [
+      "doubled",
+      "equal proportion",
+      "equal proportions",
+      "scaled equally",
+      "same proportion"
+     ],
+     "chunk_ids": [
+      "hoffmann_2022_chinchilla::s00::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "hoffmann_2022_chinchilla::s00::c00",
+    "li_2025_eagle3::s02::c00"
+   ],
+   "answerable": true,
+   "notes": "ShareGPT in eagle figure 1 caption chunk; rule in hoffmann abstract.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "infra-030",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "How does Chinchilla's compute-optimal design lower inference cost versus Gopher, and how much extra inference throughput does the architecture-search paper's 3B model get over LLaMA-3.2-3B?",
+   "reference_answer": "Chinchilla is substantially smaller than Gopher (70B vs 280B), so inference cost is much lower. The architecture-search model achieves up to 42% higher throughput than LLaMA-3.2-3B.",
+   "required_facts": [
+    {
+     "fact": "Smaller model reduces inference cost",
+     "accept": [
+      "smaller",
+      "reduced model size",
+      "4 times smaller",
+      "fewer parameters",
+      "70b"
+     ],
+     "chunk_ids": [
+      "hoffmann_2022_chinchilla::s01::c03"
+     ]
+    },
+    {
+     "fact": "42% higher throughput",
+     "accept": [
+      "42%",
+      "42 percent"
+     ],
+     "chunk_ids": [
+      "bian_2025_arch_scaling::s03::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "bian_2025_arch_scaling::s03::c02",
+    "hoffmann_2022_chinchilla::s01::c03"
+   ],
+   "answerable": true,
+   "notes": "hoffmann s01c03 vs bian s03c02.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "infra-031",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "EAGLE-3 motivates faster inference by noting what makes each autoregressive token costly. What is it, and to what bit width does AWQ quantize weights to relieve the same memory pressure?",
+   "reference_answer": "Each generated token needs access to all model parameters. AWQ uses 4-bit weight-only quantization (W4A16).",
+   "required_facts": [
+    {
+     "fact": "Each token accesses all model parameters",
+     "accept": [
+      "all model parameters",
+      "all parameters",
+      "every parameter"
+     ],
+     "chunk_ids": [
+      "li_2025_eagle3::s02::c00"
+     ]
+    },
+    {
+     "fact": "4-bit weights",
+     "accept": [
+      "4-bit",
+      "4 bit",
+      "4 bits",
+      "int4",
+      "w4a16"
+     ],
+     "chunk_ids": [
+      "lin_2023_awq::s01::c00",
+      "lin_2023_awq::s08::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "li_2025_eagle3::s02::c00",
+    "lin_2023_awq::s01::c00",
+    "lin_2023_awq::s08::c02"
+   ],
+   "answerable": true,
+   "notes": "eagle s02c00 vs awq s01c00.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "infra-032",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "The paging paper argues compute is growing faster than memory capacity. By what factor did FLOPS rise from A100 to H100 in its example, and what BF16 tensor-core throughput in PFLOPS does the Blackwell paper give for B200?",
+   "reference_answer": "FLOPS rose by more than 2x from A100 to H100 while memory stayed at 80GB. The B200 reaches 2.25 PFLOPS for FP16/BF16.",
+   "required_facts": [
+    {
+     "fact": "More than 2x",
+     "accept": [
+      "2x",
+      "more than 2x",
+      "over 2x",
+      "two times"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s07::c00"
+     ]
+    },
+    {
+     "fact": "2.25 PFLOPS",
+     "accept": [
+      "2.25",
+      "2.25 pflops",
+      "2.25 petaflops"
+     ],
+     "chunk_ids": [
+      "shah_2026_flashattention4::s04::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s07::c00",
+    "shah_2026_flashattention4::s04::c02"
+   ],
+   "answerable": true,
+   "notes": "kwon s07c00 vs fa4 s04c02.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-034",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Kaplan et al. say the data requirement grows with training compute as D ~ C raised to what exponent, and what exponent did Chinchilla's first approach fit for the number of training tokens?",
+   "reference_answer": "Kaplan: D ~ C^0.27. Chinchilla's Approach 1 fits an exponent of 0.50 for tokens.",
+   "required_facts": [
+    {
+     "fact": "Kaplan exponent 0.27",
+     "accept": [
+      "0.27",
+      "0.27 exponent",
+      "c^0.27"
+     ],
+     "chunk_ids": [
+      "kaplan_2020_scaling::s04::c02"
+     ]
+    },
+    {
+     "fact": "Chinchilla approach 1 exponent 0.50",
+     "accept": [
+      "0.50",
+      "0.5"
+     ],
+     "chunk_ids": [
+      "hoffmann_2022_chinchilla::s04::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kaplan_2020_scaling::s04::c02",
+    "hoffmann_2022_chinchilla::s04::c00"
+   ],
+   "answerable": true,
+   "notes": "kaplan s04c02 vs hoffmann s04c00.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-040",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "In the PagedAttention paper, a 13B OPT model's KV cache for one maximum-length request can reach how many GB, and how much memory does the Jetson Orin need to run Llama-2-70B with AWQ?",
+   "reference_answer": "A single request can need up to 1.6 GB of KV cache. AWQ with TinyChat lets Llama-2-70B run on a Jetson Orin with 64GB.",
+   "required_facts": [
+    {
+     "fact": "Up to 1.6 GB of KV cache",
+     "accept": [
+      "1.6 gb",
+      "1.6gb"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s07::c00"
+     ]
+    },
+    {
+     "fact": "Jetson Orin with 64GB",
+     "accept": [
+      "64gb",
+      "64 gb"
+     ],
+     "chunk_ids": [
+      "lin_2023_awq::s02::c03"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s07::c00",
+    "lin_2023_awq::s02::c03"
+   ],
+   "answerable": true,
+   "notes": "kwon s07c00 vs awq s02c03.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-041",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What is the maximum speedup ratio EAGLE-3 reports for draft-based decoding, and what maximum throughput gain does SGLang report over state-of-the-art inference systems?",
+   "reference_answer": "EAGLE-3 reports up to 6.5x speedup; SGLang reports up to 6.4x higher throughput.",
+   "required_facts": [
+    {
+     "fact": "EAGLE-3 up to 6.5x",
+     "accept": [
+      "6.5x",
+      "6.5 times",
+      "6.5"
+     ],
+     "chunk_ids": [
+      "li_2025_eagle3::s01::c00"
+     ]
+    },
+    {
+     "fact": "SGLang up to 6.4x",
+     "accept": [
+      "6.4x",
+      "6.4 times",
+      "6.4"
+     ],
+     "chunk_ids": [
+      "zheng_2023_sglang::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "li_2025_eagle3::s01::c00",
+    "zheng_2023_sglang::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "Two abstracts.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-047",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What is the smallest compute budget, in FLOPs, in Chinchilla's IsoFLOP experiments, and how many orders of magnitude does the abstract of Kaplan et al. say some of the trends span?",
+   "reference_answer": "The IsoFLOP experiments start at 6 x 10^18 FLOPs. Kaplan's abstract says trends span more than seven orders of magnitude.",
+   "required_facts": [
+    {
+     "fact": "Smallest IsoFLOP budget 6 x 10^18",
+     "accept": [
+      "6 x 10^18",
+      "6x10^18",
+      "6e18",
+      "6 × 10^18"
+     ],
+     "chunk_ids": [
+      "hoffmann_2022_chinchilla::s05::c00"
+     ]
+    },
+    {
+     "fact": "More than seven orders of magnitude",
+     "accept": [
+      "seven orders",
+      "seven orders of magnitude",
+      "7 orders"
+     ],
+     "chunk_ids": [
+      "kaplan_2020_scaling::s01::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "hoffmann_2022_chinchilla::s05::c00",
+    "kaplan_2020_scaling::s01::c00"
+   ],
+   "answerable": true,
+   "notes": "hoffmann s05c00 vs kaplan s01c00.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "infra-050",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "In the PagedAttention paper's 13B-parameter example, close to what share of A100 memory holds the KV cache, and what is the global-memory bandwidth of the H100 SXM5 in the FlashAttention-3 paper?",
+   "reference_answer": "Close to 30% of memory stores the KV cache. The H100 SXM5 has 3.35 TB/s of HBM bandwidth.",
+   "required_facts": [
+    {
+     "fact": "About 30% for KV cache",
+     "accept": [
+      "30%",
+      "30 percent"
+     ],
+     "chunk_ids": [
+      "kwon_2023_pagedattention::s02::c01"
+     ]
+    },
+    {
+     "fact": "3.35 TB/s",
+     "accept": [
+      "3.35 tb/s",
+      "3.35 tb",
+      "3.35tb/s"
+     ],
+     "chunk_ids": [
+      "shah_2024_flashattention3::s04::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "kwon_2023_pagedattention::s02::c01",
+    "shah_2024_flashattention3::s04::c00"
+   ],
+   "answerable": true,
+   "notes": "kwon s02c01 vs fa3 s04c00.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-004",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which sequence-level algorithm was compared against a GRPO baseline whose clip range was tuned to 0.2 on the left and 0.27 on the right, and which DAPO technique does that asymmetric setting resemble?",
+   "reference_answer": "The sequence-level algorithm is GSPO (Group Sequence Policy Optimization). The asymmetric clip range resembles DAPO's Clip-Higher, which decouples and raises the upper bound.",
+   "required_facts": [
+    {
+     "fact": "Algorithm is GSPO",
+     "accept": [
+      "gspo",
+      "group sequence policy optimization"
+     ],
+     "chunk_ids": [
+      "qwen_2025_gspo::s09::c00"
+     ]
+    },
+    {
+     "fact": "Resembles DAPO Clip-Higher",
+     "accept": [
+      "clip-higher",
+      "clip higher",
+      "decoupled clip"
+     ],
+     "chunk_ids": [
+      "yu_2025_dapo::s08::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "qwen_2025_gspo::s09::c00",
+    "yu_2025_dapo::s08::c02"
+   ],
+   "answerable": true,
+   "notes": "GSPO chunk has the 0.2/0.27 baseline but never mentions Clip-Higher; DAPO chunk defines the decoupled bounds.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-005",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which off-policy algorithm resynchronizes its inference policy with the trainer every L iterations and clears its data buffer at that point, and how often, in steps, did DeepSeek-R1-Zero replace its reference model with the latest policy?",
+   "reference_answer": "The algorithm is OAPL (Optimal Advantage-based Policy Optimization with Lagged Inference policy). R1-Zero replaced its reference model every 400 steps.",
+   "required_facts": [
+    {
+     "fact": "Algorithm is OAPL",
+     "accept": [
+      "oapl",
+      "optimal advantage-based policy optimization"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s06::c00"
+     ]
+    },
+    {
+     "fact": "R1-Zero refreshes reference every 400 steps",
+     "accept": [
+      "400",
+      "every 400 steps"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s04::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s06::c00",
+    "deepseek_2025_r1::s04::c01"
+   ],
+   "answerable": true,
+   "notes": "OAPL sync schedule and R1 reference refresh are in separate papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-008",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "What training length did ProLong use for its second 20B-token stage, and which inference-time method described in the YaRN paper allows more than 2x context extension with no fine-tuning?",
+   "reference_answer": "ProLong's second stage trained at 512K length. The YaRN paper's Dynamic Scaling (Dynamic-YaRN) gives over 2x extension without fine-tuning.",
+   "required_facts": [
+    {
+     "fact": "Second stage length is 512K",
+     "accept": [
+      "512k",
+      "512k tokens",
+      "512,000"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s03::c00"
+     ]
+    },
+    {
+     "fact": "Method is Dynamic Scaling / Dynamic-YaRN",
+     "accept": [
+      "dynamic scaling",
+      "dynamic-yarn",
+      "dynamic yarn"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s01::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gao_2024_prolong::s03::c00",
+    "peng_2023_yarn::s01::c02"
+   ],
+   "answerable": true,
+   "notes": "Different papers supply each fact.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-013",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "ProLong's SFT stage relies on a short instruction dataset. Which dataset is it, and how many training prompts were in InstructGPT's SFT dataset?",
+   "reference_answer": "ProLong fine-tunes on UltraChat. InstructGPT's SFT dataset has about 13k training prompts.",
+   "required_facts": [
+    {
+     "fact": "Dataset is UltraChat",
+     "accept": [
+      "ultrachat",
+      "ultra chat"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s07::c01"
+     ]
+    },
+    {
+     "fact": "InstructGPT SFT has about 13k prompts",
+     "accept": [
+      "13k",
+      "13,000",
+      "13 thousand"
+     ],
+     "chunk_ids": [
+      "ouyang_2022_instructgpt::s05::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gao_2024_prolong::s07::c01",
+    "ouyang_2022_instructgpt::s05::c01"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-014",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "To build helpfulness preference pairs, DeepSeek asked a judge model four times with randomized response order. Which model judged, and in Anthropic's Constitutional AI paper how many chain-of-thought samples were averaged when evaluating comparisons?",
+   "reference_answer": "DeepSeek-V3 acted as the judge. The Constitutional AI paper averaged probabilities over five CoT samples.",
+   "required_facts": [
+    {
+     "fact": "Judge is DeepSeek-V3",
+     "accept": [
+      "deepseek-v3",
+      "deepseek v3",
+      "v3"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s09::c01"
+     ]
+    },
+    {
+     "fact": "Five CoT samples averaged",
+     "accept": [
+      "five",
+      "five samples",
+      "five cot samples",
+      "5 samples",
+      "5 cot samples"
+     ],
+     "chunk_ids": [
+      "bai_2022_constitutional_ai::s09::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "bai_2022_constitutional_ai::s09::c01",
+    "deepseek_2025_r1::s09::c01"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-016",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which kind of model scores a solution as the product of per-step correctness probabilities, and how does DeepSeek's rule-based reward for R1-Zero combine its two components?",
+   "reference_answer": "A process-supervised reward model (PRM) does this. R1-Zero's rule-based reward adds the accuracy and format rewards with equal weight.",
+   "required_facts": [
+    {
+     "fact": "Model type is PRM",
+     "accept": [
+      "prm",
+      "process-supervised reward model",
+      "process reward model",
+      "process supervised"
+     ],
+     "chunk_ids": [
+      "lightman_2023_prm::s09::c00"
+     ]
+    },
+    {
+     "fact": "Accuracy and format rewards combined with equal weight",
+     "accept": [
+      "same weight",
+      "equal weight",
+      "equally weighted",
+      "summed",
+      "added together"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s06::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_r1::s06::c01",
+    "lightman_2023_prm::s09::c00"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-018",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which long-context recipe used roughly 5% of Llama-3.1's long-context data budget, and what fraction of original pretraining data did YaRN's fine-tuning need?",
+   "reference_answer": "The recipe is ProLong. YaRN reaches state of the art after fine-tuning on less than about 0.1% of the original pretraining data.",
+   "required_facts": [
+    {
+     "fact": "Recipe is ProLong",
+     "accept": [
+      "prolong",
+      "prolong-8b"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s04::c02"
+     ]
+    },
+    {
+     "fact": "YaRN needs under 0.1% of pretraining data",
+     "accept": [
+      "0.1%",
+      "0.1 percent"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s01::c02"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gao_2024_prolong::s04::c02",
+    "peng_2023_yarn::s01::c02"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-020",
+   "bucket": "A",
+   "shape": "hidden_target",
+   "question": "Which off-policy method matched DeepCoder on LiveCodeBench with about a third of the generations, and by what factor did InstructGPT's 1.3B model have fewer parameters than the 175B GPT-3 it outperformed?",
+   "reference_answer": "The method is OAPL. The 1.3B InstructGPT had over 100x fewer parameters than the 175B GPT-3.",
+   "required_facts": [
+    {
+     "fact": "Method is OAPL",
+     "accept": [
+      "oapl",
+      "optimal advantage-based policy optimization"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s02::c01"
+     ]
+    },
+    {
+     "fact": "100x fewer parameters",
+     "accept": [
+      "100x",
+      "100 times",
+      "over 100x",
+      "100x fewer"
+     ],
+     "chunk_ids": [
+      "ouyang_2022_instructgpt::s02::c03"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s02::c01",
+    "ouyang_2022_instructgpt::s02::c03"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-021",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Qwen reports that token-level importance ratios break down for MoE models under GRPO, while OAPL avoids importance ratios altogether. What MoE phenomenon makes the token ratios unreliable, and what kind of loss does OAPL reduce to in place of ratio-based updates?",
+   "reference_answer": "Expert-activation volatility: after a gradient update, a noticeable share of experts activated for the same response change, so token ratios fluctuate. OAPL instead reduces to a simple least-squares (squared regression) loss.",
+   "required_facts": [
+    {
+     "fact": "Expert-activation volatility in MoE",
+     "accept": [
+      "expert-activation volatility",
+      "expert activation volatility",
+      "experts activated",
+      "activated experts"
+     ],
+     "chunk_ids": [
+      "qwen_2025_gspo::s11::c00"
+     ]
+    },
+    {
+     "fact": "OAPL reduces to least-squares regression loss",
+     "accept": [
+      "least-squares",
+      "least squares",
+      "squared regression",
+      "regression loss"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s06::c00",
+    "qwen_2025_gspo::s11::c00"
+   ],
+   "answerable": true,
+   "notes": "Connects GSPO's MoE failure analysis to OAPL's ratio-free objective; each fact in a different paper.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-023",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "OAPL argues that PPO/GRPO-style clipping cannot always keep the policy near the old one, while DAPO modifies the upper clip bound. At which point of an update cycle does OAPL say clipping has no effect, and which tokens is DAPO's modification meant to help?",
+   "reference_answer": "OAPL notes that the first gradient update starts at pi = pi_old so nothing is clipped, and a large step can already drift far. DAPO's higher upper bound helps low-probability exploration tokens gain probability.",
+   "required_facts": [
+    {
+     "fact": "Clipping does not act on the first gradient update",
+     "accept": [
+      "first gradient",
+      "first update",
+      "first step",
+      "first gradient update"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s06::c01"
+     ]
+    },
+    {
+     "fact": "DAPO helps low-probability exploration tokens",
+     "accept": [
+      "low-probability",
+      "low probability",
+      "exploration tokens",
+      "unlikely tokens"
+     ],
+     "chunk_ids": [
+      "yu_2025_dapo::s08::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s06::c01",
+    "yu_2025_dapo::s08::c01"
+   ],
+   "answerable": true,
+   "notes": "Links two critiques of clipping in different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-024",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DPO rewrites the reward as beta times a log ratio plus a normalizing term, and OAPL writes beta times a log ratio of optimal to sampling policy as reward minus a related quantity. What quantity does OAPL subtract, and what term does DPO's Bradley-Terry comparison cancel?",
+   "reference_answer": "OAPL subtracts the optimal value function V*(x). In DPO the intractable partition function Z(x) cancels because Bradley-Terry only depends on a reward difference.",
+   "required_facts": [
+    {
+     "fact": "OAPL subtracts the optimal value function",
+     "accept": [
+      "optimal value function",
+      "value function",
+      "v*"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s05::c01"
+     ]
+    },
+    {
+     "fact": "DPO cancels the partition function",
+     "accept": [
+      "partition function",
+      "z(x)",
+      "log z"
+     ],
+     "chunk_ids": [
+      "rafailov_2023_dpo::s05::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s05::c01",
+    "rafailov_2023_dpo::s05::c01"
+   ],
+   "answerable": true,
+   "notes": "Parallel closed-form reparameterizations from two papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-026",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Both InstructGPT's PPO-ptx variant and ProLong's data recipe protect existing abilities by blending in a second data source. What does PPO-ptx blend into its RL updates, and what share of ProLong's final training mix is long-context data?",
+   "reference_answer": "PPO-ptx mixes in updates that increase the log likelihood of the pretraining distribution. ProLong's best mix is 60% long data and 40% short data.",
+   "required_facts": [
+    {
+     "fact": "PPO-ptx mixes pretraining-distribution likelihood updates",
+     "accept": [
+      "pretraining distribution",
+      "pretraining data",
+      "pretraining",
+      "pre-training"
+     ],
+     "chunk_ids": [
+      "ouyang_2022_instructgpt::s02::c05"
+     ]
+    },
+    {
+     "fact": "ProLong uses 60% long data",
+     "accept": [
+      "60%",
+      "60 percent",
+      "60:40",
+      "60/40"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s11::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ouyang_2022_instructgpt::s02::c05",
+    "gao_2024_prolong::s11::c00"
+   ],
+   "answerable": true,
+   "notes": "Analogous mixing strategies from two papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-030",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "Lightman et al. favor step-level supervision partly because outcome supervision lets models reach correct answers through some flawed behavior. What is that behavior, and what reasoning did DeepSeek give for skipping SFT before RL?",
+   "reference_answer": "Outcome-supervised models often use incorrect reasoning to reach the correct final answer. DeepSeek hypothesized that human-defined reasoning patterns may limit model exploration.",
+   "required_facts": [
+    {
+     "fact": "Correct answers reached via incorrect reasoning",
+     "accept": [
+      "incorrect reasoning",
+      "flawed reasoning",
+      "wrong reasoning",
+      "faulty reasoning"
+     ],
+     "chunk_ids": [
+      "lightman_2023_prm::s02::c01"
+     ]
+    },
+    {
+     "fact": "Human-defined patterns limit exploration",
+     "accept": [
+      "limit exploration",
+      "limit model exploration",
+      "limit the exploration",
+      "restrict exploration",
+      "human-defined reasoning"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s02::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_r1::s02::c01",
+    "lightman_2023_prm::s02::c01"
+   ],
+   "answerable": true,
+   "notes": "Two papers' arguments about human-defined reasoning supervision.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-031",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DAPO drops the KL term to the frozen reference policy. OAPL keeps a KL term but regularizes toward a different policy. Which policy does OAPL regularize toward, and why did DAPO consider the reference restriction unnecessary?",
+   "reference_answer": "OAPL regularizes toward the current (lagged) inference policy. DAPO argued a long-CoT model's distribution diverges significantly from the initial model, so the restriction is unnecessary.",
+   "required_facts": [
+    {
+     "fact": "OAPL regularizes toward the inference policy",
+     "accept": [
+      "inference policy",
+      "lagged inference policy",
+      "pi vllm",
+      "vllm policy",
+      "sampling policy"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s05::c00"
+     ]
+    },
+    {
+     "fact": "Long-CoT model diverges from initial model",
+     "accept": [
+      "diverge",
+      "diverges",
+      "diverge significantly",
+      "drift"
+     ],
+     "chunk_ids": [
+      "yu_2025_dapo::s05::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "oapl_2026_offpolicy_rlvr::s05::c00",
+    "yu_2025_dapo::s05::c00"
+   ],
+   "answerable": true,
+   "notes": "Different KL treatments in two papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-032",
+   "bucket": "A",
+   "shape": "distant_connection",
+   "question": "DPO initializes its reference policy as the SFT model when one exists. What does it do when no SFT model is available, and from which kind of policies does most of InstructGPT's comparison data come?",
+   "reference_answer": "Without an SFT model, DPO initializes the reference by maximizing the likelihood of preferred completions. Most of InstructGPT's comparison data comes from its supervised (SFT) policies.",
+   "required_facts": [
+    {
+     "fact": "Maximize likelihood of preferred completions",
+     "accept": [
+      "maximizing likelihood",
+      "maximizing the likelihood",
+      "maximum likelihood",
+      "likelihood of preferred",
+      "likelihood of the preferred"
+     ],
+     "chunk_ids": [
+      "rafailov_2023_dpo::s05::c04"
+     ]
+    },
+    {
+     "fact": "InstructGPT comparisons come from supervised policies",
+     "accept": [
+      "supervised policies",
+      "sft policies",
+      "supervised policy",
+      "sft policy"
+     ],
+     "chunk_ids": [
+      "ouyang_2022_instructgpt::s04::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "ouyang_2022_instructgpt::s04::c00",
+    "rafailov_2023_dpo::s05::c04"
+   ],
+   "answerable": true,
+   "notes": "Both papers tie preference data to the SFT policy; facts split.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-039",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What training length did ProLong use for its second 20B-token stage, and about what scale factor did Position Interpolation fine-tunes reach before degrading, according to YaRN?",
+   "reference_answer": "ProLong's second stage used 512K length. YaRN says PI fine-tunes only reached about s = 8 before outputs degraded.",
+   "required_facts": [
+    {
+     "fact": "512K training length",
+     "accept": [
+      "512k",
+      "512k tokens",
+      "512,000"
+     ],
+     "chunk_ids": [
+      "gao_2024_prolong::s03::c00"
+     ]
+    },
+    {
+     "fact": "PI reaches about scale factor 8",
+     "accept": [
+      "s = 8",
+      "s=8",
+      "scale factor of 8",
+      "scaling factor of 8",
+      "factor of 8",
+      "roughly 8",
+      "scale of 8"
+     ],
+     "chunk_ids": [
+      "peng_2023_yarn::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "gao_2024_prolong::s03::c00",
+    "peng_2023_yarn::s06::c00"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-040",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "How many outputs per question did DeepSeek-R1-Zero sample, and by what factor did OAPL cut training generations relative to DeepCoder?",
+   "reference_answer": "R1-Zero sampled 16 outputs per question. OAPL used roughly one third (3x fewer) of DeepCoder's generations.",
+   "required_facts": [
+    {
+     "fact": "16 outputs per question",
+     "accept": [
+      "16 outputs",
+      "16 samples",
+      "sixteen outputs",
+      "16 per question",
+      "sixteen"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s04::c01"
+     ]
+    },
+    {
+     "fact": "About one third the generations",
+     "accept": [
+      "one third",
+      "a third",
+      "1/3",
+      "3x fewer",
+      "three times fewer"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s02::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_r1::s04::c01",
+    "oapl_2026_offpolicy_rlvr::s02::c01"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-044",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Which parts of the model output does DeepSeek-R1's harmlessness reward evaluate, and what two operations does Constitutional AI's supervised stage apply to initial responses before finetuning?",
+   "reference_answer": "R1's harmlessness evaluation covers the entire response, including both the reasoning process and the summary. CAI's supervised stage has the model critique its responses and then revise them.",
+   "required_facts": [
+    {
+     "fact": "Entire response including reasoning and summary",
+     "accept": [
+      "entire response",
+      "whole response",
+      "reasoning process and summary",
+      "reasoning and summary",
+      "reasoning and the summary"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s09::c00"
+     ]
+    },
+    {
+     "fact": "CAI critiques its responses",
+     "accept": [
+      "critique",
+      "critiques",
+      "critiqued",
+      "critiquing"
+     ],
+     "chunk_ids": [
+      "bai_2022_constitutional_ai::s06::c00"
+     ]
+    },
+    {
+     "fact": "CAI revises its responses",
+     "accept": [
+      "revise",
+      "revises",
+      "revised",
+      "revision",
+      "revisions"
+     ],
+     "chunk_ids": [
+      "bai_2022_constitutional_ai::s06::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "bai_2022_constitutional_ai::s06::c00",
+    "deepseek_2025_r1::s09::c00"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-045",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "In DPO's KL-constrained objective, what does beta regulate, and what role does beta play in OAPL's value estimator?",
+   "reference_answer": "In DPO, beta controls the deviation from the base reference policy. In OAPL, beta acts as smoothing between the max reward (beta to 0) and the mean reward (beta to infinity).",
+   "required_facts": [
+    {
+     "fact": "DPO beta controls deviation from reference policy",
+     "accept": [
+      "reference policy",
+      "deviation from",
+      "divergence from",
+      "kl constraint"
+     ],
+     "chunk_ids": [
+      "rafailov_2023_dpo::s04::c02"
+     ]
+    },
+    {
+     "fact": "OAPL beta is smoothing",
+     "accept": [
+      "smoothing",
+      "smooth",
+      "smoothes"
+     ],
+     "chunk_ids": [
+      "oapl_2026_offpolicy_rlvr::s05::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "rafailov_2023_dpo::s04::c02",
+    "oapl_2026_offpolicy_rlvr::s05::c01"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "keep"
+  },
+  {
+   "id": "post-048",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "Roughly what percent of activated experts in Qwen3-30B-A3B-Base change after one RL gradient update, and what does DAPO's Dynamic Sampling filter out of each batch?",
+   "reference_answer": "About 10% of the experts change. Dynamic Sampling filters out prompts whose sampled outputs all have accuracy 1 or accuracy 0.",
+   "required_facts": [
+    {
+     "fact": "About 10% of experts change",
+     "accept": [
+      "10%",
+      "10 percent",
+      "ten percent"
+     ],
+     "chunk_ids": [
+      "qwen_2025_gspo::s11::c00"
+     ]
+    },
+    {
+     "fact": "Prompts with accuracy 0 or 1 are filtered",
+     "accept": [
+      "accuracy equal to 1",
+      "accuracy of 1",
+      "accuracy 1",
+      "accuracy of 0",
+      "accuracy 0",
+      "accuracy equal to 0",
+      "all correct",
+      "all incorrect",
+      "all wrong"
+     ],
+     "chunk_ids": [
+      "yu_2025_dapo::s09::c00"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "qwen_2025_gspo::s11::c00",
+    "yu_2025_dapo::s09::c00"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-053",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What percentage of the time were 175B InstructGPT outputs preferred to 175B GPT-3, and how many preference pairs did DeepSeek curate for its helpfulness reward model?",
+   "reference_answer": "175B InstructGPT was preferred 85% of the time. DeepSeek curated 66,000 preference pairs.",
+   "required_facts": [
+    {
+     "fact": "85% preference",
+     "accept": [
+      "85%",
+      "85 percent",
+      "85 ±",
+      "85±"
+     ],
+     "chunk_ids": [
+      "ouyang_2022_instructgpt::s02::c03"
+     ]
+    },
+    {
+     "fact": "66,000 pairs",
+     "accept": [
+      "66,000",
+      "66000",
+      "66k"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s09::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_r1::s09::c01",
+    "ouyang_2022_instructgpt::s02::c03"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  },
+  {
+   "id": "post-055",
+   "bucket": "A",
+   "shape": "named_chain",
+   "question": "What AIME score did DAPO's paper attribute to DeepSeek's RL on Qwen-32B, and what accuracy did R1-Zero reach on AIME 2024 with self-consistency decoding?",
+   "reference_answer": "DAPO cites 47 points for DeepSeek's RL on Qwen-32B. R1-Zero reached 86.7% with self-consistency decoding.",
+   "required_facts": [
+    {
+     "fact": "47 points",
+     "accept": [
+      "47 points",
+      "47"
+     ],
+     "chunk_ids": [
+      "yu_2025_dapo::s02::c00"
+     ]
+    },
+    {
+     "fact": "86.7% with self-consistency",
+     "accept": [
+      "86.7",
+      "86.7%"
+     ],
+     "chunk_ids": [
+      "deepseek_2025_r1::s07::c00",
+      "deepseek_2025_r1::s07::c01"
+     ]
+    }
+   ],
+   "gold_chunk_ids": [
+    "deepseek_2025_r1::s07::c00",
+    "deepseek_2025_r1::s07::c01",
+    "yu_2025_dapo::s02::c00"
+   ],
+   "answerable": true,
+   "notes": "Different papers.",
+   "hop_quality": "weak",
+   "verifier_verdict": "fix"
+  }
+ ]
+}
