@@ -44,6 +44,7 @@ def main() -> int:
     ap.add_argument("--candidate-k", type=int, default=None)
     ap.add_argument("--vector-k", type=int, default=3)
     ap.add_argument("--graph-k", type=int, default=3)
+    ap.add_argument("--selector", action="store_true", help="final passages chosen by the coverage selector (graph paths as hints for ArchGraph)")
     ap.add_argument("--raw-question", action="store_true", help="vector lane searches the raw question, not the router rewrite")
     ap.add_argument("--hybrid", action="store_true", help="trace the Hybrid RAG baseline instead (top 6, uses --candidate-k)")
     args = ap.parse_args()
@@ -65,6 +66,12 @@ def main() -> int:
     svc.engine.unified_rerank = args.unified
     svc.engine.vector_candidate_k = args.candidate_k
     svc.engine.vector_use_question = args.raw_question
+    selector = None
+    if args.selector:
+        from src.retrieval.evidence_selector import CoverageSelector
+        selector = CoverageSelector(client=client, max_candidates=30, max_passage_chars=args.rerank_chars)
+        if not args.hybrid:
+            svc.engine.coverage_selector = selector
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{args.tag}_k{args.key_index}.jsonl"
     done = {json.loads(l)["qid"] for l in path.read_text(encoding="utf-8").splitlines() if l.strip()} if path.exists() else set()
@@ -74,8 +81,13 @@ def main() -> int:
                 if q["id"] in done:
                     continue
                 if args.hybrid:
-                    hits = svc.corpus.vectors.search_hybrid_reranked(q["question"], top_k=6, candidate_k=args.candidate_k or 15, reranker=rr)
-                    ids = [h.chunk_id for h in hits]
+                    if selector is not None:   # Hybrid RAG + the same selector, no graph hints
+                        cands = svc.corpus.vectors.search_hybrid_rrf(q["question"], top_k=args.candidate_k or 20)
+                        pick, _ = selector.select(q["question"], [c.context_prefixed_text for c in cands], k=6)
+                        ids = [cands[i].chunk_id for i in pick]
+                    else:
+                        hits = svc.corpus.vectors.search_hybrid_reranked(q["question"], top_k=6, candidate_k=args.candidate_k or 15, reranker=rr)
+                        ids = [h.chunk_id for h in hits]
                     fh.write(json.dumps({"qid": q["id"], "gold_chunk_ids": q["gold_chunk_ids"], "final_context": ids, "pipeline_trace": {}}) + "\n")
                     fh.flush()
                     print(f"[{n}/{len(qs)}] {q[chr(105)+chr(100)]} hybrid gold {len(set(q[chr(103)+chr(111)+chr(108)+chr(100)+chr(95)+chr(99)+chr(104)+chr(117)+chr(110)+chr(107)+chr(95)+chr(105)+chr(100)+chr(115)]) & set(ids))}", flush=True)

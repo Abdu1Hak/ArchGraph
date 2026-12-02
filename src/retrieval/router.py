@@ -915,6 +915,7 @@ class GraphVectorEngine:
         final_k: int = 6,
         vector_candidate_k: Optional[int] = None,
         vector_use_question: bool = False,
+        coverage_selector: Optional[Any] = None,
     ) -> None:
         # unified_rerank: graph-lane candidates (graph_pool_k) and vector-lane candidates are scored together by
         # the vector store's reranker in ONE call and the best `final_k` kept. Without it, graph chunks are
@@ -926,6 +927,10 @@ class GraphVectorEngine:
         self.final_k = final_k
         self.vector_candidate_k = vector_candidate_k
         self.vector_use_question = vector_use_question  # search with the user question, not the router rewrite
+        # coverage_selector (src/retrieval/evidence_selector.py): when set, the final passages are chosen by one
+        # LLM call that must cover every part of the question, from the first-stage vector candidates plus the
+        # graph candidates, with the selected graph paths given as hints. Takes precedence over unified_rerank.
+        self.coverage_selector = coverage_selector
         self.router = router
         self.reranker = reranker or TokenInteractionReranker()
         self.catalog = catalog or CypherTemplateCatalog(reranker=self.reranker)
@@ -1800,7 +1805,10 @@ class GraphVectorEngine:
                 })
             eg_trace["latency_ms"] = round((time.perf_counter() - t_eg0) * 1000, 3)
 
-        unified_trace = self._unified_rerank_merge(question, res) if self.unified_rerank else None
+        if self.coverage_selector is not None:
+            unified_trace = self._coverage_select_merge(question, res, vec_query)
+        else:
+            unified_trace = self._unified_rerank_merge(question, res) if self.unified_rerank else None
         vec_ids = {c.chunk_id for c in res.vector_chunks}
         graph_ids = {c.chunk_id for c in res.supporting_chunks}
         res.pipeline_trace = {
@@ -1826,6 +1834,49 @@ class GraphVectorEngine:
         if unified_trace is not None:
             res.pipeline_trace["unified_rerank"] = unified_trace
         return res
+
+    def _coverage_select_merge(self, question: str, res: RetrievalResult, vec_query: str) -> Optional[Dict[str, Any]]:
+        """Choose the final passages with one coverage-aware LLM call over vector + graph candidates.
+
+        Pool (prior order): the reranked vector chunks, the graph-lane chunks, then the remaining first-stage
+        hybrid candidates. The selected graph paths are given to the selector as hints about which parts the
+        question has. Selected chunks are returned to the lane they came from, scored by selection order so the
+        prompt lists the most important passage first.
+        """
+        sel = self.coverage_selector
+        t0 = time.perf_counter()
+        in_v = {c.chunk_id for c in res.vector_chunks}
+        in_g = {c.chunk_id for c in res.supporting_chunks}
+        pool: Dict[str, RetrievedChunk] = {}
+        for c in list(res.vector_chunks) + list(res.supporting_chunks):
+            pool.setdefault(c.chunk_id, c)
+        depth = int(self.vector_candidate_k or 20)
+        for c in self.router.vectors.search_hybrid_rrf(vec_query, top_k=depth):
+            if c.chunk_id not in pool:
+                pool[c.chunk_id] = c
+                in_v.add(c.chunk_id)
+        ids = list(pool)[: sel.max_candidates]
+        hints: List[str] = []
+        tr = res.template_result
+        if tr is not None and tr.paths:
+            for path in tr.paths[:3]:
+                for h in path:
+                    txt = verbalize_hop(h)
+                    if txt and txt not in hints:
+                        hints.append(txt)
+        picked, trace = sel.select(question, [pool[i].context_prefixed_text for i in ids], k=self.final_k, hints=hints)
+        chosen = [ids[i] for i in picked]
+        n = max(len(chosen), 1)
+        res.vector_chunks = [replace(pool[i], score=round(1.0 - 0.05 * r / n, 4), rank=r + 1)
+                             for r, i in enumerate(chosen) if i in in_v]
+        res.supporting_chunks = [replace(pool[i], score=round(1.0 - 0.05 * r / n, 4), rank=r + 1)
+                                 for r, i in enumerate(chosen) if i in in_g]
+        kept = set(chosen)
+        return {
+            "mode": "coverage_selector", "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
+            "pool": len(ids), "kept": len(kept), "graph_kept": len(kept & in_g), "vector_kept": len(kept & in_v),
+            "hints": len(hints), "needs": trace.get("needs", []), "fallback": trace.get("fallback", False),
+        }
 
     def _unified_rerank_merge(self, question: str, res: RetrievalResult) -> Optional[Dict[str, Any]]:
         """Score graph and vector candidates together (one reranker call), keep the best `final_k`.
