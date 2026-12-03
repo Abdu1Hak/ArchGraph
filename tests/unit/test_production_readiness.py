@@ -369,7 +369,9 @@ def _live_like_service(tmp_path, router_text: str):
     from src.api.main import RagService
     from src.generation.synthesizer import GeminiGeneratorLLM, GroundedAnswerSynthesizer
     from src.ingestion.offline_demo import build_offline_corpus
-    from src.retrieval.router import GeminiRouterLLM, GraphVectorEngine, QueryRouter
+    from src.retrieval.router_llm import GeminiRouterLLM
+    from src.retrieval.engine import GraphVectorEngine
+    from src.retrieval.router import QueryRouter
 
     c = build_offline_corpus()
     emb_client = FakeEmbedClient()
@@ -425,7 +427,7 @@ def test_live_router_never_falls_back_to_heuristic(tmp_path) -> None:
     from fastapi.testclient import TestClient
 
     from src.api.main import QueryRequest, create_app
-    from src.retrieval.router import RouterUnavailableError
+    from src.retrieval.router_llm import RouterUnavailableError
 
     svc, _ = _live_like_service(tmp_path, "this is not json")
     with pytest.raises(RouterUnavailableError):

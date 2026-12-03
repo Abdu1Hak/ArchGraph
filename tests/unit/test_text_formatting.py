@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-from types import SimpleNamespace
 
 import pytest
 
@@ -23,8 +22,8 @@ from src.generation.text_normalizer import (
     clean_passage_text,
 )
 from src.ingestion.offline_demo import build_offline_corpus
-from src.retrieval.router import GraphVectorEngine, QueryRouter
-from src.stores.pgvector_store import RetrievedChunk
+from src.retrieval.engine import GraphVectorEngine
+from src.retrieval.router import QueryRouter
 
 ROOT = Path(__file__).resolve().parents[2]
 PANELS_JS = ROOT / "src" / "api" / "static" / "panels.js"

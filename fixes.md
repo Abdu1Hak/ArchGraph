@@ -5,7 +5,7 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 **Status legend:** `ADOPTED` = part of the frozen benchmark configuration, switched on by a script flag. `OFF` = code exists, default off, no measured gain. `FIXED` = bug or measurement error corrected in place. `TOOLING` = scripts and infrastructure.
 **Evidence quality:** `A` clean same-session comparison on 70+ questions or 3 repeats. `B` clean but small (fewer than 40 questions) or a single run. `C` some runs in the comparison silently used a second model after a key's daily quota ran out, or the metric was later found flawed. `D` code reading or offline analysis only.
 
-**Important:** every retrieval fix below is **off by default in `src/`**. The running app (`RagService.live()`) still behaves as before; the fixes are enabled only by the flags that `scripts/benchmark_v2.py` and `scripts/bench_v2_diag_retrieval.py` pass. Last full test run: 262 passed.
+**Important:** every retrieval fix below is **off by default in `src/`**. The running app (`RagService.live()`) still behaves as before; the fixes are enabled only by the flags that `scripts/benchmark/v2/run.py` and `scripts/benchmark/v2/diag_retrieval.py` pass. Last full test run: 262 passed.
 
 ---
 
@@ -36,7 +36,7 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 - **Results.**
   - Hybrid RAG, 71 dev questions, gold-paragraph recall in the final 6 passages: **69% to 75%** (some runs mixed in a second model, evidence C). In a later clean session the deeper reranker scored **77%** (all-gold on 41 of 71 questions).
   - Because Hybrid RAG gains too, this fix narrows rather than widens ArchGraph-RAG's lead.
-- **Files.** `src/retrieval/router.py` (`vector_candidate_k`), `scripts/benchmark_v2.py`, `scripts/bench_v2_diag_retrieval.py`.
+- **Files.** `src/retrieval/engine.py` (`vector_candidate_k`), `scripts/benchmark/v2/run.py`, `scripts/benchmark/v2/diag_retrieval.py`.
 
 ### F2. Graph and vector chunks were scored on different scales (`unified_rerank`)
 - **Problem.** Graph-lane chunks were ranked by a local word-overlap scorer. The merge in `assemble_context` divides those scores by the best graph score, so the top graph chunk always scored 1.0, while vector chunks carried raw Gemini scores around 0.3-0.5. In the 6-passage merge, graph chunks therefore always outranked vector chunks regardless of relevance. The two lanes also had fixed 3 + 3 slots.
@@ -51,13 +51,13 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 | Hybrid RAG + deeper reranker, same session | 77% | 41 / 71 |
 
   Evidence: the 56% base run was clean; the 67% run had 3 fallback-model lines; the 79% and 77% runs were clean. The honest reading is that this fix and F1/F3 brought ArchGraph-RAG level with Hybrid RAG, not past it.
-- **Files.** `src/retrieval/router.py` (`_unified_rerank_merge`).
+- **Files.** `src/retrieval/engine.py` (`_unified_rerank_merge`).
 
 ### F3. The router's rewritten query lost recall (`vector_use_question`)
 - **Problem.** The vector lane searched `RoutingDecision.vector_subquery` (an LLM rewrite), while Hybrid RAG searched the raw question. For multi-part questions the rewrite appears to keep the keywords of one part. I did not read the individual rewrites, so the mechanism is a hypothesis.
 - **Fix.** Engine option `vector_use_question`; the graph lane still uses the router's `graph_subquery`.
 - **Result.** 62 paired dev questions, unified rerank on, gold recall **66% (rewrite) to 76% (raw)**, all-gold 29 to 36 questions. The raw-question run was cut short by quota and its last questions ran partly on a fallback model (evidence C), so treat the size of the gain as approximate.
-- **Files.** `src/retrieval/router.py`.
+- **Files.** `src/retrieval/engine.py`.
 
 ### F4. Answer prompt v2 (shared by all systems)
 - **Problem.** The original prompt told the generator to decline unless something in the context related to the topic. With partial evidence all three systems declined often: on chain-dev 18, 17 and 13 of 36 questions for Hybrid RAG, HippoRAG 2 and ArchGraph-RAG.
@@ -71,7 +71,7 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 | ArchGraph-RAG | 44% | 44% | 13 / 9 |
 
   Under v1, ArchGraph-RAG beat Hybrid RAG 6 to 0 on questions only one system passed (exact McNemar p = 0.031). Under v2 it was 3 to 3 (p = 1.0). So **the v1 advantage was largely an artefact of how often each system declined**, not of better evidence.
-- **Files.** `src/generation/synthesizer.py`, `scripts/benchmark_v2.py`.
+- **Files.** `src/generation/synthesizer.py`, `scripts/benchmark/v2/run.py`.
 
 ---
 
@@ -79,7 +79,7 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 
 ### F5. "Context" included chunks the model never read
 - **Problem.** The result field `context_chunk_ids` merges passage IDs with IDs cited only by graph facts. A fact cites a chunk, but only the passage text is in the prompt. ArchGraph-RAG's "all gold in context" was therefore inflated, because baselines have no graph facts.
-- **Fix.** `scripts/benchmark_v2.py` now also records `passage_chunk_ids` (readable) and `fact_chunk_ids`. For older result files the readable IDs are recovered as the first `len(passage_papers)` entries of `context_chunk_ids`. The retrieval-only diagnostics always used passages.
+- **Fix.** `scripts/benchmark/v2/run.py` now also records `passage_chunk_ids` (readable) and `fact_chunk_ids`. For older result files the readable IDs are recovered as the first `len(passage_papers)` entries of `context_chunk_ids`. The retrieval-only diagnostics always used passages.
 - **Result (frozen chain-test, repeat 1, 50 questions).**
 
 | | All gold, as reported | All gold, readable | Readable gold recall |
@@ -103,13 +103,13 @@ Every change made during the benchmark-v2 work: the problem it addressed, what w
 
 | Problem | Fix | Where |
 |---|---|---|
-| Five processes started together deadlocked Postgres (`ALTER TABLE` schema check) | Staggered startup (7-18 s apart). This is a workaround; the root cause in the store's schema check is untouched | `scripts/bench_v2_launch.ps1`, `bench_v2_repeats.ps1` |
+| Five processes started together deadlocked Postgres (`ALTER TABLE` schema check) | Staggered startup (7-18 s apart). This is a workaround; the root cause in the store's schema check is untouched | `scripts/benchmark/v2/launch.ps1`, `bench_v2_repeats.ps1` |
 | SQLite embedding cache locked under concurrent writers | `timeout=60` on the connection | `src/stores/embedders.py` |
 | One key exhausted its quota and its process hung | `--use-key` to run a shard on another key; audit uses claim files so surviving keys take over | `bench_v2_noctx_filter.py`, `bench_v2_audit.py` |
 | Long waits in one tool call killed background processes | Repeats run under one detached driver script | `bench_v2_repeats.ps1` |
-| Benchmark time and cost | Five keys in parallel, one process each, resumable checkpoints | `scripts/benchmark_v2.py` |
-| Judge noise and cost | Faithfulness judge switched off in v2 runs (it makes no API calls but was noisy) | `scripts/benchmark_v2.py` |
-| Progress visibility | Monitor script appends to `update.md` every 20 minutes | `scripts/bench_v2_monitor.ps1` |
+| Benchmark time and cost | Five keys in parallel, one process each, resumable checkpoints | `scripts/benchmark/v2/run.py` |
+| Judge noise and cost | Faithfulness judge switched off in v2 runs (it makes no API calls but was noisy) | `scripts/benchmark/v2/run.py` |
+| Progress visibility | Monitor script appends to `update.md` every 20 minutes | `scripts/benchmark/v2/monitor.ps1` |
 
 ---
 
@@ -185,7 +185,7 @@ Paired bootstrap over questions: ArchGraph-RAG minus Hybrid RAG **+5.3 points [-
 | "pt is not defined" in the flow view (`funnel.js`) | `pt` was used outside its scope after every answer; now returned from `normalizeTrace` and destructured |
 | Sample-question cards: white sub-heading removed, tag restyled grey, card text lightened | Requested UI polish |
 | Citation tags in answers restyled grey | Requested UI polish; asset version bumped (`?v=14`) so browsers refetch |
-| README rewritten around real UI screenshots (`scripts/capture_figures.py`), result charts (`make_report_figures.py`), `docs/architecture.md`; phase guides and the old flow doc deleted | The old README read as generated and used a Mermaid diagram instead of the real flow view |
+| README rewritten around real UI screenshots (`scripts/report/capture_figures.py`), result charts (`scripts/report/make_figures.py`), `docs/architecture.md`; phase guides and the old flow doc deleted | The old README read as generated and used a Mermaid diagram instead of the real flow view |
 
 ---
 

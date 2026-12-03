@@ -19,7 +19,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
-import json
 import re
 from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Set, Tuple
 
@@ -32,7 +31,8 @@ from src.generation.synthesizer import GroundedAnswer, GroundedAnswerSynthesizer
 from src.ingestion.rate_limiter import AllModelsExhaustedError
 from src.retrieval.cypher_templates import CypherTemplateCatalog, CypherTemplateId, TemplateResult, validate_params
 from src.retrieval.ppr import PLUMBING_RELATIONS, _run_pagerank
-from src.retrieval.router import QueryIntent, RetrievalResult, RouteType, RoutingDecision
+from src.retrieval.routing_models import QueryIntent, RouteType, RoutingDecision
+from src.retrieval.engine import RetrievalResult
 from src.retrieval.verbalizer import REL_PHRASES, verbalize_hop
 from src.stores.pgvector_store import CrossEncoderReranker, RetrievedChunk, TokenInteractionReranker
 

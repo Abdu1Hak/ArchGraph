@@ -38,3 +38,11 @@ Thumbs.db
 data/benchmark/v2/logs/
 data/benchmark/v2/audit/claims/
 data/benchmark/v2/diag/
+
+# Regenerable benchmark scratch and intermediates (see data/benchmark/v2/README.md)
+update.md
+data/benchmark/v2/chunks/
+data/benchmark/v2/drafts/
+data/benchmark/v2/verify*/
+data/benchmark/v2/noctx*/
+data/benchmark/v2/audit*/

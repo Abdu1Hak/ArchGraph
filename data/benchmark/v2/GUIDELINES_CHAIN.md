@@ -24,7 +24,7 @@ The question must NOT be answerable by searching for the question's words alone:
 
 ## Mechanical check (run it, fix every error)
 
-    .\.venv\Scripts\python.exe scripts/bench_v2_chain_check.py data/benchmark/v2/drafts/<yourfile>.jsonl
+    .\.venv\Scripts\python.exe -m scripts.benchmark.v2.chain_check data/benchmark/v2/drafts/<yourfile>.jsonl
 
 It runs the standard validator plus: bridge present in 2+ papers' gold chunks, bridge absent from the question, and a **lexical-hardness check**: a BM25 search of the question over all chunks must rank at least one gold chunk in the top 15 (the anchor) and at least one gold chunk below rank 25 (the hidden hop). If the P2 chunk ranks in the top 25, the question is too easy: make the description of the bridge vaguer, or ask for a detail of P2 that the question's wording does not echo.
 

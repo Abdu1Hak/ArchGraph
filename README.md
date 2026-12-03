@@ -62,7 +62,7 @@ The graph is sparse. Half of the semantic edges are `EVALUATED_ON` or `INTRODUCE
 
 ### Setup
 
-Four systems answered the same 24 questions on the same live stack (Neo4j + pgvector + `gemini-3.5-flash-lite`), for 96 queries in total. The questions were drawn from the 106-question [QUESTION_BANK.md](QUESTION_BANK.md), four in each of six types: single-hop, two-hop, three-hop cross-paper, implicit bridge, aggregation/caveat, and out-of-scope.
+Four systems answered the same 24 questions on the same live stack (Neo4j + pgvector + `gemini-3.5-flash-lite`), for 96 queries in total. The questions were drawn from the 106-question [question_bank.md](data/benchmark/legacy/question_bank.md), four in each of six types: single-hop, two-hop, three-hop cross-paper, implicit bridge, aggregation/caveat, and out-of-scope.
 
 | System | What it is |
 |---|---|
@@ -73,7 +73,7 @@ Four systems answered the same 24 questions on the same live stack (Neo4j + pgve
 
 The three baselines are re-implementations in [competitor_baselines.py](src/evaluation/competitor_baselines.py), not the original authors' code. Hybrid RAG gets the same 6-passage budget as ArchGraph-RAG.
 
-**Metrics** ([benchmark_live_4way.py](scripts/benchmark_live_4way.py)):
+**Metrics** ([live_4way.py](scripts/benchmark/live_4way.py) and [live_eval.py](src/evaluation/live_eval.py)):
 
 | Metric | Definition |
 |---|---|
@@ -84,7 +84,7 @@ The three baselines are re-implementations in [competitor_baselines.py](src/eval
 | Faithfulness | LLM judge of claim support against the cited chunks. Treated as noisy (see Finding 4). |
 | Cost | Projected from measured tokens at the rates in `.env`, not from billed amounts. Latency excludes time spent sleeping in the free-tier rate limiter. |
 
-Raw results: [live_35p_results.json](data/benchmark/live_35p_results.json). Questions and gold concept groups: [live_35p_eval_24.json](data/benchmark/live_35p_eval_24.json). Paired statistics: [bench_stats.json](docs/figures/bench_stats.json).
+Raw results: [live_35p_results.json](data/benchmark/legacy/live_35p_results.json). Questions and gold concept groups: [live_35p_eval_24.json](data/benchmark/legacy/live_35p_eval_24.json). Paired statistics: [bench_stats.json](docs/figures/bench_stats.json).
 
 ### Results by question type
 
@@ -183,8 +183,8 @@ copy .env.example .env                       # then set GEMINI_API_KEY
 python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt
 
 # Ingest the 35-paper corpus (prints a cost estimate first; capped at $1)
-.\.venv\Scripts\python.exe scripts/ingest_phase1.py --dry-run-budget
-.\.venv\Scripts\python.exe scripts/ingest_phase1.py --seed-only --index-vectors --max-budget-usd 1.00
+.\.venv\Scripts\python.exe -m scripts.ingest --dry-run-budget
+.\.venv\Scripts\python.exe -m scripts.ingest --seed-only --index-vectors --max-budget-usd 1.00
 
 # Web UI at http://127.0.0.1:8000
 $env:RAG_MODE="live"; .\.venv\Scripts\python.exe -m uvicorn src.api.main:app
@@ -194,12 +194,12 @@ $env:RAG_MODE="live"; .\.venv\Scripts\python.exe -m uvicorn src.api.main:app
 
 ```powershell
 $env:PYTHONPATH=(Get-Location).Path
-.\.venv\Scripts\python.exe -u scripts/benchmark_live_4way.py --no-resume      # about 27 min on the free tier
-.\.venv\Scripts\python.exe scripts/benchmark_live_4way.py --summarize-only
-.\.venv\Scripts\python.exe scripts/make_report_figures.py                     # charts + paired stats from the results JSON
+.\.venv\Scripts\python.exe -u -m scripts.benchmark.live_4way --no-resume      # about 27 min on the free tier
+.\.venv\Scripts\python.exe -m scripts.benchmark.live_4way --summarize-only
+.\.venv\Scripts\python.exe -m scripts.report.make_figures                     # charts + paired stats from the results JSON
 
 # UI screenshots (server must be running; needs `pip install playwright` and Microsoft Edge)
-.\.venv\Scripts\python.exe scripts/capture_figures.py
+.\.venv\Scripts\python.exe -m scripts.report.capture_figures
 
 # Tests
 .\.venv\Scripts\python.exe -m pytest -q
@@ -212,13 +212,14 @@ $env:PYTHONPATH=(Get-Location).Path
 | Path | Contents |
 |---|---|
 | [src/ingestion](src/ingestion) | PDF fetch, chunking, LLM extraction, entity resolution, ingestion pipeline |
-| [src/retrieval](src/retrieval) | Router and `GraphVectorEngine`, Cypher templates, PPR, evidence-gap loop, subject gate, coreference |
-| [src/generation](src/generation) | Context assembly, generator, citation gate ladder |
+| [src/retrieval](src/retrieval) | One module per stage: [`routing_models.py`](src/retrieval/routing_models.py) (route and intent types), [`router_llm.py`](src/retrieval/router_llm.py) (Gemini and offline router LLMs), [`router.py`](src/retrieval/router.py) (`QueryRouter`: entity linking, subject gate, template choice), [`engine.py`](src/retrieval/engine.py) (`GraphVectorEngine`: traversal, PPR, evidence-gap loop), plus Cypher templates, PPR, subject gate, coreference and opt-in experiments |
+| [src/generation](src/generation) | Context assembly, generator prompts, citation gate ladder |
 | [src/stores](src/stores) | Neo4j and pgvector stores, embedders, rerankers |
-| [src/evaluation](src/evaluation) | Benchmark runner, competitor baselines, faithfulness judge |
+| [src/evaluation](src/evaluation) | Per-question grading and run summaries (`live_eval.py`), statistics (`stats.py`), competitor baselines, faithfulness judge |
 | [src/api](src/api) | FastAPI service and the web UI (`static/`) |
-| [scripts](scripts) | Ingestion, benchmarks, figure generation, UI capture |
-| [data/benchmark](data/benchmark) | Live 24-question set and results, earlier offline sets |
+| [scripts](scripts) | Run with `python -m scripts.<name>`: `ingest`; `benchmark/` (v1 runner, offline ablation, and `v2/` question pipeline, runner, reports); `report/` (README figures) |
+| [data/benchmark](data/benchmark) | [`v2/`](data/benchmark/v2): frozen test, dev and chain question sets, guidelines, and run results. [`legacy/`](data/benchmark/legacy): the first 24-question benchmark and the offline sets |
 | [data/manifest](data/manifest) | Corpus manifests and seed aliases |
 | [docs](docs) | [Architecture reference](docs/architecture.md) and [figures](docs/figures/) |
-| [tests](tests) | Unit tests |
+| [fixes.md](fixes.md) | Log of every fix with its measured result |
+| [tests](tests) | Unit tests, named by component |

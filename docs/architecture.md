@@ -2,7 +2,7 @@
 
 This document describes the full retrieval path, from a user question to a cited answer, with the parameters each stage uses. The [README](../README.md) has the project summary and benchmark results.
 
-All figures are screenshots of the running web UI. [`scripts/capture_figures.py`](../scripts/capture_figures.py) captured them with a headless browser, and the raw `/query` response for each one sits next to it in [`figures/`](figures/). [`figures/manifest.json`](figures/manifest.json) records the commit, capture time and how each run was selected.
+All figures are screenshots of the running web UI. [`scripts/report/capture_figures.py`](../scripts/report/capture_figures.py) captured them with a headless browser, and the raw `/query` response for each one sits next to it in [`figures/`](figures/). [`figures/manifest.json`](figures/manifest.json) records the commit, capture time and how each run was selected.
 
 **Contents**
 1. [Corpus and knowledge graph](#1-corpus-and-knowledge-graph)
@@ -65,7 +65,7 @@ Extraction quality has not been measured. No sample of extracted triples has bee
 
 ## 3. Runtime overview and flow patterns
 
-`GraphVectorEngine.retrieve()` ([`router.py`](../src/retrieval/router.py)) runs the vector lane before graph traversal, because the top vector hits seed the graph lane. The two lanes depend on each other and do not run in parallel.
+`GraphVectorEngine.retrieve()` ([`engine.py`](../src/retrieval/engine.py)) runs the vector lane before graph traversal, because the top vector hits seed the graph lane. The two lanes depend on each other and do not run in parallel.
 
 ![Full architecture view for the L10 query](figures/l10_flow_full.png)
 *"Full Architecture" view for benchmark question L10. Every stage is drawn: stages on the active path are lit, and stages this query skipped are dimmed. The numbered blocks match the stage reference in Section 4.*
@@ -104,7 +104,7 @@ Entities the router LLM emits are resolved the same way before template slots ar
 
 ### Stage 3: router and subject gate
 
-`GeminiRouterLLM.classify()` makes one structured JSON call. In live mode there is no heuristic fallback. The output (`RouterLLMOutput`) contains:
+`GeminiRouterLLM.classify()` ([`router_llm.py`](../src/retrieval/router_llm.py)) makes one structured JSON call. In live mode there is no heuristic fallback. The output (`RouterLLMOutput`) contains:
 
 - `query_intent`: `SINGLE_FACT_DEFINITION`, `LINEAGE_MULTI_HOP`, `MODEL_OR_COMPONENT_COMPARISON`, `BOTTLENECK_TRACE`, `CORPUS_AGGREGATION`, `UNSTRUCTURED_GRAPH_EXPLORATION` or `UNSUPPORTED_DOMAIN`
 - `route`: `VECTOR_ONLY`, `GRAPH_ONLY`, `HYBRID_PARALLEL` or `OUT_OF_SCOPE`
@@ -269,11 +269,11 @@ The router chose `T5_CORPUS_AGGREGATION`, so bridging and PPR were skipped. The 
 
 | Parameter | Value | Location |
 |---|---|---|
-| Router confidence floor | 0.78 | `router.py` `CONFIDENCE_FLOOR` |
-| Tier-3 semantic link threshold | 0.78 | `router.py` `min_semantic_sim` |
+| Router confidence floor | 0.78 | `router.py` `CONFIDENCE_FLOOR` (`QueryRouter`) |
+| Tier-3 semantic link threshold | 0.78 | `router.py` `min_semantic_sim` (`QueryRouter`) |
 | Dense / BM25 candidates | 20 / 20 | `pgvector_store.py` |
 | RRF `k`, fused pool | 60, 15 | `pgvector_store.py` |
-| Reranked passages kept | `vector_top_k` (default 3; 6 in the live UI captures). Top 3 export Seed B, top 2 export Endpoint B | `router.py` |
+| Reranked passages kept | `vector_top_k` (default 3; 6 in the live UI captures). Top 3 export Seed B, top 2 export Endpoint B | `engine.py` |
 | Template `LIMIT` | 50 (T5: 200, max 500) | `cypher_templates.py` |
 | Bridging pairs | `endpoints_a[:3] × endpoints_b[:4]`, `LIMIT 10` each | `router.py` |
 | PPR `alpha`, seed weights | 0.85; A = 1.0, B = 0.6 | `ppr.py` |
@@ -281,7 +281,7 @@ The router chose `T5_CORPUS_AGGREGATION`, so bridging and PPR were skipped. The 
 | PPR path bonuses | A↔B 2-hop 1.25×, seed↔seed 1.15×; top 5 paths | `ppr.py` |
 | Path length penalty | 0.25 × max one-hop score × (hops − 1) | `router.py` |
 | Diversity weights | +0.25 entity coverage, +0.15 clause coverage, −0.30 edge Jaccard, −0.20 chunk Jaccard | `router.py` |
-| Graph chunks kept | `graph_top_k = 3` | `router.py` |
+| Graph chunks kept | `graph_top_k = 3` | `engine.py` |
 | Evidence-gap turns | `HARD_MAX_TURNS = 2` | `evidence_gap.py` |
 | Dual-lane bonus | +0.05 | `synthesizer.py` |
 | Max context passages | 6 | `synthesizer.py` |

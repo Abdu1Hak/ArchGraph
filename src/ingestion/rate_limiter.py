@@ -26,7 +26,7 @@ import logging
 import re
 import threading
 import time
-from typing import Any, Callable, Deque, Dict, Iterable, List, Optional, Sequence, Set, Tuple, TypeVar
+from typing import Callable, Deque, Dict, Iterable, List, Optional, Sequence, Set, Tuple, TypeVar
 
 logger = logging.getLogger(__name__)
 T = TypeVar("T")

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import re
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 # Anything that looks like a chunk citation, including malformed / invented ones.
 _CHUNK_ID_PAT = r"[A-Za-z0-9_.\-]+::[A-Za-z0-9_.:\-]+"

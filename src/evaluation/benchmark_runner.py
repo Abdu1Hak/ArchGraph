@@ -31,26 +31,20 @@ from src.config import settings
 from src.evaluation.faithfulness import evaluate_faithfulness
 from src.generation.citation_validator import CITATION_RE, normalize_citation_brackets
 from src.generation.synthesizer import (
-    GENERATION_SYSTEM_PROMPT,
     GroundedAnswer,
     GroundedAnswerSynthesizer,
     OfflineGroundedGeneratorLLM,
 )
 from src.ingestion.chunker import estimate_tokens
 from src.ingestion.cost_estimator import CostBudgetEstimator, ExtractionCache
-from src.retrieval.router import (
-    ROUTER_SYSTEM_PROMPT,
-    GraphVectorEngine,
-    QueryIntent,
-    QueryRouter,
-    RetrievalResult,
-    RouteType,
-    RoutingDecision,
-)
+from src.retrieval.router_llm import ROUTER_SYSTEM_PROMPT
+from src.retrieval.engine import GraphVectorEngine, RetrievalResult
+from src.retrieval.routing_models import QueryIntent, RouteType, RoutingDecision
+from src.retrieval.router import QueryRouter
 
 STRATA = ("single_hop", "two_hop", "three_hop", "aggregation", "out_of_scope")
 STRESS_TYPES = ("direct", "paraphrased", "implicit_bridge", "caveat_trap", "cross_pillar", "out_of_scope")
-DEFAULT_QUESTIONS = Path(__file__).resolve().parents[2] / "data" / "benchmark" / "phase5_eval_questions.json"
+DEFAULT_QUESTIONS = Path(__file__).resolve().parents[2] / "data" / "benchmark" / "legacy" / "phase5_eval_questions.json"
 
 
 # ---------------------------------------------------------------------------

@@ -9,7 +9,7 @@ POST /query      optional `mode` = offline | gemini | live and `generation_model
 RAG_MODE=offline (default): in-memory corpus (all 50 papers; RAG_OFFLINE_CORPUS=seed for the 12 seed
 papers), offline generator, no Docker or API key needed; RAG_GENERATOR=gemini swaps in GeminiGeneratorLLM.
 RAG_MODE=live: Neo4j + pgvector (GeminiEmbedder) + GeminiRouterLLM + GeminiGeneratorLLM; startup fails
-with a list of every unmet dependency. Ingest first with scripts/ingest_phase1.py --index-vectors.
+with a list of every unmet dependency. Ingest first with scripts/ingest.py --index-vectors.
 """
 
 from __future__ import annotations
@@ -40,7 +40,10 @@ from src.generation.synthesizer import (
     clean_section_path,
 )
 from src.retrieval.coreference import ConversationTurn, GeminiCoreferenceRewriter, resolve_follow_up
-from src.retrieval.router import GeminiRouterLLM, GraphVectorEngine, QueryRouter, RetrievalResult, RouterUnavailableError, RouteType
+from src.retrieval.router_llm import GeminiRouterLLM, RouterUnavailableError
+from src.retrieval.engine import GraphVectorEngine, RetrievalResult
+from src.retrieval.router import QueryRouter
+from src.retrieval.routing_models import RouteType
 from src.retrieval.subject_gate import unverified_subjects
 from src.stores.pgvector_store import RetrievedChunk
 
@@ -361,7 +364,7 @@ class RagService:
 
         settings.reload()  # a swapped GEMINI_API_KEY in .env takes effect on restart
         from src.ingestion.entity_resolver import EntityResolver
-        from src.retrieval.router import GeminiRouterLLM
+        from src.retrieval.router_llm import GeminiRouterLLM
         from src.stores.embedders import GeminiEmbedder
         from src.stores.neo4j_store import Neo4jGraphStore
         from src.stores.pgvector_store import PgVectorStore
@@ -375,7 +378,7 @@ class RagService:
             graph = Neo4jGraphStore()
             graph.verify_connectivity()
             if graph.count_nodes("Entity") == 0:
-                problems.append("Neo4j is reachable but empty: run scripts/ingest_phase1.py --index-vectors first")
+                problems.append("Neo4j is reachable but empty: run scripts/ingest.py --index-vectors first")
         except Exception as exc:
             problems.append(f"Neo4j unreachable at {settings.neo4j_uri}: {type(exc).__name__}: {exc} "
                             "(start it with: docker compose up -d neo4j)")
@@ -389,10 +392,10 @@ class RagService:
             mixed = vectors.count_other_embedders() if vectors.count() else 0
             if mixed:
                 problems.append(f"{mixed} pgvector rows were embedded by a different embedder than "
-                                f"{vectors.embedder.name}; re-run scripts/ingest_phase1.py --index-vectors to re-embed them")
+                                f"{vectors.embedder.name}; re-run scripts/ingest.py --index-vectors to re-embed them")
             if vectors.count() == 0:
                 problems.append("PostgreSQL is reachable but the chunks table is empty: run "
-                                "scripts/ingest_phase1.py --index-vectors first")
+                                "scripts/ingest.py --index-vectors first")
         except Exception as exc:
             problems.append(f"PostgreSQL unreachable at {settings.postgres_host}:{settings.postgres_port}: "
                             f"{type(exc).__name__}: {exc} (start it with: docker compose up -d postgres)")
@@ -439,7 +442,6 @@ class RagService:
         model = req.generation_model
         if not model or not isinstance(gen, GeminiGeneratorLLM) or model == gen.model:
             return self.synthesizer
-        from src.config import settings
 
         allowed = generation_models()
         if model not in allowed:
@@ -798,7 +800,7 @@ def create_app(service: Optional[RagService] = None) -> FastAPI:
             return RagService.live()
         if mode == "gemini":
             from src.config import settings
-            from src.retrieval.router import GeminiRouterLLM
+            from src.retrieval.router_llm import GeminiRouterLLM
 
             settings.reload()
             if not settings.gemini_api_key:

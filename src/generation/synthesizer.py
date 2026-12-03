@@ -12,7 +12,6 @@ divided by that list's max so both sources are on a comparable 0-1 scale before 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import json
 import logging
 import re
 from typing import Any, Dict, List, Optional, Protocol, Sequence, Tuple
@@ -32,7 +31,8 @@ from src.generation.text_normalizer import (
     clean_passage_text,
     clean_section_path,
 )
-from src.retrieval.router import RetrievalResult, RouteType
+from src.retrieval.engine import RetrievalResult
+from src.retrieval.routing_models import RouteType
 from src.retrieval.subject_gate import refusal_for, unverified_subjects
 from src.retrieval.verbalizer import VerbalizedFact, verbalize_template_result
 from src.stores.pgvector_store import RetrievedChunk, TokenInteractionReranker
@@ -59,7 +59,7 @@ Rules:
 _SENT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 INSUFFICIENT_TEXT = "The retrieved context does not contain enough evidence to answer this question."
 
-# Opt-in alternative (benchmark_v2.py --answer-prompt v2 swaps it in for every system). Differences from v1:
+# Opt-in alternative (scripts.benchmark.v2.run --answer-prompt v2 swaps it in for every system). Differences from v1:
 # answer each part of a multi-part question separately, connect an entity named in one passage to its description
 # in another, and decline only when no passage bears on ANY part (otherwise name the missing part).
 GENERATION_SYSTEM_PROMPT_V2 = GENERATION_SYSTEM_PROMPT.replace(

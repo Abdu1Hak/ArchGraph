@@ -18,7 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 import re
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from src.generation.citation_validator import CITATION_RE, is_claim, normalize_citation_brackets, split_units
 from src.generation.synthesizer import is_abstention
