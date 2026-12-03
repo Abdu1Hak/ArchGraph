@@ -1,11 +1,13 @@
-# ArchGraph-RAG
 
-[![Watch the 60-second overview](docs/figures/l10_answer_cite.png)](video/out/archgraph_60s.mp4)
-*[Watch the 60-second overview (video/out/archgraph_60s.mp4)](video/out/archgraph_60s.mp4)*
+
+
+# ArchGraph
+https://github.com/user-attachments/assets/662953d0-06c5-436b-bfda-5378aafb8a8f
+
 
 ## What it is
 
-ArchGraph-RAG is a graph-guided retrieval-augmented generation system over 35 LLM-architecture papers (2017-2026). It answers multi-hop questions with every claim cited to a source paragraph.
+ArchGraph-RAG is a graph-guided retrieval-augmented generation system over a 35 LLM-architecture papers (2017-2026) corpus. It answers multi-hop questions with every claim cited to a source paragraph.
 
 **How it works.**
 - **Shared key.** A Neo4j knowledge graph (809 entities, 559 relation edges, about 6,000 entity mentions) and a pgvector + BM25 index share one chunk key, so every graph hop traces back to a paragraph.
