@@ -17,7 +17,7 @@ graph store, PostgreSQL + pgvector store, embedder, reranker, generator, and
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import re
 from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Set, Tuple
@@ -114,20 +114,36 @@ class LiveHybridVectorBaseline:
         reranker: Optional[CrossEncoderReranker] = None,
         top_k: int = 6,
         candidate_k: int = 15,
+        second_pass: bool = False,
+        second_pass_k: int = 10,
     ) -> None:
         self.vectors = vectors
         self.reranker = reranker or getattr(vectors, "default_reranker", None) or TokenInteractionReranker()
         self.top_k = top_k
         self.candidate_k = max(candidate_k, top_k)
+        # second_pass: equal-budget control for ArchGraph-RAG's pool rerank + mention expansion. After the first
+        # rerank, a pseudo-relevance search (question + text of the top 2 passages) adds `second_pass_k` new chunks,
+        # and one more rerank over all candidates picks the final `top_k`. Same reranker calls, no graph.
+        self.second_pass = second_pass
+        self.second_pass_k = second_pass_k
         self.synthesizer = GroundedAnswerSynthesizer(generator, vectors, max_passages=top_k)
 
+    def retrieve_hits(self, question: str) -> List[RetrievedChunk]:
+        if not self.second_pass:
+            return self.vectors.search_hybrid_reranked(
+                question, top_k=self.top_k, candidate_k=self.candidate_k, reranker=self.reranker)
+        first = self.vectors.search_hybrid_reranked(
+            question, top_k=self.candidate_k, candidate_k=self.candidate_k, reranker=self.reranker)
+        prf = question + "\n" + "\n".join(c.raw_text[:600] for c in first[:2])
+        seen = {c.chunk_id for c in first}
+        extra = [c for c in self.vectors.search_hybrid_rrf(prf, top_k=self.candidate_k) if c.chunk_id not in seen]
+        pool = list(first) + extra[: self.second_pass_k]
+        scores = self.reranker.score(question, [c.context_prefixed_text for c in pool])
+        order = sorted(range(len(pool)), key=lambda i: -scores[i])[: self.top_k]
+        return [replace(pool[i], score=float(scores[i]), rank=r, mode="hybrid_2pass") for r, i in enumerate(order, 1)]
+
     def run(self, question: str) -> Tuple[RetrievalResult, GroundedAnswer]:
-        hits = self.vectors.search_hybrid_reranked(
-            question,
-            top_k=self.top_k,
-            candidate_k=self.candidate_k,
-            reranker=self.reranker,
-        )
+        hits = self.retrieve_hits(question)
         res = RetrievalResult(
             decision=_static_decision(question, RouteType.VECTOR_ONLY, "none"),
             vector_chunks=hits,

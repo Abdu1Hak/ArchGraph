@@ -1,0 +1,3357 @@
+{
+ "summary": {
+  "questions": 86,
+  "fact_spans_located": "213/216",
+  "span_starts_within_480_chars": "65/213",
+  "span_starts_within_700_chars": "107/213",
+  "span_starts_within_1200_chars": "170/213",
+  "gold_chunk_median_chars": 1694.0,
+  "gold_in_rrf_top20": "122/174",
+  "p2_in_rrf_top20": "49/86",
+  "rrf: questions": 86,
+  "rrf: P1 in seeds": "57/86",
+  "rrf: P2 already in seeds": "23/86",
+  "rrf: missing P2 recovered in top 5": "9/63",
+  "rrf: missing P2 recovered in top 10": "16/63",
+  "rrf: missing P2 recovered in top 15": "21/63",
+  "rrf: missing P2 recovered in top 30": "36/63",
+  "ct_r1: questions": 50,
+  "ct_r1: P1 in seeds": "35/50",
+  "ct_r1: P2 already in seeds": "23/50",
+  "ct_r1: missing P2 recovered in top 5": "4/27",
+  "ct_r1: missing P2 recovered in top 10": "7/27",
+  "ct_r1: missing P2 recovered in top 15": "9/27",
+  "ct_r1: missing P2 recovered in top 30": "15/27"
+ },
+ "rows": [
+  {
+   "split": "chain_dev",
+   "qid": "chainA-001",
+   "gold": [
+    "bian_2025_arch_scaling::s02::c00",
+    "hoffmann_2022_chinchilla::s01::c03"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s02::c00",
+     "pos": 872,
+     "len": 1528
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c03",
+     "pos": 437,
+     "len": 1611
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c03",
+     "pos": 473,
+     "len": 1611
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 22,
+    "n": 30,
+    "via": [
+     "Inference Costs"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-002",
+   "gold": [
+    "bian_2025_arch_scaling::s04::c00",
+    "hoffmann_2022_chinchilla::s00::c00"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s04::c00",
+     "pos": 1041,
+     "len": 1716
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s00::c00",
+     "pos": 1869,
+     "len": 1949
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 5,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-003",
+   "gold": [
+    "ouyang_2022_instructgpt::s02::c02",
+    "yu_2025_dapo::s08::c00"
+   ],
+   "window": [
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c02",
+     "pos": 1335,
+     "len": 1980
+    },
+    {
+     "chunk": "yu_2025_dapo::s08::c00",
+     "pos": 315,
+     "len": 1073
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 13,
+    "n": 30,
+    "via": [
+     "Proximal Policy Optimization",
+     "Entropy collapse"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-005",
+   "gold": [
+    "deepseek_2025_r1::s04::c00",
+    "qwen_2025_gspo::s05::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_r1::s04::c00",
+     "pos": 92,
+     "len": 1672
+    },
+    {
+     "chunk": "qwen_2025_gspo::s05::c00",
+     "pos": 958,
+     "len": 1816
+    }
+   ],
+   "gold_in_rrf20": 0,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-006",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s01::c00",
+    "yu_2025_dapo::s09::c00"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s01::c00",
+     "pos": 537,
+     "len": 1877
+    },
+    {
+     "chunk": "yu_2025_dapo::s09::c00",
+     "pos": 225,
+     "len": 1709
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-008",
+   "gold": [
+    "hoffmann_2022_chinchilla::s01::c04",
+    "ouyang_2022_instructgpt::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c04",
+     "pos": 298,
+     "len": 553
+    },
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c03",
+     "pos": 865,
+     "len": 1751
+    },
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c03",
+     "pos": null,
+     "len": 1751
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 1,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-011",
+   "gold": [
+    "deepseek_2025_r1::s09::c01",
+    "deepseek_2024_v3::s03::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_r1::s09::c01",
+     "pos": 409,
+     "len": 1912
+    },
+    {
+     "chunk": "deepseek_2024_v3::s03::c01",
+     "pos": 38,
+     "len": 1199
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-014",
+   "gold": [
+    "bian_2025_arch_scaling::s07::c03",
+    "hoffmann_2022_chinchilla::s00::c00"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s07::c03",
+     "pos": 1187,
+     "len": 2055
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s00::c00",
+     "pos": 1398,
+     "len": 1949
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 9,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "Gopher",
+     "Megatron-Turing NLG",
+     "175B parameter"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-015",
+   "gold": [
+    "bian_2025_arch_scaling::s03::c01",
+    "hoffmann_2022_chinchilla::s01::c02"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s03::c01",
+     "pos": 658,
+     "len": 2005
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c02",
+     "pos": 1675,
+     "len": 1947
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 19,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainA-016",
+   "gold": [
+    "hoffmann_2022_chinchilla::s01::c04",
+    "ouyang_2022_instructgpt::s02::c04"
+   ],
+   "window": [
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c04",
+     "pos": 298,
+     "len": 553
+    },
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c04",
+     "pos": 385,
+     "len": 1783
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 10,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 2,
+    "n": 30,
+    "via": [
+     "GPT-3",
+     "NLP datasets",
+     "InstructGPT"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-002",
+   "gold": [
+    "deepseek_2026_v4::s07::c00",
+    "deepseek_2025_mhc::s03::c04"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s07::c00",
+     "pos": 94,
+     "len": 1953
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c04",
+     "pos": 457,
+     "len": 515
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-003",
+   "gold": [
+    "gemma_2025_gemma3::s03::c00",
+    "zhang_2019_rmsnorm::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 471,
+     "len": 1694
+    },
+    {
+     "chunk": "zhang_2019_rmsnorm::s01::c00",
+     "pos": 340,
+     "len": 1410
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 13,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-005",
+   "gold": [
+    "kimi_2026_attnres::s03::c00",
+    "xiong_2020_preln::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "kimi_2026_attnres::s03::c00",
+     "pos": 956,
+     "len": 1691
+    },
+    {
+     "chunk": "xiong_2020_preln::s01::c00",
+     "pos": 612,
+     "len": 1513
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 12,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-006",
+   "gold": [
+    "gemma_2025_gemma3::s03::c00",
+    "ainslie_2023_gqa::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 385,
+     "len": 1694
+    },
+    {
+     "chunk": "ainslie_2023_gqa::s01::c00",
+     "pos": 599,
+     "len": 933
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 1,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-007",
+   "gold": [
+    "ainslie_2023_gqa::s05::c00",
+    "shazeer_2020_glu::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "ainslie_2023_gqa::s05::c00",
+     "pos": 320,
+     "len": 1910
+    },
+    {
+     "chunk": "shazeer_2020_glu::s06::c00",
+     "pos": 859,
+     "len": 1295
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 9,
+    "n": 30,
+    "via": [
+     "training steps",
+     "Adafactor optimizer",
+     "learning rate"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-011",
+   "gold": [
+    "ainslie_2023_gqa::s04::c00",
+    "shazeer_2019_mqa::s12::c01"
+   ],
+   "window": [
+    {
+     "chunk": "ainslie_2023_gqa::s04::c00",
+     "pos": 522,
+     "len": 1976
+    },
+    {
+     "chunk": "shazeer_2019_mqa::s12::c01",
+     "pos": 859,
+     "len": 1066
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 11,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-017",
+   "gold": [
+    "deepseek_2025_nsa::s04::c01",
+    "ainslie_2023_gqa::s05::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_nsa::s04::c01",
+     "pos": 533,
+     "len": 1931
+    },
+    {
+     "chunk": "ainslie_2023_gqa::s05::c01",
+     "pos": 607,
+     "len": 1768
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 7,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "Multi-Query Attention",
+     "Grouped-Query Attention",
+     "inference time"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainB-022",
+   "gold": [
+    "deepseek_2025_mhc::s05::c00",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_mhc::s05::c00",
+     "pos": 1007,
+     "len": 1317
+    },
+    {
+     "chunk": "deepseek_2024_v2::s01::c00",
+     "pos": 1030,
+     "len": 1498
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 8,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 16,
+    "n": 30,
+    "via": [
+     "DeepSeek-V2",
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-001",
+   "gold": [
+    "shah_2024_flashattention3::s02::c02",
+    "deepseek_2025_v32_dsa::s03::c00"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2024_flashattention3::s02::c02",
+     "pos": 669,
+     "len": 1779
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s03::c00",
+     "pos": 644,
+     "len": 2048
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 2,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-005",
+   "gold": [
+    "shah_2024_flashattention3::s02::c01",
+    "peng_2023_yarn::s04::c00"
+   ],
+   "window": [
+    {
+     "chunk": "peng_2023_yarn::s04::c00",
+     "pos": 647,
+     "len": 1559
+    },
+    {
+     "chunk": "peng_2023_yarn::s04::c00",
+     "pos": 1253,
+     "len": 1559
+    },
+    {
+     "chunk": "shah_2024_flashattention3::s02::c01",
+     "pos": 629,
+     "len": 1464
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 27,
+    "n": 30,
+    "via": [
+     "FlashAttention-2",
+     "Flash Attention 2"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-006",
+   "gold": [
+    "li_2025_eagle3::s04::c00",
+    "deepseek_2024_v3::s04::c00"
+   ],
+   "window": [
+    {
+     "chunk": "li_2025_eagle3::s04::c00",
+     "pos": 1222,
+     "len": 1976
+    },
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 38,
+     "len": 650
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 4,
+    "n": 30,
+    "via": [
+     "Speculative Decoding",
+     "Multi-Token Prediction"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-009",
+   "gold": [
+    "lin_2023_awq::s02::c01",
+    "hoffmann_2022_chinchilla::s01::c04"
+   ],
+   "window": [
+    {
+     "chunk": "lin_2023_awq::s02::c01",
+     "pos": 715,
+     "len": 1557
+    },
+    {
+     "chunk": "hoffmann_2022_chinchilla::s01::c04",
+     "pos": 336,
+     "len": 553
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "Gopher",
+     "LaMDA",
+     "GPT-3"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-012",
+   "gold": [
+    "lin_2023_awq::s03::c00",
+    "deepseek_2026_v4::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "lin_2023_awq::s03::c00",
+     "pos": 480,
+     "len": 895
+    },
+    {
+     "chunk": "deepseek_2026_v4::s03::c03",
+     "pos": 1450,
+     "len": 1529
+    },
+    {
+     "chunk": "deepseek_2026_v4::s03::c03",
+     "pos": 1477,
+     "len": 1529
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 9,
+    "n": 30,
+    "via": [
+     "DeepSeek-V4",
+     "Muon optimizer",
+     "MoE"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-013",
+   "gold": [
+    "shah_2024_flashattention3::s07::c03",
+    "ainslie_2023_gqa::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2024_flashattention3::s07::c03",
+     "pos": 1702,
+     "len": 1849
+    },
+    {
+     "chunk": "ainslie_2023_gqa::s01::c00",
+     "pos": 599,
+     "len": 933
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 18,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-015",
+   "gold": [
+    "kwon_2023_pagedattention::s02::c01",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c01",
+     "pos": 422,
+     "len": 2033
+    },
+    {
+     "chunk": "deepseek_2024_v2::s01::c00",
+     "pos": 975,
+     "len": 1498
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-017",
+   "gold": [
+    "shah_2024_flashattention3::s02::c02",
+    "deepseek_2025_nsa::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2024_flashattention3::s02::c02",
+     "pos": 480,
+     "len": 1779
+    },
+    {
+     "chunk": "deepseek_2025_nsa::s02::c03",
+     "pos": 1077,
+     "len": 1313
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 3,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-018",
+   "gold": [
+    "shah_2026_flashattention4::s01::c00",
+    "deepseek_2025_nsa::s02::c04"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2026_flashattention4::s01::c00",
+     "pos": 1428,
+     "len": 1741
+    },
+    {
+     "chunk": "deepseek_2025_nsa::s02::c04",
+     "pos": 586,
+     "len": 1143
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 19,
+    "n": 30,
+    "via": [
+     "Triton implementation",
+     "Triton"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-020",
+   "gold": [
+    "shah_2024_flashattention3::s02::c02",
+    "deepseek_2026_v4::s03::c04"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2024_flashattention3::s02::c02",
+     "pos": 687,
+     "len": 1779
+    },
+    {
+     "chunk": "deepseek_2026_v4::s03::c04",
+     "pos": 8,
+     "len": 1511
+    },
+    {
+     "chunk": "deepseek_2026_v4::s03::c04",
+     "pos": 1408,
+     "len": 1511
+    }
+   ],
+   "gold_in_rrf20": 0,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 4,
+    "n": 30,
+    "via": [
+     "DeepSeek-V4-Flash",
+     "DeepSeek-V4-Pro",
+     "DeepSeek-V4"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainC-023",
+   "gold": [
+    "shah_2024_flashattention3::s07::c03",
+    "shazeer_2019_mqa::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "shah_2024_flashattention3::s07::c03",
+     "pos": 1671,
+     "len": 1849
+    },
+    {
+     "chunk": "shazeer_2019_mqa::s01::c00",
+     "pos": 566,
+     "len": 1043
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 4,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-002",
+   "gold": [
+    "deepseek_2024_v2::s03::c02",
+    "qwen_2025_gspo::s05::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v2::s03::c02",
+     "pos": 874,
+     "len": 1714
+    },
+    {
+     "chunk": "qwen_2025_gspo::s05::c00",
+     "pos": 1176,
+     "len": 1816
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-005",
+   "gold": [
+    "deepseek_2026_v4::s06::c00",
+    "deepseek_2024_v3::s04::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s06::c00",
+     "pos": 1409,
+     "len": 1641
+    },
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 602,
+     "len": 650
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 16,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 26,
+    "n": 30,
+    "via": [
+     "Multi-Token Prediction",
+     "auxiliary-loss-free strategy for load balancing",
+     "DeepSeek-V2"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-010",
+   "gold": [
+    "gemma_2025_gemma3::s03::c00",
+    "peng_2023_yarn::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 1592,
+     "len": 1694
+    },
+    {
+     "chunk": "peng_2023_yarn::s06::c00",
+     "pos": null,
+     "len": 1966
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-008",
+   "gold": [
+    "deepseek_2025_r1::s02::c01",
+    "deepseek_2024_v3::s03::c04"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_r1::s02::c01",
+     "pos": 484,
+     "len": 1595
+    },
+    {
+     "chunk": "deepseek_2024_v3::s03::c04",
+     "pos": 749,
+     "len": 1133
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 1,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-009",
+   "gold": [
+    "gao_2024_prolong::s04::c01",
+    "deepseek_2026_engram::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s04::c01",
+     "pos": 350,
+     "len": 1764
+    },
+    {
+     "chunk": "deepseek_2026_engram::s01::c00",
+     "pos": 1532,
+     "len": 1877
+    },
+    {
+     "chunk": "deepseek_2026_engram::s01::c00",
+     "pos": 1539,
+     "len": 1877
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 3,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-019",
+   "gold": [
+    "deepseek_2025_r1::s09::c00",
+    "deepseek_2024_v3::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_r1::s09::c00",
+     "pos": 421,
+     "len": 980
+    },
+    {
+     "chunk": "deepseek_2024_v3::s07::c00",
+     "pos": 375,
+     "len": 1706
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 7,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 6,
+    "n": 30,
+    "via": [
+     "Chain-of-Thought Prompting",
+     "Chain-of-Thought Reasoning",
+     "MATH"
+    ]
+   }
+  },
+  {
+   "split": "chain_dev",
+   "qid": "chainD-012",
+   "gold": [
+    "deepseek_2024_v2::s03::c02",
+    "deepseek_2025_r1::s04::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v2::s03::c02",
+     "pos": 874,
+     "len": 1714
+    },
+    {
+     "chunk": "deepseek_2025_r1::s04::c01",
+     "pos": 429,
+     "len": 1174
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 14,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-021",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s07::c00",
+    "deepseek_2025_v32_dsa::s07::c01"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s07::c00",
+     "pos": 1412,
+     "len": 1955
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s07::c01",
+     "pos": 359,
+     "len": 1854
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 6,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-010",
+   "gold": [
+    "bian_2025_arch_scaling::s06::c00",
+    "gemma_2025_gemma3::s03::c00"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s06::c00",
+     "pos": 410,
+     "len": 1375
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 443,
+     "len": 1694
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 471,
+     "len": 1694
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 8,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-018",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s07::c00",
+    "deepseek_2025_v32_dsa::s03::c00"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s07::c00",
+     "pos": 1412,
+     "len": 1955
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s03::c00",
+     "pos": 1005,
+     "len": 2048
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-003",
+   "gold": [
+    "deepseek_2026_v4::s03::c02",
+    "deepseek_2025_v32_dsa::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c02",
+     "pos": 743,
+     "len": 1240
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s06::c00",
+     "pos": 446,
+     "len": 1136
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 10,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 27,
+    "n": 30,
+    "via": [
+     "DeepSeek-V3.2",
+     "DeepSeekMoE"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-016",
+   "gold": [
+    "li_2025_eagle3::s02::c01",
+    "deepseek_2025_r1::s04::c01"
+   ],
+   "window": [
+    {
+     "chunk": "li_2025_eagle3::s02::c01",
+     "pos": 986,
+     "len": 1462
+    },
+    {
+     "chunk": "deepseek_2025_r1::s04::c01",
+     "pos": 615,
+     "len": 1174
+    },
+    {
+     "chunk": "deepseek_2025_r1::s04::c01",
+     "pos": 601,
+     "len": 1174
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 3,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-010",
+   "gold": [
+    "li_2025_eagle3::s02::c00",
+    "deepseek_2025_r1::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "li_2025_eagle3::s02::c00",
+     "pos": 1192,
+     "len": 1709
+    },
+    {
+     "chunk": "deepseek_2025_r1::s06::c00",
+     "pos": 8,
+     "len": 2029
+    },
+    {
+     "chunk": "deepseek_2025_r1::s06::c00",
+     "pos": 605,
+     "len": 2029
+    },
+    {
+     "chunk": "deepseek_2025_r1::s06::c00",
+     "pos": 626,
+     "len": 2029
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 19,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 22,
+    "n": 30,
+    "via": [
+     "DeepSeek-R1-Zero",
+     "AIME",
+     "MATH"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-010",
+   "gold": [
+    "gemma_2025_gemma3::s10::c01",
+    "deepseek_2025_v32_dsa::s05::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s10::c01",
+     "pos": 195,
+     "len": 936
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s05::c00",
+     "pos": 816,
+     "len": 1839
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s05::c00",
+     "pos": 427,
+     "len": 1839
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s05::c00",
+     "pos": 326,
+     "len": 1839
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 4,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-018",
+   "gold": [
+    "deepseek_2026_engram::s06::c01",
+    "deepseek_2025_mhc::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_engram::s06::c01",
+     "pos": 830,
+     "len": 878
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 425,
+     "len": 2580
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 485,
+     "len": 2580
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 2,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-020",
+   "gold": [
+    "deepseek_2026_engram::s06::c01",
+    "deepseek_2025_mhc::s07::c02"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_engram::s06::c01",
+     "pos": 830,
+     "len": 878
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s07::c02",
+     "pos": 676,
+     "len": 711
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s07::c02",
+     "pos": 705,
+     "len": 711
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 10,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 12,
+    "n": 30,
+    "via": [
+     "Hyper-Connections"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-004",
+   "gold": [
+    "deepseek_2026_v4::s03::c02",
+    "deepseek_2025_v32_dsa::s03::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c02",
+     "pos": 743,
+     "len": 1240
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s03::c01",
+     "pos": 748,
+     "len": 1080
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 18,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 20,
+    "n": 30,
+    "via": [
+     "DeepSeekMoE",
+     "DeepSeek-V3.2",
+     "Continued Pre-Training"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-016",
+   "gold": [
+    "deepseek_2024_v3::s04::c00",
+    "deepseek_2024_v2::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 308,
+     "len": 650
+    },
+    {
+     "chunk": "deepseek_2024_v2::s07::c00",
+     "pos": 1249,
+     "len": 1848
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 19,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 21,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-017",
+   "gold": [
+    "deepseek_2026_v4::s03::c03",
+    "deepseek_2025_mhc::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c03",
+     "pos": 561,
+     "len": 1529
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 2329,
+     "len": 2580
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 2355,
+     "len": 2580
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 17,
+    "n": 30,
+    "via": [
+     "Manifold-Constrained Hyper-Connections"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 18,
+    "n": 30,
+    "via": [
+     "Manifold-Constrained Hyper-Connections"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-021",
+   "gold": [
+    "deepseek_2026_v4::s07::c00",
+    "deepseek_2025_mhc::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s07::c00",
+     "pos": 88,
+     "len": 1953
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s07::c00",
+     "pos": 1140,
+     "len": 1832
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s07::c00",
+     "pos": 1216,
+     "len": 1832
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 21,
+    "n": 30,
+    "via": [
+     "Residual Connection",
+     "Hyper-Connections"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-002",
+   "gold": [
+    "gao_2024_prolong::s08::c00",
+    "deepseek_2026_engram::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s08::c00",
+     "pos": 849,
+     "len": 1904
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1225,
+     "len": 2052
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1233,
+     "len": 2052
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "GSM8K",
+     "ARC-Challenge",
+     "MMLU"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 14,
+    "n": 30,
+    "via": [
+     "GSM8K",
+     "ARC-Challenge",
+     "MMLU"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-013",
+   "gold": [
+    "li_2025_eagle3::s02::c00",
+    "yu_2025_dapo::s02::c01"
+   ],
+   "window": [
+    {
+     "chunk": "li_2025_eagle3::s02::c00",
+     "pos": 1192,
+     "len": 1709
+    },
+    {
+     "chunk": "yu_2025_dapo::s02::c01",
+     "pos": 423,
+     "len": 1298
+    },
+    {
+     "chunk": "yu_2025_dapo::s02::c01",
+     "pos": 454,
+     "len": 1298
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 4,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-018",
+   "gold": [
+    "gao_2024_prolong::s08::c00",
+    "deepseek_2026_engram::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s08::c00",
+     "pos": 741,
+     "len": 1904
+    },
+    {
+     "chunk": "deepseek_2026_engram::s01::c00",
+     "pos": 1029,
+     "len": 1877
+    },
+    {
+     "chunk": "deepseek_2026_engram::s01::c00",
+     "pos": 1035,
+     "len": 1877
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 9,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 19,
+    "n": 30,
+    "via": [
+     "MMLU",
+     "ARC-Challenge",
+     "MoE"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-009",
+   "gold": [
+    "bian_2025_arch_scaling::s06::c00",
+    "gemma_2025_gemma3::s03::c00"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s06::c00",
+     "pos": 410,
+     "len": 1375
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 608,
+     "len": 1694
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 71,
+     "len": 1694
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 9,
+    "n": 30,
+    "via": [
+     "Grouped-Query Attention",
+     "Gemma 2",
+     "Gemma"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 10,
+    "n": 30,
+    "via": [
+     "Grouped-Query Attention",
+     "Gemma 2",
+     "Gemma"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-015",
+   "gold": [
+    "deepseek_2024_v3::s04::c00",
+    "deepseek_2024_v2::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 308,
+     "len": 650
+    },
+    {
+     "chunk": "deepseek_2024_v2::s07::c00",
+     "pos": 1622,
+     "len": 1848
+    },
+    {
+     "chunk": "deepseek_2024_v2::s07::c00",
+     "pos": 1538,
+     "len": 1848
+    }
+   ],
+   "gold_in_rrf20": 0,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 20,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 28,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-005",
+   "gold": [
+    "deepseek_2024_v3::s03::c01",
+    "deepseek_2024_v2::s08::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s03::c01",
+     "pos": 550,
+     "len": 1199
+    },
+    {
+     "chunk": "deepseek_2024_v2::s08::c00",
+     "pos": 284,
+     "len": 2088
+    },
+    {
+     "chunk": "deepseek_2024_v2::s08::c00",
+     "pos": 770,
+     "len": 2088
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 6,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-014",
+   "gold": [
+    "deepseek_2024_v3::s01::c00",
+    "deepseek_2024_v2::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s01::c00",
+     "pos": 480,
+     "len": 1909
+    },
+    {
+     "chunk": "deepseek_2024_v2::s01::c00",
+     "pos": 1030,
+     "len": 1498
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 5,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-010",
+   "gold": [
+    "bian_2025_arch_scaling::s06::c00",
+    "qwen_2025_gspo::s02::c00"
+   ],
+   "window": [
+    {
+     "chunk": "bian_2025_arch_scaling::s06::c00",
+     "pos": 343,
+     "len": 1375
+    },
+    {
+     "chunk": "qwen_2025_gspo::s02::c00",
+     "pos": 8,
+     "len": 852
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-007",
+   "gold": [
+    "deepseek_2024_v3::s06::c00",
+    "deepseek_2025_r1::s04::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s06::c00",
+     "pos": 234,
+     "len": 705
+    },
+    {
+     "chunk": "deepseek_2025_r1::s04::c01",
+     "pos": 576,
+     "len": 1174
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 15,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 18,
+    "n": 30,
+    "via": [
+     "DeepSeek-R1-Zero",
+     "learning rate"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-007",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s01::c00",
+    "kwon_2023_pagedattention::s02::c02"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s01::c00",
+     "pos": 915,
+     "len": 1877
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c02",
+     "pos": 90,
+     "len": 1786
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c02",
+     "pos": 1563,
+     "len": 1786
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c02",
+     "pos": 1670,
+     "len": 1786
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 14,
+    "n": 30,
+    "via": [
+     "vLLM",
+     "Memory Wastage"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 2,
+    "n": 30,
+    "via": [
+     "vLLM",
+     "Orca",
+     "Orca"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-022",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s07::c00",
+    "deepseek_2025_v32_dsa::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s07::c00",
+     "pos": 1412,
+     "len": 1955
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s06::c00",
+     "pos": null,
+     "len": 1136
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-015",
+   "gold": [
+    "deepseek_2026_engram::s05::c00",
+    "gemma_2025_gemma3::s03::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 8,
+     "len": 1694
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s03::c00",
+     "pos": 608,
+     "len": 1694
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 7,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-012",
+   "gold": [
+    "yu_2025_dapo::s02::c00",
+    "deepseek_2024_v3::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "yu_2025_dapo::s02::c00",
+     "pos": 239,
+     "len": 1739
+    },
+    {
+     "chunk": "deepseek_2024_v3::s07::c00",
+     "pos": 1172,
+     "len": 1706
+    },
+    {
+     "chunk": "deepseek_2024_v3::s07::c00",
+     "pos": 1215,
+     "len": 1706
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 5,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-016",
+   "gold": [
+    "lightman_2023_prm::s01::c00",
+    "deepseek_2026_engram::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "lightman_2023_prm::s01::c00",
+     "pos": 928,
+     "len": 1303
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1176,
+     "len": 2052
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1219,
+     "len": 2052
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 18,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 4,
+    "n": 30,
+    "via": [
+     "MATH",
+     "MoE",
+     "MMLU-Pro"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "MATH",
+     "BBH",
+     "CMMLU"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-023",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s07::c00",
+    "deepseek_2025_v32_dsa::s04::c00"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s07::c00",
+     "pos": 1412,
+     "len": 1955
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c00",
+     "pos": 316,
+     "len": 2019
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-004",
+   "gold": [
+    "gao_2024_prolong::s08::c00",
+    "deepseek_2024_v3::s07::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s08::c00",
+     "pos": 741,
+     "len": 1904
+    },
+    {
+     "chunk": "deepseek_2024_v3::s07::c00",
+     "pos": 285,
+     "len": 1706
+    },
+    {
+     "chunk": "deepseek_2024_v3::s07::c00",
+     "pos": 375,
+     "len": 1706
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 3,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-001",
+   "gold": [
+    "deepseek_2026_v4::s03::c02",
+    "deepseek_2025_v32_dsa::s04::c02"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c02",
+     "pos": 743,
+     "len": 1240
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c02",
+     "pos": 637,
+     "len": 843
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-001",
+   "gold": [
+    "deepseek_2025_r1::s07::c00",
+    "deepseek_2024_v3::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_r1::s07::c00",
+     "pos": 8,
+     "len": 1501
+    },
+    {
+     "chunk": "deepseek_2024_v3::s06::c00",
+     "pos": 234,
+     "len": 705
+    },
+    {
+     "chunk": "deepseek_2024_v3::s06::c00",
+     "pos": 513,
+     "len": 705
+    },
+    {
+     "chunk": "deepseek_2024_v3::s06::c00",
+     "pos": 530,
+     "len": 705
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 19,
+    "n": 30,
+    "via": [
+     "Chain-of-Thought Reasoning",
+     "DeepSeek-R1"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-012",
+   "gold": [
+    "gao_2024_prolong::s10::c00",
+    "kaplan_2020_scaling::s10::c00"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s10::c00",
+     "pos": 490,
+     "len": 1972
+    },
+    {
+     "chunk": "kaplan_2020_scaling::s10::c00",
+     "pos": 1154,
+     "len": 1247
+    },
+    {
+     "chunk": "kaplan_2020_scaling::s10::c00",
+     "pos": 1060,
+     "len": 1247
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 9,
+    "n": 30,
+    "via": [
+     "Common Crawl"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-013",
+   "gold": [
+    "ouyang_2022_instructgpt::s02::c04",
+    "shazeer_2020_glu::s08::c01"
+   ],
+   "window": [
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c04",
+     "pos": 1533,
+     "len": 1783
+    },
+    {
+     "chunk": "shazeer_2020_glu::s08::c01",
+     "pos": 1478,
+     "len": 1847
+    },
+    {
+     "chunk": "shazeer_2020_glu::s08::c01",
+     "pos": 1126,
+     "len": 1847
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 11,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 13,
+    "n": 30,
+    "via": [
+     "SQuAD",
+     "FFNReLU"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-002",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s01::c00",
+    "kwon_2023_pagedattention::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s01::c00",
+     "pos": 915,
+     "len": 1877
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c03",
+     "pos": 90,
+     "len": 1645
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c03",
+     "pos": 1072,
+     "len": 1645
+    },
+    {
+     "chunk": "kwon_2023_pagedattention::s02::c03",
+     "pos": 1080,
+     "len": 1645
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-008",
+   "gold": [
+    "deepseek_2026_v4::s03::c03",
+    "deepseek_2025_v32_dsa::s04::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c03",
+     "pos": 1477,
+     "len": 1529
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c01",
+     "pos": 359,
+     "len": 1686
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c01",
+     "pos": 815,
+     "len": 1686
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c01",
+     "pos": 521,
+     "len": 1686
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 17,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-001",
+   "gold": [
+    "gao_2024_prolong::s08::c00",
+    "ouyang_2022_instructgpt::s02::c04",
+    "ouyang_2022_instructgpt::s02::c05"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s08::c00",
+     "pos": 707,
+     "len": 1904
+    },
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c04",
+     "pos": 1590,
+     "len": 1783
+    },
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c05",
+     "pos": 428,
+     "len": 1745
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-022",
+   "gold": [
+    "deepseek_2024_v3::s04::c00",
+    "deepseek_2024_v2::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 308,
+     "len": 650
+    },
+    {
+     "chunk": "deepseek_2024_v2::s03::c03",
+     "pos": 1269,
+     "len": 1768
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 1,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 27,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression",
+     "DeepSeekMoE"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-014",
+   "gold": [
+    "ouyang_2022_instructgpt::s02::c04",
+    "deepseek_2026_engram::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "ouyang_2022_instructgpt::s02::c04",
+     "pos": 1565,
+     "len": 1783
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1155,
+     "len": 2052
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1161,
+     "len": 2052
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 10,
+    "n": 30,
+    "via": [
+     "DROP",
+     "MMLU",
+     "MATH"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "MMLU",
+     "MATH",
+     "MoE"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-019",
+   "gold": [
+    "oapl_2026_offpolicy_rlvr::s07::c00",
+    "deepseek_2025_v32_dsa::s04::c01"
+   ],
+   "window": [
+    {
+     "chunk": "oapl_2026_offpolicy_rlvr::s07::c00",
+     "pos": 1412,
+     "len": 1955
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c01",
+     "pos": 815,
+     "len": 1686
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-009",
+   "gold": [
+    "qwen_2025_gspo::s02::c00",
+    "bian_2025_arch_scaling::s03::c02"
+   ],
+   "window": [
+    {
+     "chunk": "qwen_2025_gspo::s02::c00",
+     "pos": 839,
+     "len": 852
+    },
+    {
+     "chunk": "bian_2025_arch_scaling::s03::c02",
+     "pos": 806,
+     "len": 1629
+    },
+    {
+     "chunk": "bian_2025_arch_scaling::s03::c02",
+     "pos": 819,
+     "len": 1629
+    },
+    {
+     "chunk": "bian_2025_arch_scaling::s03::c02",
+     "pos": 881,
+     "len": 1629
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 4,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-006",
+   "gold": [
+    "deepseek_2024_v3::s01::c00",
+    "deepseek_2024_v2::s07::c00",
+    "deepseek_2024_v2::s08::c01"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s01::c00",
+     "pos": 480,
+     "len": 1909
+    },
+    {
+     "chunk": "deepseek_2024_v2::s07::c00",
+     "pos": 678,
+     "len": 1848
+    },
+    {
+     "chunk": "deepseek_2024_v2::s08::c01",
+     "pos": 804,
+     "len": 1080
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 18,
+    "n": 30,
+    "via": [
+     "DeepSeek-V2",
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 10,
+    "n": 30,
+    "via": [
+     "Multi-head Latent Attention",
+     "Low-Rank Key-Value Joint Compression",
+     "DeepSeek-V2"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainG-025",
+   "gold": [
+    "li_2025_eagle3::s02::c00",
+    "yu_2025_dapo::s01::c00"
+   ],
+   "window": [
+    {
+     "chunk": "li_2025_eagle3::s02::c00",
+     "pos": 648,
+     "len": 1709
+    },
+    {
+     "chunk": "yu_2025_dapo::s01::c00",
+     "pos": 439,
+     "len": 1915
+    },
+    {
+     "chunk": "yu_2025_dapo::s01::c00",
+     "pos": 449,
+     "len": 1915
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 2,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainE-004",
+   "gold": [
+    "gemma_2025_gemma3::s10::c00",
+    "deepseek_2025_r1::s09::c01"
+   ],
+   "window": [
+    {
+     "chunk": "gemma_2025_gemma3::s10::c00",
+     "pos": 813,
+     "len": 1682
+    },
+    {
+     "chunk": "deepseek_2025_r1::s09::c01",
+     "pos": 1684,
+     "len": 1912
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 6,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainH-005",
+   "gold": [
+    "gao_2024_prolong::s05::c00",
+    "deepseek_2026_engram::s02::c03"
+   ],
+   "window": [
+    {
+     "chunk": "gao_2024_prolong::s05::c00",
+     "pos": 482,
+     "len": 826
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1765,
+     "len": 2052
+    },
+    {
+     "chunk": "deepseek_2026_engram::s02::c03",
+     "pos": 1845,
+     "len": 2052
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 12,
+    "n": 30,
+    "via": [
+     "RULER"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-009",
+   "gold": [
+    "deepseek_2026_v4::s03::c04",
+    "deepseek_2025_v32_dsa::s04::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c04",
+     "pos": 470,
+     "len": 1511
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s04::c00",
+     "pos": 325,
+     "len": 2019
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 15,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 6,
+    "n": 30,
+    "via": [
+     "DeepSeek-V3.2",
+     "context length",
+     "DeepSeekMoE"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 7,
+    "n": 30,
+    "via": [
+     "DeepSeek-V3.2",
+     "DeepSeekMoE",
+     "context length"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-016",
+   "gold": [
+    "deepseek_2025_mhc::s03::c03",
+    "deepseek_2026_v4::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 2389,
+     "len": 2580
+    },
+    {
+     "chunk": "deepseek_2026_v4::s03::c03",
+     "pos": 635,
+     "len": 1529
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 7,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": 12,
+    "n": 30,
+    "via": [
+     "MoE",
+     "Manifold-Constrained Hyper-Connections",
+     "Muon optimizer"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-018",
+   "gold": [
+    "deepseek_2024_v3::s06::c00",
+    "gemma_2025_gemma3::s10::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s06::c00",
+     "pos": 234,
+     "len": 705
+    },
+    {
+     "chunk": "gemma_2025_gemma3::s10::c00",
+     "pos": 825,
+     "len": 1682
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": false,
+   "p2_rrf_rank": null,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 1,
+    "n": 30,
+    "via": [
+     "DeepSeek-R1",
+     "LMSys Chatbot Arena",
+     "Elo"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 3,
+    "n": 30,
+    "via": [
+     "DeepSeek-R1",
+     "Qwen2.5",
+     "MoE"
+    ]
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-019",
+   "gold": [
+    "deepseek_2026_engram::s06::c01",
+    "deepseek_2025_mhc::s03::c03"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_engram::s06::c01",
+     "pos": 830,
+     "len": 878
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 9,
+     "len": 2580
+    },
+    {
+     "chunk": "deepseek_2025_mhc::s03::c03",
+     "pos": 717,
+     "len": 2580
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 1,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainF-007",
+   "gold": [
+    "deepseek_2024_v3::s04::c00",
+    "deepseek_2024_v2::s03::c04"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2024_v3::s04::c00",
+     "pos": 308,
+     "len": 650
+    },
+    {
+     "chunk": "deepseek_2024_v2::s03::c04",
+     "pos": 477,
+     "len": 1286
+    },
+    {
+     "chunk": "deepseek_2024_v2::s03::c04",
+     "pos": 501,
+     "len": 1286
+    }
+   ],
+   "gold_in_rrf20": 1,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 4,
+   "exp_rrf": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": true,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  },
+  {
+   "split": "chain_test",
+   "qid": "chainI-006",
+   "gold": [
+    "deepseek_2026_v4::s03::c02",
+    "deepseek_2025_v32_dsa::s06::c00"
+   ],
+   "window": [
+    {
+     "chunk": "deepseek_2026_v4::s03::c02",
+     "pos": 743,
+     "len": 1240
+    },
+    {
+     "chunk": "deepseek_2025_v32_dsa::s06::c00",
+     "pos": 1036,
+     "len": 1136
+    }
+   ],
+   "gold_in_rrf20": 2,
+   "p2_in_rrf20": true,
+   "p2_rrf_rank": 13,
+   "exp_rrf": {
+    "p1_in_seeds": true,
+    "p2_in_seeds": false,
+    "p2_rank": 29,
+    "n": 30,
+    "via": [
+     "DeepSeekMoE",
+     "DeepSeek-V3.2"
+    ]
+   },
+   "exp_ct_r1": {
+    "p1_in_seeds": false,
+    "p2_in_seeds": false,
+    "p2_rank": null,
+    "n": 30,
+    "via": null
+   }
+  }
+ ]
+}

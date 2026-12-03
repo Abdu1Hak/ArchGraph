@@ -1,0 +1,330 @@
+{
+  "S1_HYBRID|chainE-001": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-001": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-001": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": false,
+    "contradicts": true,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainE-012": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainE-019": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainF-006": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainF-015": {
+    "correct": false,
+    "declined": true,
+    "skipped": true
+  },
+  "S1_HYBRID|chainG-007": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainH-001": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainH-018": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainI-008": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainI-017": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-012": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-019": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainF-006": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainF-015": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainG-007": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainH-001": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainH-018": {
+    "correct": false,
+    "declined": true,
+    "skipped": true
+  },
+  "S2_HIPPORAG2|chainI-008": {
+    "correct": false,
+    "declined": true,
+    "skipped": true
+  },
+  "S2_HIPPORAG2|chainI-017": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-012": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-019": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainF-006": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": true,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainF-015": {
+    "asserted": [
+      false,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainG-007": {
+    "asserted": [
+      true,
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainH-001": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainH-018": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainI-008": {
+    "asserted": [
+      false,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainI-017": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  }
+}

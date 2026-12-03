@@ -1,0 +1,347 @@
+{
+  "S1_HYBRID|chainE-009": {
+    "asserted": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainE-016": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainE-023": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainF-010": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainF-022": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainG-016": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainH-005": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainI-004": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainI-015": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S1_HYBRID|chainI-020": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-009": {
+    "asserted": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-016": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainE-023": {
+    "asserted": [
+      false,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainF-010": {
+    "asserted": [
+      false,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainF-022": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainG-016": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainH-005": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainI-004": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainI-015": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S2_HIPPORAG2|chainI-020": {
+    "asserted": [
+      true,
+      false,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-009": {
+    "asserted": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-016": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainE-023": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainF-010": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainF-022": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainG-016": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainH-005": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainI-004": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainI-015": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainI-020": {
+    "asserted": [
+      true,
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  }
+}

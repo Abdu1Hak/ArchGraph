@@ -47,13 +47,20 @@ def main() -> int:
     ap.add_argument("--bridge-slots", type=int, default=2)
     ap.add_argument("--raw-question", action="store_true", help="vector lane searches the raw question, not the router rewrite")
     ap.add_argument("--hybrid", action="store_true", help="trace the Hybrid RAG baseline instead (top 6, uses --candidate-k)")
+    ap.add_argument("--pool", action="store_true", help="ArchGraph: final rerank over the full vector top 20 + graph lane (pool_rerank)")
+    ap.add_argument("--expand", action="store_true", help="ArchGraph: add mention-link expansion candidates to the pool (needs --pool)")
+    ap.add_argument("--bridge-rerank", action="store_true", help="bridge step reranks its hits against the missing fact instead of reserving slots")
+    ap.add_argument("--second-pass", action="store_true", help="Hybrid: equal-budget pseudo-relevance second search + rerank")
+    ap.add_argument("--rerank-prompt", choices=["v1", "v2"], default="v1", help="v2 = multi-part / hidden-hop aware reranker prompt (all systems)")
+    ap.add_argument("--use-key", type=int, default=None, help="API key index to use (default: --key-index)")
+    ap.add_argument("--replay-router", action="store_true", help="reuse logged router decisions (router_replay.py)")
     args = ap.parse_args()
     settings.reload()
     set_governor(None)
     qs = json.loads((ROOT / "data" / "benchmark" / "v2" / args.set).read_text(encoding="utf-8"))["questions"]
     qs = [q for q in qs if q["bucket"] == "A"][args.key_index::args.of]
     svc = RagService.live()
-    settings.gemini_api_key = load_keys()[args.key_index]
+    settings.gemini_api_key = load_keys()[args.key_index if args.use_key is None else args.use_key]
     settings.fallback_model_1, settings.fallback_model_2, settings.fallback_model_3 = settings.generation_model, '', ''  # no silent model switch
     client = le.make_timeout_client(timeout_s=35.0, max_retries=2)
     rr = getattr(svc.corpus.vectors, "default_reranker", None)
@@ -63,10 +70,19 @@ def main() -> int:
     if rr is not None:
         rr.max_candidates = args.rerank_depth
         rr.max_passage_chars = args.rerank_chars
+        rr.prompt_version = args.rerank_prompt
     svc.engine.unified_rerank = args.unified
     svc.engine.vector_candidate_k = args.candidate_k
     svc.engine.vector_use_question = args.raw_question
     svc.engine.path_pool = args.path_pool
+    svc.engine.pool_rerank = args.pool
+    if args.replay_router:
+        from scripts.benchmark.v2 import router_replay
+        print(f"router replay: {router_replay.install(svc.engine.router)}", flush=True)
+    svc.engine.bridge_rerank = args.bridge_rerank
+    if args.expand:
+        from src.retrieval.mention_expansion import MentionExpander
+        svc.engine.mention_expander = MentionExpander(svc.corpus.graph)
     resolver = None
     if args.bridge:
         from src.retrieval.bridge_resolver import BridgeResolver
@@ -93,7 +109,10 @@ def main() -> int:
                         pick, _ = selector.select(q["question"], [c.context_prefixed_text for c in cands], k=6)
                         ids = [cands[i].chunk_id for i in pick]
                     else:
-                        hits = svc.corpus.vectors.search_hybrid_reranked(q["question"], top_k=6, candidate_k=args.candidate_k or 15, reranker=rr)
+                        from src.evaluation.competitor_baselines import LiveHybridVectorBaseline
+                        hyb = LiveHybridVectorBaseline(svc.corpus.vectors, None, reranker=rr, top_k=6,
+                                                       candidate_k=args.candidate_k or 15, second_pass=args.second_pass)
+                        hits = hyb.retrieve_hits(q["question"])
                         ids = [h.chunk_id for h in hits]
                     btrace = {}
                     if resolver is not None:   # Hybrid RAG + the identical bridge step, no graph entity hints

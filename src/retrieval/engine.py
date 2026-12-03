@@ -12,7 +12,7 @@ from src.retrieval.evidence_gap import EvidenceGapRefiner, _canonical_terms, spl
 from src.retrieval.ppr import PersonalizedPageRankRetriever
 from src.retrieval.router import QueryRouter
 from src.retrieval.routing_models import RouteType, RoutingDecision, _PREFIX_TYPES
-from src.stores.pgvector_store import CrossEncoderReranker, RetrievedChunk, TokenInteractionReranker
+from src.stores.pgvector_store import CrossEncoderReranker, RetrievedChunk, SearchFilters, TokenInteractionReranker
 from src.stores.reranker import tokenize
 
 
@@ -72,7 +72,22 @@ class GraphVectorEngine:
         path_pool: bool = False,
         bridge_resolver: Optional[Any] = None,
         bridge_slots: int = 2,
+        bridge_rerank: bool = False,
+        pool_rerank: bool = False,
+        pool_vector_k: int = 20,
+        mention_expander: Optional[Any] = None,
+        expansion_k: int = 10,
+        expansion_seeds: int = 6,
     ) -> None:
+        # pool_rerank: the final reranker sees the FULL first-stage vector pool (`pool_vector_k` RRF hits), the graph
+        # lane, and (with `mention_expander`) up to `expansion_k` chunks reached from the top `expansion_seeds`
+        # passages through rare shared entity mentions, each tagged with the linking entity. One reranker call
+        # picks the best `final_k`. Takes precedence over unified_rerank. See src/retrieval/mention_expansion.py.
+        self.pool_rerank = pool_rerank
+        self.pool_vector_k = pool_vector_k
+        self.mention_expander = mention_expander
+        self.expansion_k = expansion_k
+        self.expansion_seeds = expansion_seeds
         # unified_rerank: graph-lane candidates (graph_pool_k) and vector-lane candidates are scored together by
         # the vector store's reranker in ONE call and the best `final_k` kept. Without it, graph chunks are
         # ranked by a local lexical scorer and their scores are max-normalised to 1.0, so they always outrank
@@ -95,6 +110,9 @@ class GraphVectorEngine:
         # search queries, and the best hits of a second search take `bridge_slots` of the final passage slots.
         self.bridge_resolver = bridge_resolver
         self.bridge_slots = bridge_slots
+        # bridge_rerank: instead of giving the earliest second-search hits `bridge_slots` reserved slots, rerank
+        # current passages + second-search hits together against the question plus the named missing fact.
+        self.bridge_rerank = bridge_rerank
         self.router = router
         self.reranker = reranker or TokenInteractionReranker()
         self.catalog = catalog or CypherTemplateCatalog(reranker=self.reranker)
@@ -971,6 +989,8 @@ class GraphVectorEngine:
 
         if self.coverage_selector is not None:
             unified_trace = self._coverage_select_merge(question, res, vec_query)
+        elif self.pool_rerank:
+            unified_trace = self._pool_rerank_merge(question, res, vec_query, d.metadata_filters or None)
         else:
             unified_trace = self._unified_rerank_merge(question, res) if self.unified_rerank else None
         bridge_trace = self._bridge_resolve_merge(question, res) if self.bridge_resolver is not None else None
@@ -1027,6 +1047,27 @@ class GraphVectorEngine:
             return out
         keep = ranked[: max(1, self.final_k - self.bridge_slots)]
         keep_ids = {c.chunk_id for c in keep}
+        reranker = getattr(self.router.vectors, "default_reranker", None)
+        if self.bridge_rerank and reranker is not None:
+            # No reserved slots: the second-pass hits compete with the current passages in one rerank whose query
+            # names the missing fact, so a hit enters only if it beats an existing passage on that fact.
+            cur_ids = {c.chunk_id for c in ranked}
+            cand = list(ranked)
+            for q in queries:
+                for c in self.router.vectors.search_hybrid_rrf(q, top_k=10):
+                    if c.chunk_id not in cur_ids:
+                        cur_ids.add(c.chunk_id)
+                        cand.append(replace(c, mode="bridge_pass2"))
+            rq = f"{question}\nStill needed: {trace['missing'] or '; '.join(queries)} (search: {'; '.join(queries)})"
+            scores = reranker.score(rq, [c.context_prefixed_text for c in cand])
+            top = sorted(zip(cand, scores), key=lambda t: -t[1])[: self.final_k]
+            new = [replace(c, score=float(s), rank=r) for r, (c, s) in enumerate(top, 1)]
+            res.supporting_chunks = [c for c in new if c.chunk_id in in_g]
+            res.vector_chunks = [c for c in new if c.chunk_id not in in_g]
+            out["added"] = [c.chunk_id for c in new if c.mode == "bridge_pass2"]
+            out["mode"] = "rerank"
+            out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 3)
+            return out
         lists = [[c for c in self.router.vectors.search_hybrid_rrf(q, top_k=8) if c.chunk_id not in keep_ids] for q in queries]
         extra: List[RetrievedChunk] = []
         seen: set = set()
@@ -1101,6 +1142,76 @@ class GraphVectorEngine:
             "mode": "coverage_selector", "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
             "pool": len(ids), "kept": len(kept), "graph_kept": len(kept & in_g), "vector_kept": len(kept & in_v),
             "hints": len(hints), "needs": trace.get("needs", []), "fallback": trace.get("fallback", False),
+        }
+
+    def _pool_rerank_merge(self, question: str, res: RetrievalResult, vec_query: str,
+                           filters: Any = None) -> Optional[Dict[str, Any]]:
+        """Rerank the full candidate pool (vector top `pool_vector_k` + graph lane + mention expansion) once.
+
+        The vector and graph lanes keep only their top few chunks; this pool brings back everything they found
+        so the final reranker, not the per-lane filters, decides. Expansion candidates carry a
+        "[Graph link: ...]" note naming the entity that connects them to a retrieved passage, so a
+        hidden-hop paragraph that shares no words with the question can still be judged on its role.
+        """
+        reranker = getattr(self.router.vectors, "default_reranker", None)
+        if reranker is None:
+            return None
+        t0 = time.perf_counter()
+        in_v = {c.chunk_id for c in res.vector_chunks}
+        in_g = {c.chunk_id for c in res.supporting_chunks}
+        pool: Dict[str, RetrievedChunk] = {}
+        for c in list(res.vector_chunks) + list(res.supporting_chunks):
+            pool.setdefault(c.chunk_id, c)
+        for c in self.router.vectors.search_hybrid_rrf(vec_query, top_k=self.pool_vector_k, filters=filters):
+            if c.chunk_id not in pool:
+                pool[c.chunk_id] = c
+                in_v.add(c.chunk_id)
+        for c in self._path_chunks(res):
+            if c.chunk_id not in pool:
+                pool[c.chunk_id] = c
+            in_g.add(c.chunk_id)
+        notes: Dict[str, str] = {}
+        expanded: List[str] = []
+        if self.mention_expander is not None:
+            seeds = list(dict.fromkeys([c.chunk_id for c in res.vector_chunks] + [c.chunk_id for c in res.supporting_chunks]))
+            seeds = seeds[: self.expansion_seeds]
+            cands = self.mention_expander.expand(seeds, question=question, exclude=set(pool), limit=self.expansion_k)
+            fetched = {c.chunk_id: c for c in self.router.vectors.fetch_chunks_by_ids([x.chunk_id for x in cands])}
+            for x in cands:
+                ch = fetched.get(x.chunk_id)
+                if ch is None:
+                    continue
+                if filters and not SearchFilters.coerce(filters).matches(ch):
+                    continue
+                seed = pool.get(x.seed)
+                seed_title = (seed.paper_title or seed.paper_id) if seed is not None else x.seed.split("::", 1)[0]
+                pool[x.chunk_id] = replace(ch, mode="mention_expansion")
+                in_g.add(x.chunk_id)
+                expanded.append(x.chunk_id)
+                notes[x.chunk_id] = (f"[Graph link: mentions {', '.join(x.via)}, also mentioned in the retrieved "
+                                     f"passage from \"{seed_title}\"]")
+        ids = list(pool)
+        cap = getattr(reranker, "max_candidates", None)
+        if cap is not None and len(ids) > int(cap):
+            # keep the expansion candidates: they are the only route to a hidden hop; trim the vector tail instead
+            keep_exp = [i for i in ids if i in notes]
+            rest = [i for i in ids if i not in notes][: max(int(cap) - len(keep_exp), self.final_k)]
+            ids = rest + keep_exp
+        texts = [f"{notes[i]}\n{pool[i].context_prefixed_text}" if i in notes else pool[i].context_prefixed_text for i in ids]
+        scores = reranker.score(question, texts)
+        top = sorted(zip(ids, scores), key=lambda t: -t[1])[: self.final_k]
+        res.vector_chunks = [replace(pool[i], score=float(s), rank=r) for r, (i, s) in enumerate(top, 1) if i in in_v]
+        res.supporting_chunks = [replace(pool[i], score=float(s), rank=r) for r, (i, s) in enumerate(top, 1) if i in in_g]
+        kept = {i for i, _ in top}
+        return {
+            "mode": "pool_rerank",
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
+            "pool": len(ids),
+            "kept": len(kept),
+            "graph_kept": len(kept & in_g),
+            "vector_kept": len(kept & in_v),
+            "expansion_candidates": expanded,
+            "expansion_kept": sorted(kept & set(expanded)),
         }
 
     def _unified_rerank_merge(self, question: str, res: RetrievalResult) -> Optional[Dict[str, Any]]:

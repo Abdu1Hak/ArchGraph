@@ -1,0 +1,24 @@
+{
+  "S4_ARCHGRAPH|chainA-005": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  },
+  "S4_ARCHGRAPH|chainA-015": {
+    "asserted": [
+      true,
+      true
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": true,
+    "model_correct": true,
+    "declined": false
+  }
+}

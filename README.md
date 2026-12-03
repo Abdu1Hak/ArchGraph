@@ -1,20 +1,29 @@
 # ArchGraph-RAG
 
-Graph-guided retrieval-augmented generation over 35 LLM-architecture papers (2017–2026). A Neo4j knowledge graph and a pgvector/BM25 index share one chunk key, so every graph hop can be traced to the paragraph it came from. Every claim in a generated answer must cite a `[chunk_id]` that passes a citation gate.
+Graph-guided retrieval-augmented generation over 35 LLM-architecture papers (2017-2026). A Neo4j knowledge graph and a pgvector/BM25 index share one chunk key, so every graph hop can be traced to the paragraph it came from. Every claim in a generated answer must cite a `[chunk_id]` that passes a citation gate.
 
-> **Walkthrough video: coming soon.**
-> <!-- VIDEO: replace this block with the embedded walkthrough -->
+[![60-second overview video](docs/figures/l10_answer_cite.png)](video/out/archgraph_60s.mp4)
+*[Watch the 60-second overview (video/out/archgraph_60s.mp4)](video/out/archgraph_60s.mp4)*
 
-![Answer to a three-hop question with a citation preview open](docs/figures/l10_answer_cite.png)
-*Live answer to benchmark question L10, a four-paper alignment chain. Each grey tag is a cited chunk. Clicking a tag opens the source paragraph, shown here for `ouyang_2022_instructgpt::s02::c02`.*
+## Headline result
 
-**Preliminary results** (24 questions, 4 systems, all on `gemini-3.5-flash-lite`):
-- ArchGraph-RAG passed 21 of 24 questions (87.5%). Hybrid RAG, HippoRAG 2 and a ReAct graph agent each passed 18 (75.0%).
-- With n = 24, the difference is not statistically significant: the exact McNemar test gives p = 0.25 against Hybrid RAG and HippoRAG 2, and p = 0.375 against ReAct.
-- The largest gap is on three-hop cross-paper questions, where ArchGraph-RAG passed 4 of 4 and the baselines passed 1–2.
-- It has the highest projected cost per query of the four systems.
+On **50 hidden-hop questions** (the bridge entity between two papers is never named in the question), 3 repeats each:
 
-**Contents:** [How it works](#how-it-works) · [Corpus and knowledge graph](#corpus-and-knowledge-graph) · [Benchmark](#benchmark-preliminary) · [Failure analysis](#failure-analysis) · [Limitations](#limitations) · [Future work](#future-work) · [Quickstart](#quickstart) · [Repository layout](#repository-layout)
+| | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
+|---|---:|---:|---:|
+| Pass rate | 60.7% | 44.0% | **65.3%** |
+| Gold passages reaching the prompt | 68% | 58% | **75%** |
+| Questions with all gold in the prompt | 19.3 / 50 | 12.7 / 50 | **27.3 / 50** |
+| Cost per 1,000 questions | $8.72 | $6.70 | $12.88 |
+| Median latency | 6.8 s | 2.5 s | 20.9 s |
+
+- **ArchGraph-RAG leads on hidden-hop questions:** +21.3 points over HippoRAG 2 (95% interval +7.3 to +36.0, significant) and +4.7 over Hybrid RAG (95% interval -4.7 to +14.7, not significant).
+- **It reaches the second hop more often.** Its graph follows entity mentions from the first paper to the second, and it gets all gold evidence into the prompt on 41% more questions than Hybrid RAG.
+- **The cost is about 1.5x Hybrid RAG's, with 3x the latency.**
+
+Details, method and caveats are in [Benchmark](#benchmark). The full problem-and-fix history is in [fixes.md](fixes.md).
+
+**Contents:** [How it works](#how-it-works) | [Corpus and knowledge graph](#corpus-and-knowledge-graph) | [Benchmark](#benchmark) | [History of problems and fixes](#history-of-problems-and-fixes) | [Failure notes](#failure-notes) | [Limitations](#limitations) | [Quickstart](#quickstart) | [Repository layout](#repository-layout)
 
 ---
 
@@ -44,6 +53,14 @@ The graph panel shows the search subgraph for the same query: seeds in green, se
 
 Each response is tagged with one of six flow patterns: 1/6 direct hybrid, 2/6 hybrid with a turn-2 gap pass, 3/6 vector-seeded T6, 4/6 T5 aggregation, 5/6 vector-only, and 6/6 refusal. Captures of patterns 1, 2, 4, 5 and 6 are in [docs/figures](docs/figures/). See [architecture § 3](docs/architecture.md#3-runtime-overview-and-flow-patterns) for the conditions behind each pattern.
 
+### What the benchmark configuration adds
+
+The benchmark runs the pipeline above with these fixes switched on (flags in `scripts/benchmark/v2/run.py`). The web app still uses the default pipeline.
+
+- **Mention-link expansion** ([mention_expansion.py](src/retrieval/mention_expansion.py)). Starting from the top passages, the graph follows entities that appear in only 2-15 chunks and are not named in the question, preferring other papers, and adds up to 10 linked passages. No LLM calls. This is how the graph reaches a hidden hop: 85% of the benchmark's hidden hops are connected through mention links, against 26% through extracted relation edges.
+- **Pool rerank.** One rerank over the full vector top 20, the graph lane and the expansion passages keeps the best 6. Before this, most of that evidence was discarded before the final selection.
+- **Reranker reads 2,000 characters with a multi-hop prompt.** These two settings are shared with Hybrid RAG.
+
 ## Corpus and knowledge graph
 
 | | |
@@ -56,122 +73,88 @@ Each response is tagged with one of six flow patterns: 1/6 direct hybrid, 2/6 hy
 
 The graph is sparse. Half of the semantic edges are `EVALUATED_ON` or `INTRODUCES`, and the lineage relations are rare (`EXTENDS` has 12 edges, `REPLACES_IN` has 3). This is why the vector lane runs on every query and feeds the graph lane.
 
-## Benchmark (preliminary)
+## Benchmark
 
-> This benchmark is small and was written by the same author as the system. Treat it as a first signal. A larger, independently built benchmark is planned (see [Future work](#future-work)).
+### Question sets
 
-### Setup
+All questions were drafted blind from chunk text by separate agents, checked by verifiers, and filtered out if a model could answer them without documents ([data/benchmark/v2](data/benchmark/v2)).
 
-Four systems answered the same 24 questions on the same live stack (Neo4j + pgvector + `gemini-3.5-flash-lite`), for 96 queries in total. The questions were drawn from the 106-question [question_bank.md](data/benchmark/legacy/question_bank.md), four in each of six types: single-hop, two-hop, three-hop cross-paper, implicit bridge, aggregation/caveat, and out-of-scope.
+| Set | Questions | Use |
+|---|---:|---|
+| `chain_test.json` | 50 | Hidden-hop chain questions, frozen, never used for tuning. **Headline set.** |
+| `chain_dev.json` | 36 | Hidden-hop chain questions used for tuning |
+| `test_set.json` | 195 | First blind test: 120 multi-hop, 35 single-fact, 40 should-decline |
+| `dev_set.json` | 71 | Multi-hop tuning set |
 
-| System | What it is |
-|---|---|
-| **Hybrid Vector RAG** | Dense + BM25 → RRF → Gemini reranker, top 6 |
-| **HippoRAG 2** | Entity + passage graph, personalized PageRank, LLM triple filter |
-| **ReAct graph agent** | An LLM loop (up to 5 steps) with vector, neighbor, path and aggregate tools |
-| **ArchGraph-RAG** | This project |
+A chain question describes a bridge entity without naming it. Paper 1 identifies the bridge, and paper 2 states the asked-for fact about it, sharing few words with the question ([GUIDELINES_CHAIN.md](data/benchmark/v2/GUIDELINES_CHAIN.md)).
 
-The three baselines are re-implementations in [competitor_baselines.py](src/evaluation/competitor_baselines.py), not the original authors' code. Hybrid RAG gets the same 6-passage budget as ArchGraph-RAG.
+### Systems and setup
 
-**Metrics** ([live_4way.py](scripts/benchmark/live_4way.py) and [live_eval.py](src/evaluation/live_eval.py)):
+- **Hybrid RAG:** dense + BM25, RRF, Gemini reranker, top 6. Same reranker settings as ArchGraph-RAG.
+- **HippoRAG 2:** entity + passage graph, personalized PageRank, LLM triple filter, top 6. Its results come from the earlier 3-repeat run, since none of its components changed.
+- **ArchGraph-RAG:** this project, benchmark configuration.
+- Baselines are re-implementations in [competitor_baselines.py](src/evaluation/competitor_baselines.py), not the original authors' code. Every system uses `gemini-3.5-flash-lite` with no model fallback, and the same answer prompt.
+- **Pass:** not declined, citations valid, and every required fact present in the answer, matched against lists of accepted phrases.
+- **Intervals:** paired bootstrap over questions, with each question's pass rate averaged over its 3 repeats.
 
-| Metric | Definition |
-|---|---|
-| Strict | Answerable question: not refused, citation gate valid, and every required concept group present in the answer. Each group is a list of accepted phrasings, matched lexically, with citation IDs stripped. Out-of-scope question: passes only if the system declines. |
-| Concept recall | Fraction of a question's concept groups present in the answer |
-| Evidence-paper recall@6 | Fraction of the question's required papers that appear anywhere in the retrieved context |
-| Context precision | Fraction of final passages that come from a required paper |
-| Faithfulness | LLM judge of claim support against the cited chunks. Treated as noisy (see Finding 4). |
-| Cost | Projected from measured tokens at the rates in `.env`, not from billed amounts. Latency excludes time spent sleeping in the free-tier rate limiter. |
+**About the grader.** A blind LLM judge (`gemini-3.1-flash-lite`, [answer_judge.py](src/evaluation/answer_judge.py)) was built to catch answers that contain the right words while hedging. On the 450 answers of the previous round it agreed with the phrase grader 98% of the time. During the final run the judge model returned 503 overload errors throughout, so the headline uses the phrase grader. On the previous round, the judge lowered ArchGraph-RAG's lead over Hybrid RAG from +5.3 to +4.0 points.
 
-Raw results: [live_35p_results.json](data/benchmark/legacy/live_35p_results.json). Questions and gold concept groups: [live_35p_eval_24.json](data/benchmark/legacy/live_35p_eval_24.json). Paired statistics: [bench_stats.json](docs/figures/bench_stats.json).
+### How the results moved
 
-### Results by question type
+| Stage | Benchmark | Hybrid RAG | HippoRAG 2 | ArchGraph-RAG |
+|---|---|---:|---:|---:|
+| 1. Engine built | Author-written, 24 questions (not blind) | 75.0% | 75.0% | 87.5% |
+| 2. First blind test, original code | 182 questions, multi-hop pass | **54.4%** | 52.6% | 43.9% |
+| 3. Optimised (F1-F4) | Chain-test, 3 repeats | 43.3% | 44.0% | **48.7%** |
+| 4. Third-party review fixes (F9-F12) | Chain-test, 3 repeats | 60.7% | 44.0% | **65.3%** |
 
-![Strict pass rate by question type](docs/figures/bench_strata.png)
+- **Stage 1** was written by the author and was not reproduced on blind questions.
+- **Stage 2:** ArchGraph-RAG lost the first blind test. 77% of its failures were gold passages that never reached the prompt.
+- **Stage 4:** Hybrid RAG also rose, by 17 points, because two fixes are shared reranker settings. ArchGraph-RAG rose 17 points and kept its lead.
+- **Chain-dev check of the stage-4 fixes** (ArchGraph-RAG only, 36 questions): gold passages in the prompt went from 56% to 78%. Judged pass went from 44% to 75%.
 
-![Per-question pass/fail for all four systems](docs/figures/bench_per_question.png)
+### Where answers fail (chain-test, 150 answers per system)
 
-All four systems are close to 100% on single-hop, two-hop and out-of-scope questions. On single-hop, ReAct's one miss (L03) is the only failure. Implicit bridges score 75% for every system, and every system fails L13. Aggregation is weak everywhere (25–50%).
-
-The systems differ most on **three-hop cross-paper** questions: ArchGraph-RAG 100%, Hybrid RAG 50%, ReAct 50%, HippoRAG 2 25%. The paired view shows which questions account for the overall gap:
-
-| vs ArchGraph-RAG | Only ArchGraph-RAG passed | Only the baseline passed | Exact McNemar p |
-|---|---|---|:---:|
-| Hybrid RAG | L10, L12 (three-hop), L18 (aggregation) | none | 0.25 |
-| HippoRAG 2 | L09, L10, L12 (three-hop) | none | 0.25 |
-| ReAct agent | L03 (single-hop), L11, L12 (three-hop), L18 (aggregation) | L17 (aggregation) | 0.375 |
-
-### Retrieval quality
-
-| System | Strict | Concept recall | Evidence-paper recall@6 | Context precision |
+| | Failed | Gold passage missing | All gold present, still wrong | Declined |
 |---|---:|---:|---:|---:|
-| Hybrid k=6 | 75.0 | 77.1 | 77.5 | 81.7 |
-| HippoRAG 2 | 75.0 | 79.6 | 79.2 | 82.5 |
-| ReAct | 75.0 | 79.6 | 86.2 | **86.3** |
-| **ArchGraph-RAG** | **87.5** | **87.5** | **95.8** | 82.2 |
+| Hybrid RAG | 59 | 52 | 1 | 6 |
+| ArchGraph-RAG | 52 | 42 | 1 | 9 |
 
-ArchGraph-RAG retrieved 95.8% of required papers, against 77–86% for the baselines. Its passages are not cleaner, though: ReAct has the highest context precision (86.3 vs 82.2). Higher evidence-paper recall goes with more complete multi-hop answers in this run.
+Retrieval is still the bottleneck. Almost every failure is a missing gold passage, usually the second hop.
 
-### Cost and latency
+## History of problems and fixes
 
-| System | LLM calls (avg) | Tokens (avg) | p50 active latency | Projected $/1K queries |
-|---|---:|---:|---:|---:|
-| Hybrid k=6 | 2.08 | 4,850 | 13.00 s | 6.85 |
-| HippoRAG 2 | 2.08 | **3,840** | **3.56 s** | **6.34** |
-| ReAct | 5.96 (max 11) | 8,607 | 12.28 s | 7.00 |
-| **ArchGraph-RAG** | 3.08 (max 4) | 7,020 | 7.40 s | 7.68 |
+Short version. Each fix, with its measurement, is in [fixes.md](fixes.md).
 
-![Accuracy vs projected cost with Wilson 95% intervals](docs/figures/bench_cost_accuracy.png)
+| Problem | Fix | Effect |
+|---|---|---|
+| Reranker saw only 8 candidates, 480 characters each | 30-40 candidates, first stage depth 20 | Hybrid gold recall 69% to 77% |
+| Graph chunks always outranked vector chunks (scores on different scales) | One rerank over both lanes | ArchGraph gold recall 56% to 79% (dev) |
+| Vector lane searched the router's rewrite and lost terms | Search the raw question | 66% to 76% |
+| Generator declined on partial evidence | Answer each part separately | All systems +13-16 points; an earlier ArchGraph lead turned out to be a decline artefact |
+| Metrics counted chunks the model never read, and silently mixed models after quota errors | Count readable passages only; no model fallback | ArchGraph all-gold 18 to 12 of 50 (honest number) |
+| Final reranker never saw most of the evidence already found | Pool rerank over vector top 20 + graph + expansion | ArchGraph gold recall 59% to 69% (dev) |
+| Graph traversal ignored mention links, which connect 85% of hidden hops | Mention-link expansion | Second-hop passage found on 19 vs 13 of 28 dev questions |
+| Reranker read only 700 characters; half the answer phrases start later | Read 2,000 characters | Shared by all systems |
+| Reranker judged passages against the whole question | Multi-hop reranker prompt | Shared by all systems |
+| Phrase grader passed hedged answers | Blind LLM judge | 98% agreement; now available as a second metric |
 
-ArchGraph-RAG's calls are capped at 4 per query. ReAct averages 5.96 and used 11 on one single-hop question. HippoRAG 2 is the cheapest and fastest system. ArchGraph-RAG costs the most per query, about 21% more than HippoRAG 2. The 95% intervals overlap for all four systems.
+**Tried, no gain:** a coverage-aware LLM passage selector, adding every chunk on the top graph paths, and an LLM bridge resolver with reserved slots. The bridge resolver named the bridge correctly, but its reserved slots displaced gold passages.
 
-### Refusals and citations
+## Failure notes
 
-All four systems passed every out-of-scope question. Only ArchGraph-RAG refuses before retrieval (pattern 6/6: 1 LLM call, about 1.5K tokens). The baselines run full retrieval first and then decline in the generated text. ArchGraph-RAG wrongly declined 10.0% of answerable questions, against 15.0% for each baseline. Citation validity was 100% for every system.
-
-The faithfulness judge ranked ArchGraph-RAG lowest (43.9 vs 50.6–54.9), but the judge is not reliable: it scored a correct, fully cited one-line answer (L01) at 0.0. That metric needs calibration against human labels before it can support a conclusion.
-
-## Failure analysis
-
-ArchGraph-RAG failed three questions:
-
-| Question | Also failed | Stage that failed | What happened |
-|---|---|---|---|
-| **L13** Which bottleneck connects PPO and GRPO, and which DeepSeek model was trained purely with GRPO? | All baselines | Generation | Named DeepSeek-R1-Zero correctly but stated that the context did not mention a bottleneck, missing the critic / value-model concept (concept recall 0.5) |
-| **L17** Which architectural components show up in more than one model family? | Hybrid, HippoRAG 2 | Graph (T5) | Routed to T5 aggregation (pattern 4/6), which skips bridging and PPR, and answered "not enough evidence". ReAct answered correctly by listing DeepSeekMoE and other shared components. With 74 `ADOPTS_COMPONENT` edges across 97 model families, the `min_sources ≥ 2` filter has little to aggregate. |
-| **L19** How many KV heads does Post-LN use in its GQA layers? (false premise) | All baselines | Generation | The correct answer rejects the premise, since Post-LN is a normalization placement. ArchGraph-RAG abstained instead. |
-
-![L17 aggregation flow](docs/figures/l17_flow.png)
-*L17 re-run: the T5 template short-circuits the graph lane. Bridging and PPR are dimmed.*
-
-**Run-to-run variance.** The router's template choice is not deterministic. Over three live captures of L10, it picked `T1_COMPONENT_LINEAGE` twice and `T3_BOTTLENECK_SOLVERS` once. The T3 run gave the most complete answer and is the one shown in the figures. The benchmark run used T1 and also passed. The T1 captures hedged more, opening with "the retrieved passages do not contain enough evidence to fully trace…". The benchmark was run once per system, so this variance is not reflected in the tables.
+- **The graph search mostly does not add unique evidence.** In the first blind audit, Cypher templates, bridging and PageRank found only 20 of 396 gold passages that vector search missed. The graph's gain on hidden hops comes from mention links, which earlier traversal ignored.
+- **Lost evidence, not missing evidence.** Vector search found 90% of gold passages in its top 20, but only 73% reached the prompt before the pool rerank.
+- **Run-to-run variance.** ArchGraph-RAG's outcome changes between repeats on 14% of questions (Hybrid RAG 10%). The router's template choice is not deterministic.
+- **Single-fact questions** do not benefit: in the first blind test, ArchGraph-RAG passed 24 of 29 against 26 for Hybrid RAG, using one more LLM call.
 
 ## Limitations
 
-- **Sample size.** Each question type has 4 questions, so one question moves a type's score by 25 points. The overall 95% Wilson intervals are 69–96% for ArchGraph-RAG and 55–88% for each baseline.
-- **Author bias.** The questions, gold concept groups and baseline implementations were all written by the author of the system under test.
-- **Single run.** Each system answered each question once. Router and generator nondeterminism are not measured.
-- **Lexical grading.** Strict pass and concept recall match accepted phrasings. A correct answer that uses unlisted wording fails, and a wrong answer that contains the listed phrases passes.
-- **Extraction quality not measured.** No sample of graph triples has been hand-checked, so the precision of the knowledge graph is unknown.
-- **No ablation.** The contribution of each component (bridging, PPR, gap loop, reranker) and of the hand-tuned parameters has not been measured.
-- **One domain, one model.** All results are on 35 LLM-architecture papers with `gemini-3.5-flash-lite` as router, reranker and generator.
-- **Unexercised paths.** Flow patterns 3/6 (vector-seeded T6) and 5/6 (vector-only) never occurred in the benchmark.
-
-An earlier offline setup (12 synthetic papers, mock embedder, rule-based router) is not comparable to these numbers. There, ArchGraph-RAG scored 81.7% vs 63.3% for tuned hybrid RAG on 60 questions that were later used for development. On a 16-question held-out set it scored 81.2% vs 75.0%. When hybrid RAG was given the same `top_k = 6` passage budget, it reached 83.3% on the 60-question set, so most of the multi-hop lead in that setup came from the passage budget. The live benchmark gives every system the same 6-passage budget.
-
-## Future work
-
-The next benchmark is planned to address the limitations above:
-
-- **Size and splits.** Grow to about 250 questions: a 50-question development set and a frozen 200-question test set. This is enough to detect a 10-point paired difference.
-- **Question construction.** Generate candidate questions from text chunks rather than graph paths, so they don't favor the graph. Have someone other than the author review them, and fix gold answers before any system runs.
-- **Difficulty tags.** Tag each question by attribute (hop count, papers required, named vs implicit bridge, answer type, temporal, distractor similarity) rather than one category.
-- **New categories.** Add in-domain unanswerable questions, false premises, conflicting evidence, set answers scored by F1, numeric post-processing, paraphrase and alias robustness, and corpus-wide synthesis.
-- **Separate scoring.** Score retrieval (chunk recall@k), generation and citations (ALCE-style precision and recall) separately, and score abstention with a hallucination penalty.
-- **Stronger baselines.** Add a long-context baseline (the whole corpus in one Gemini prompt) and the official HippoRAG 2, LightRAG and GraphRAG code next to the re-implementations.
-- **Statistics and ablation.** Run 3 repetitions per system with paired bootstrap intervals, and ablate bridging, PPR and the gap loop one at a time.
-- **Judge calibration.** Calibrate the faithfulness judge against about 50 human labels before reporting it.
+- **Sample size.** 50 test questions. The lead over Hybrid RAG is not statistically significant.
+- **HippoRAG 2** was not rerun with the final reranker settings. It does not use the shared reranker, so the settings would not change it, but its numbers come from an earlier run.
+- **Grading.** The headline uses accepted-phrase matching. The LLM judge was unavailable for the final run.
+- **Re-implemented baselines**, one domain (35 papers) and one model (`gemini-3.5-flash-lite`).
+- **The web app does not use the benchmark configuration by default.** The fixes are switched on by benchmark flags.
 
 ## Quickstart
 

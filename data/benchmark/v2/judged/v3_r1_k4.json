@@ -1,0 +1,24 @@
+{
+  "S1_HYBRID|chainE-010": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": true,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  },
+  "S1_HYBRID|chainE-018": {
+    "asserted": [
+      true,
+      false
+    ],
+    "hedged": false,
+    "contradicts": false,
+    "correct": false,
+    "model_correct": false,
+    "declined": false
+  }
+}
