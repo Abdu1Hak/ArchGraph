@@ -340,7 +340,7 @@ def test_clean_section_and_passage_and_no_revisit_frames(full_svc) -> None:
 
     client = TestClient(create_app(full_svc))
     page = client.get("/")
-    assert page.status_code == 200 and "?v=14" in page.text
+    assert page.status_code == 200 and "?v=15" in page.text
     core_js = client.get("/static/core.js").text
     assert "Showing in frames below" not in core_js and "revisit-btn" not in core_js
 

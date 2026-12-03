@@ -208,6 +208,12 @@ async function ask(evt) {
   toast("");
 
   const t0 = performance.now();
+  // Slow-response notice: free-tier Gemini calls can stall under high demand (503 retries) or after the daily quota.
+  const slowTimer = setTimeout(() => {
+    toast("The AI model is experiencing high demand, so this answer is taking longer than usual. Still working...");
+    const loading = ansBox && ansBox.querySelector(".answer-loading");
+    if (loading) loading.lastChild.textContent = "High demand on the AI model. Still traversing and verifying citations...";
+  }, 9000);
   try {
     const r = await fetch("/query", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const j = await r.json();
@@ -234,6 +240,7 @@ async function ask(evt) {
     }
     toast(`Request failed${e.status ? ` (HTTP ${e.status})` : ""}:\n${e.message}`, { error: true });
   } finally {
+    clearTimeout(slowTimer);
     if (btn) { btn.disabled = false; btn.classList.remove("busy"); }
   }
 }
