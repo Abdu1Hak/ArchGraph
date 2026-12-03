@@ -72,7 +72,7 @@ def main() -> int:
     ap.add_argument("--key-index", type=int, required=True)
     ap.add_argument("--of", type=int, default=5)
     ap.add_argument("--tag", default="r1")
-    ap.add_argument("--bucket", choices=["A", "B", "C"], help="Only questions of this bucket (repetition 2 uses A)")
+    ap.add_argument("--bucket", nargs="+", choices=["A", "B", "C"], help="Only questions of these buckets")
     ap.add_argument("--systems", nargs="*", default=list(DEFAULT_SYSTEMS))
     ap.add_argument("--set", default="test_set.json", help="question file under data/benchmark/v2 (test_set.json, dev_set.json, ...)")
     # Improved retrieval configuration (all off/default = the configuration that produced run r1)
@@ -100,7 +100,7 @@ def main() -> int:
     set_governor(None)
     questions = json.loads((TEST_SET.parent / args.set).read_text(encoding="utf-8"))["questions"]
     if args.bucket:
-        questions = [q for q in questions if q["bucket"] == args.bucket]
+        questions = [q for q in questions if q["bucket"] in args.bucket]
     mine = questions[args.key_index::args.of]
 
     svc = RagService.live()          # reloads .env (key 1) ...
