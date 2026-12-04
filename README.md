@@ -101,6 +101,7 @@ The project is organised here around core decisions, and its proposed fixes. The
 - On the larger 153-question evaluation, matched Hybrid RAG's 83.7% accuracy, outperforming HippoRAG 2 by 24.2 points, at 43% higher cost and 89% higher median latency than Hybrid RAG.
 - Two LLM reranker calls over up to ~35 passages at 2,000 characters each consume about 24k tokens and much of each ~20 s query; this overhead buys the hidden-hop gains, and reducing it is the largest open efficiency improvement.
 - The trade-off exposes the next optimization target: adaptive inference, selectively invoking expensive graph expansion and reranking when additional evidence is needed.
+- Additionally, sparse relation edges push 46% of traced template queries to T6, it would also be worth to denisfy typed relations and tighten cascade rules  
 
 ## Documentation
 
