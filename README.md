@@ -17,6 +17,8 @@ ArchGraph is a graph-guided retrieval-augmented generation system over a 35 LLM-
 - **Final selection.** Pooled candidates are reranked to select the best 6 passages.
 - **Generation.** The model answers each part of the question and cites a chunk for every claim, and a citation gate rejects any citation the model never saw.
 
+**Demo**: https://archgraph-woad.vercel.app/
+
 ## Benchmark results
 
 All questions were drafted blind from the paper text, verified, and filtered out if a model could answer them from memory. Every system runs on `gemini-3.5-flash-lite` with the same answer prompt, the same 6-passage budget and the same reranker settings. HippoRAG 2 and Hybrid RAG are re-implementations in [competitor_baselines.py](src/evaluation/competitor_baselines.py).
