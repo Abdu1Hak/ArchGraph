@@ -1,0 +1,47 @@
+/* Static demo only (copied into demo/site by demo/build_site.py; the live app never loads this file). */
+
+/* Banner: in the page flow, so it never covers content; short text on small screens. */
+.demo-banner { position: relative; z-index: 40; padding: 6px 14px; text-align: center; font: 12px/1.45 var(--sans, system-ui);
+  color: var(--muted, #9aa4b2); background: rgba(10, 12, 16, .9); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.demo-banner a { color: var(--text, #e6e9ee); white-space: nowrap; }
+.demo-banner .short { display: none; }
+@media (min-width: 901px) { .sidebar { top: 31px; } }
+
+/* No free-text queries: the demo only replays the recorded example questions. */
+.composer { display: none !important; }
+#app { padding-bottom: 48px; }
+.landing { margin-top: 5vh; padding-bottom: 32px; }
+.status { bottom: 24px; }
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .landing { max-width: 100%; }
+  .landing h1 { font-size: 36px; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  .demo-banner { font-size: 11px; padding: 5px 10px; }
+  .demo-banner .long { display: none; }
+  .demo-banner .short { display: inline; }
+  #app { padding: 52px 12px 32px; }
+  .landing { margin-top: 2vh; }
+  .landing h1 { font-size: 30px; }
+  .landing .subtitle { font-size: 14px; }
+  .answer-card, .q-bubble { max-width: 100%; }
+  .answer { font-size: 14.5px; overflow-wrap: anywhere; }
+  .math-block, .answer pre { overflow-x: auto; max-width: 100%; }
+  .meter { flex-wrap: wrap; gap: 8px; }
+  .tok-legend { flex-wrap: wrap; line-height: 1.7; }
+  .cite-refs { gap: 6px; }
+  .cite { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .status { left: 50% !important; width: calc(100vw - 24px); }
+}
+
+/* Touch devices: larger tap targets for citation numbers. */
+@media (hover: none) {
+  .cite-num { padding: 0 3px; font-size: 11px; }
+}
+
+/* Sidebar toggle sits below the banner. */
+.sb-open { top: 38px !important; }

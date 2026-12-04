@@ -238,6 +238,11 @@ async function ask(evt) {
       ansBox.innerHTML = "";
       ansBox.append(el("p", { class: "refused" }, `Request failed${e.status ? ` (HTTP ${e.status})` : ""}: ${e.message}`));
     }
+    if (window.ARCHGRAPH_DEMO && e.status === 404) {   // static demo: question was not recorded
+      if (ansBox) { ansBox.innerHTML = ""; ansBox.append(el("p", { class: "muted" }, e.message)); }
+      toast(e.message);
+      return;
+    }
     toast(`Request failed${e.status ? ` (HTTP ${e.status})` : ""}:\n${e.message}`, { error: true });
   } finally {
     clearTimeout(slowTimer);

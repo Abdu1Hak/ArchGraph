@@ -1,5 +1,7 @@
 """Centralized configuration and cost/threshold parameters for LLM Architecture KG-RAG."""
 
+import os
+import re
 from pathlib import Path
 from typing import Any, List, Tuple, Type
 
@@ -112,6 +114,18 @@ class Settings(BaseSettings):
         # effect on the next run even if an old key is still exported in the shell. Without a .env file
         # (containers), plain environment variables are used as usual.
         return init_settings, dotenv_settings, env_settings, file_secret_settings
+
+    def model_post_init(self, __context: Any) -> None:
+        # Opt-in key selection: GEMINI_KEY_INDEX=6 uses GEMINI_API_KEY_6 from .env (1 = GEMINI_API_KEY), so a server
+        # or demo recorder can run on a specific key without editing .env.
+        idx = os.getenv("GEMINI_KEY_INDEX", "").strip()
+        if idx.isdigit() and int(idx) >= 1:
+            name = "GEMINI_API_KEY" if int(idx) == 1 else f"GEMINI_API_KEY_{int(idx)}"
+            env_path = PROJECT_ROOT / ".env"
+            text = env_path.read_text(encoding="utf-8-sig") if env_path.exists() else ""
+            m = re.search(rf"^{name}\s*=\s*(.+?)\s*$", text, flags=re.M)
+            if m:
+                object.__setattr__(self, "gemini_api_key", m.group(1).strip().strip("\"'"))
 
     @property
     def fallback_models(self) -> List[str]:

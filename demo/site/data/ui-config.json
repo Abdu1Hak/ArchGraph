@@ -1,0 +1,1 @@
+{"modes": [{"id": "live", "label": "Recorded live runs"}], "default_mode": "live", "generation_models": ["gemini-3.5-flash-lite"], "default_generation_model": "gemini-3.5-flash-lite"}
