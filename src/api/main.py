@@ -69,8 +69,8 @@ class InvalidRequestError(ValueError):
 
 class QueryRequest(BaseModel):
     question: str = Field(min_length=3, max_length=2000)
-    graph_top_k: int = Field(default=3, ge=1, le=20)
-    vector_top_k: int = Field(default=3, ge=1, le=20)
+    graph_top_k: int = Field(default=8, ge=1, le=20)
+    vector_top_k: int = Field(default=6, ge=1, le=20)
     mode: Optional[Literal["offline", "gemini", "live"]] = None  # None: the app's default service
     generation_model: Optional[str] = Field(default=None, pattern=_MODEL_NAME_RE)  # Gemini modes only
     history: List[ConversationTurn] = Field(default_factory=list, max_length=6)
@@ -386,8 +386,10 @@ class RagService:
             import psycopg
 
             conn = psycopg.connect(settings.postgres_dsn, connect_timeout=5)
+            # Final reranker settings (fixes F9/F12): 40 candidates, 2,000 characters each, multi-hop prompt.
             vectors = PgVectorStore(connection=conn, embedder=GeminiEmbedder(),
-                                    default_reranker=create_reranker("api"))
+                                    default_reranker=create_reranker("api", max_candidates=40, max_passage_chars=2000,
+                                                                     prompt_version="v2"))
             vectors.init_schema()
             mixed = vectors.count_other_embedders() if vectors.count() else 0
             if mixed:
@@ -419,7 +421,22 @@ class RagService:
         # Live mode is 100% agent-routed: no silent fallback to the offline heuristic router.
         router = QueryRouter(resolver, graph, vectors, llm=GeminiRouterLLM(allow_heuristic_fallback=False),
                              telemetry_path=telemetry_path)
-        return cls(corpus, GraphVectorEngine(router), GroundedAnswerSynthesizer(GeminiGeneratorLLM(), vectors))
+        from src.retrieval.mention_expansion import MentionExpander
+
+        # Production retrieval configuration (fixes F2, F3, F10, F11): raw-question vector search with a 20-deep first
+        # stage, then ONE rerank over the vector top 20 + graph lane + mention-link expansion, keeping 6 passages.
+        engine = GraphVectorEngine(router, unified_rerank=True, vector_use_question=True, vector_candidate_k=20,
+                                   pool_rerank=True, pool_vector_k=20, mention_expander=MentionExpander(graph),
+                                   graph_pool_k=8, final_k=6)
+        svc = cls(corpus, engine, GroundedAnswerSynthesizer(GeminiGeneratorLLM(), vectors))
+        # Bounded calls: 35 s timeout and 2 retries per request, instead of the SDK's open-ended retry backoff, which
+        # stalled queries for minutes when Gemini returned 503 "high demand".
+        from src.evaluation.live_eval import make_timeout_client
+        client = make_timeout_client(timeout_s=35.0, max_retries=2)
+        for obj in (router.llm, svc.synthesizer.generator, vectors.embedder, vectors.default_reranker):
+            if obj is not None and hasattr(obj, "_client"):
+                obj._client = client
+        return svc
 
     def answer_with_usage(self, req: QueryRequest) -> tuple:
         """(result, grounded, latency_ms, QueryUsageTelemetry) for one question."""
@@ -519,11 +536,16 @@ class RagService:
         if g.context is not None:
             vec_ids = {c.chunk_id for c in result.vector_chunks}
             graph_ids = {c.chunk_id for c in result.supporting_chunks}
+            pool = ptrace.get("unified_rerank") or {}
             ptrace["context_merge"] = {
                 "vector_in": len(result.vector_chunks),
                 "graph_in": len(result.supporting_chunks),
                 "duplicates_merged": len(vec_ids & graph_ids),
                 "final_count": len(g.context.passages),
+                "mode": pool.get("mode", "merge"),
+                "pool_size": pool.get("pool"),
+                "expansion_candidates": list(pool.get("expansion_candidates") or []),
+                "expansion_kept": list(pool.get("expansion_kept") or []),
             }
         if g.refused:
             ptrace["flow_pattern"] = {
@@ -657,7 +679,10 @@ class RagService:
         edges = [{"source": e["source"], "relation_type": e["relation_type"], "target": e["target"],
                   "source_chunk_ids": list(e.get("source_chunk_ids") or []),
                   "evidence_quote": (e.get("evidence_quotes") or [None])[0]} for e in data["edges"]]
-        stats = {"papers": g.count_nodes("Paper"), "entities": g.count_nodes("Entity"), "chunks": g.count_nodes("Chunk"),
+        indexed = {c.split("::", 1)[0] for c in (n["entity_id"] for n in data["nodes"] if n["entity_type"] == "Chunk")} \
+            if include_chunks else set()
+        papers = len(indexed) if indexed else sum(1 for n in data["nodes"] if n["entity_type"] == "Paper" and n.get("paper_id"))
+        stats = {"papers": papers, "entities": g.count_nodes("Entity"), "chunks": g.count_nodes("Chunk"),
                  "relationships": g.count_relationships(), "returned_nodes": len(nodes), "returned_edges": len(edges)}
         return {"backend": self.backend, "include_chunks": include_chunks, "nodes": nodes, "edges": edges, "stats": stats}
 

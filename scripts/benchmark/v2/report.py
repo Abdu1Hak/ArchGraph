@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 from src.evaluation.stats import mcnemar_exact, wilson
 
 V2 = ROOT / "data" / "benchmark" / "v2"
-NAMES = {"S1_HYBRID": "Hybrid RAG (k=6)", "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph-RAG"}
+NAMES = {"S1_HYBRID": "Hybrid RAG (k=6)", "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph"}
 
 
 def load(tag: str, excluded: set[str], key: str = "strict") -> dict[str, dict[str, dict]]:

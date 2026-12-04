@@ -340,7 +340,7 @@ def test_clean_section_and_passage_and_no_revisit_frames(full_svc) -> None:
 
     client = TestClient(create_app(full_svc))
     page = client.get("/")
-    assert page.status_code == 200 and "?v=15" in page.text
+    assert page.status_code == 200 and "?v=17" in page.text
     core_js = client.get("/static/core.js").text
     assert "Showing in frames below" not in core_js and "revisit-btn" not in core_js
 
@@ -416,14 +416,15 @@ def test_funnel_trace_eliminates_redundant_vector_queries(full_svc, monkeypatch)
     monkeypatch.setattr(v, "search_lexical_bm25", count_bm25)
     monkeypatch.setattr(v, "search_hybrid_rrf", count_rrf)
 
-    resp = full_svc.query(QueryRequest(question=EXAMPLES[4]["question"]))
+    resp = full_svc.query(QueryRequest(question=EXAMPLES[4]["question"], vector_top_k=3))
     assert legacy_calls == {"dense": 0, "bm25": 0, "rrf": 0}
 
     q = resp.funnel_trace.query
+    k = 3
     monkeypatch.undo()
-    assert [c.chunk_id for c in resp.funnel_trace.dense_top_k] == [c.chunk_id for c in v.search_dense(q, top_k=3)]
-    assert [c.chunk_id for c in resp.funnel_trace.bm25_top_k] == [c.chunk_id for c in v.search_lexical_bm25(q, top_k=3)]
-    assert [c.chunk_id for c in resp.funnel_trace.rrf_top_k] == [c.chunk_id for c in v.search_hybrid_rrf(q, top_k=3)]
+    assert [c.chunk_id for c in resp.funnel_trace.dense_top_k] == [c.chunk_id for c in v.search_dense(q, top_k=k)]
+    assert [c.chunk_id for c in resp.funnel_trace.bm25_top_k] == [c.chunk_id for c in v.search_lexical_bm25(q, top_k=k)]
+    assert [c.chunk_id for c in resp.funnel_trace.rrf_top_k] == [c.chunk_id for c in v.search_hybrid_rrf(q, top_k=k)]
 
 
 def test_pgvector_hybrid_trace_matches_legacy_queries() -> None:

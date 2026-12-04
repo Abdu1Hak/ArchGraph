@@ -38,25 +38,6 @@ OUT_DIR = ROOT / "data" / "benchmark" / "v2" / "results"
 DEFAULT_SYSTEMS = ("S1_HYBRID", "S2_HIPPORAG2", "S4_ARCHGRAPH")
 
 
-class OracleAdapter:
-    """Gives the generator exactly the gold passages of the question (no retrieval)."""
-    key, label = "S0_ORACLE", "Oracle (gold passages only)"
-
-    def __init__(self, svc, gold_by_question: dict) -> None:
-        self.svc, self.gold = svc, gold_by_question
-
-    def run(self, question: str):
-        from dataclasses import replace
-        from src.evaluation.competitor_baselines import _static_decision
-        from src.retrieval.engine import RetrievalResult
-        from src.retrieval.routing_models import RouteType
-        ids = self.gold[question]
-        by_id = {c.chunk_id: c for c in self.svc.corpus.vectors.fetch_chunks_by_ids(ids)}
-        chunks = [replace(by_id[i], score=1.0, rank=r, mode="oracle") for r, i in enumerate(ids, 1) if i in by_id]
-        res = RetrievalResult(decision=_static_decision(question, RouteType.VECTOR_ONLY, "none"), vector_chunks=chunks)
-        return res, self.svc.synthesizer.synthesize(question, res)
-
-
 def to_legacy(q: dict) -> dict:
     """Map a v2 question onto the field names `_evaluate_one` expects."""
     return {
@@ -129,17 +110,11 @@ def main() -> int:
     if args.expand:
         from src.retrieval.mention_expansion import MentionExpander
         svc.engine.mention_expander = MentionExpander(svc.corpus.graph)
-    if args.answer_prompt == "v2":
-        from src.generation import synthesizer as _syn
-        _syn.GENERATION_SYSTEM_PROMPT = _syn.GENERATION_SYSTEM_PROMPT_V2   # read at call time by every system
+    from src.generation import synthesizer as _syn   # prompt is read at call time by every system
+    _syn.GENERATION_SYSTEM_PROMPT = _syn.GENERATION_SYSTEM_PROMPT_V2 if args.answer_prompt == "v2" else _syn.GENERATION_SYSTEM_PROMPT_V1
     adapters = {
         "S1_HYBRID": LiveHybridVectorBaseline(svc.corpus.vectors, svc.synthesizer.generator, reranker=reranker,
                                                  top_k=6, candidate_k=args.candidate_k or 15),
-        # equal-budget control: same extra search + rerank call as ArchGraph-RAG pool rerank, no graph
-        "S1B_HYBRID2P": LiveHybridVectorBaseline(svc.corpus.vectors, svc.synthesizer.generator, reranker=reranker,
-                                                    top_k=6, candidate_k=args.candidate_k or 15, second_pass=True),
-        # ceiling: the generator reads exactly the gold passages
-        "S0_ORACLE": OracleAdapter(svc, {q["question"]: q["gold_chunk_ids"] for q in questions}),
         "S2_HIPPORAG2": HippoRAG2Baseline(svc.corpus.graph, svc.corpus.vectors, svc.synthesizer.generator,
                                              top_k=6, client=client),
         "S4_ARCHGRAPH": ArchGraphLiveAdapter(svc, graph_top_k=args.graph_k, vector_top_k=args.vector_k),

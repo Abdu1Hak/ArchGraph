@@ -1,4 +1,4 @@
-# ArchGraph-RAG Question Bank (106 Edge-Case & Evaluation Questions)
+# ArchGraph Question Bank (106 Edge-Case & Evaluation Questions)
 
 Grounded in the **35-paper 2017–2026 Frontier LLM Systems & Architecture Engineering corpus** (`data/manifest/corpus_35_papers.yaml`) and designed to stress-test every pathway described in `README.md`:
 

@@ -46,8 +46,5 @@ data/benchmark/v2/drafts/
 data/benchmark/v2/verify*/
 data/benchmark/v2/noctx*/
 data/benchmark/v2/audit*/
-# Video project: only the final render is tracked
-video/*
-!video/out/
-video/out/*
-!video/out/archgraph_60s.mp4
+# Video project (the README embeds the render via a GitHub attachment link)
+video/

@@ -342,6 +342,10 @@ function normalizeTrace(j) {
     graph_in: cmRaw.graph_in ?? graphTop.length,
     duplicates_merged: cmRaw.duplicates_merged ?? Math.max(0, vecTop.length + graphTop.length - finalCtx.length),
     final_count: cmRaw.final_count ?? finalCtx.length,
+    mode: cmRaw.mode || "merge",
+    pool_size: cmRaw.pool_size ?? null,
+    expansion_candidates: cmRaw.expansion_candidates || [],
+    expansion_kept: cmRaw.expansion_kept || [],
   };
 
   const cgRaw = pt.citation_gate || {};
@@ -771,16 +775,32 @@ window.renderFlow = function (j) {
   const showTurn2 = isFull || eg.triggered;
   const nTurn2 = showTurn2 ? renderTurn2Card(eg, isFull) : null;
 
-  // Block 5: Context Merge
-  const nContext = fnode("f-context", 5, "Score-Deduplicated LLM Context",
-    oos ? "0 chunks" : `${cm.final_count} unique${cm.duplicates_merged ? ` (${cm.duplicates_merged} merged)` : ""}`,
+  // Block 3e: Mention-link expansion (rare shared entities -> passages in other papers)
+  const expCands = cm.expansion_candidates, expKept = new Set(cm.expansion_kept);
+  const expRan = !oos && expCands.length > 0;
+  const nExpand = fnode("f-expand", "3e", "Mention-Link Expansion",
+    expRan ? `${expCands.length} linked · ${expKept.size} kept` : (oos ? "bypassed" : "no rare shared entities"),
+    expRan
+      ? [
+          el("div", { class: "muted" }, "Follows entities mentioned in 2-15 chunks (not named in the question) from the top passages to other papers."),
+          chips(expCands.map((id) => ({ chunk_id: id, rank: "", score: NaN })),
+            (c) => ({ hideScore: true, badge: expKept.has(c.chunk_id) ? el("span", { class: "origin graph" }, "kept") : null })),
+        ]
+      : el("div", { class: "empty" }, oos ? "Bypassed on refusal" : "No candidate passages"),
+    null, { off: !expRan, active: expRan, lane: "graph" });
+
+  // Block 5: Pool rerank (one rerank over vector top 20 + graph lane + expansion)
+  const isPool = cm.mode === "pool_rerank";
+  const nContext = fnode("f-context", 5, isPool ? "Pool Rerank \u2192 Final LLM Context" : "Score-Deduplicated LLM Context",
+    oos ? "0 chunks" : (isPool ? `${cm.pool_size ?? "?"} candidates \u2192 ${cm.final_count}` : `${cm.final_count} unique${cm.duplicates_merged ? ` (${cm.duplicates_merged} merged)` : ""}`),
     oos
       ? el("div", { class: "empty" }, "Bypassed on refusal")
       : [
           el("div", { class: "merge-bar" },
-            el("span", { class: "param-pill" }, `Vector in: ${cm.vector_in}`),
-            el("span", { class: "param-pill" }, `Graph in: ${cm.graph_in}`),
-            el("span", { class: "param-pill" }, `Merged dupes: ${cm.duplicates_merged}`),
+            isPool ? el("span", { class: "param-pill" }, `Pool: vector top 20 + graph + expansion = ${cm.pool_size ?? "?"}`) : null,
+            el("span", { class: "param-pill" }, `Vector kept: ${cm.vector_in}`),
+            el("span", { class: "param-pill" }, `Graph kept: ${cm.graph_in}`),
+            isPool ? el("span", { class: "param-pill" }, `Expansion kept: ${expKept.size}`) : el("span", { class: "param-pill" }, `Merged dupes: ${cm.duplicates_merged}`),
             el("span", { class: "param-pill" }, `Final context: ${cm.final_count}`)),
           chips(finalCtx, origin),
         ],
@@ -843,7 +863,7 @@ window.renderFlow = function (j) {
       if (isFull || vs.triggered) gKids.push(nVecSeed);
       gKids.push(nCypher, nBridge, nPpr);
       if (isFull || fl.triggered) gKids.push(nFloor);
-      gKids.push(nGChunks);
+      gKids.push(nGChunks, nExpand);
       laneEls.push(el("div", { class: "lane graph-col" }, gKids));
     } else if (showFloorBesideVec) {
       laneEls.push(
@@ -960,7 +980,10 @@ window.renderFlow = function (j) {
     }
 
     if (showGraphLane) {
-      arrows.push({ from: "f-gchunks", to: "f-gap", on: graphActive && !oos, kind: "graph", x2Frac: 0.28 });
+      arrows.push(
+        { from: "f-gchunks", to: "f-expand", on: graphActive && !oos, kind: "graph" },
+        { from: "f-expand", to: "f-gap", on: !oos, kind: "graph", x2Frac: 0.28 },
+      );
     }
     if (showVecLane) {
       arrows.push({ from: "f-rerank", to: "f-gap", on: vecActive, kind: "vec", x2Frac: 0.74 });

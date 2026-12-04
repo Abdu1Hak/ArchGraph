@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/662953d0-06c5-436b-bfda-5378aafb8a8f
 
 
 
-ArchGraph-RAG is a graph-guided retrieval-augmented generation system over a 35 LLM-architecture papers (2017-2026) corpus. It answers multi-hop questions with every claim cited to a source paragraph.
+ArchGraph is a graph-guided retrieval-augmented generation system over a 35 LLM-architecture papers (2017-2026) corpus. It answers multi-hop questions with every claim cited to a source paragraph.
 
 **How it works.**
 - **Shared key.** A Neo4j knowledge graph (809 typed entities, 6,500+ connections) and a pgvector + BM25 index share one chunk key, so every graph hop traces back to a paragraph.
@@ -33,7 +33,7 @@ Brackets are paired-bootstrap 95% intervals.
 
 A hidden-hop question describes a bridge entity without naming it. One paper identifies the entity, and a second paper states the asked-for fact about it. Example: *"An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small... Name it, and how many specialised areas does its pipeline cover?"* (the bridge is DeepSeek-V3.2).
 
-| | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
+| | Hybrid RAG | HippoRAG 2 | **ArchGraph** |
 |---|---:|---:|---:|
 | Pass rate | 60.7% | 44.0% | **65.3%** |
 | Gold passages reaching the prompt | 68% | 58% | **75%** |
@@ -41,7 +41,7 @@ A hidden-hop question describes a bridge entity without naming it. One paper ide
 
 ### Table 2: general blind test 
 
-| Questions | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
+| Questions | Hybrid RAG | HippoRAG 2 | **ArchGraph** |
 |---|---:|---:|---:|
 | All | 83.7% | 59.5% | **83.7%** |
 | Multi-hop (114) | 85.1% | 53.5% | **85.1%** |
@@ -49,7 +49,7 @@ A hidden-hop question describes a bridge entity without naming it. One paper ide
 
 **In short:**
 - Its advantage on hidden hops comes from retrieval: it gets all the gold evidence into the prompt on **41%** more questions than Hybrid RAG.
-- ArchGraph-RAG matches Hybrid RAG on general questions and leads it on hidden-hop questions, the lead is statistically significant.
+- ArchGraph matches Hybrid RAG on general questions and leads it on hidden-hop questions, the lead is statistically significant.
 - It beats HippoRAG 2 by 21-24 points on both sets.
 - Evaluated on a custom, locally constructed benchmark (50 questions × 3 runs; 150+ questions × 1 run per system).
 
@@ -62,7 +62,7 @@ The project is organised here around core decisions, and its proposed fixes. The
 
 **Where the results came from:**
 
-| Stage | Benchmark | Hybrid RAG | HippoRAG 2 | ArchGraph-RAG |
+| Stage | Benchmark | Hybrid RAG | HippoRAG 2 | ArchGraph |
 |---|---|---:|---:|---:|
 | Engine built | 24 author-written questions | 75.0% | 75.0% | 87.5% |
 | First blind test | Multi-hop, 182 questions | **54.4%** | 52.6% | 43.9% |
@@ -93,12 +93,13 @@ The project is organised here around core decisions, and its proposed fixes. The
 **5. Grounded Generation: Isolating Retrieval vs. Reasoning Failures**
 - Redesigned generation to answer multi-part questions with partial evidence, improving answer scores by 13–16 points across systems.
 - Separated retrieval failures from generation failures through gold-evidence coverage analysis.
-- The final run on hidden-hop questions confirms the answer step is not the limit. Only 1 of ArchGraph-RAG's 52 failed answers had all the gold evidence.
+- The final run on hidden-hop questions confirms the answer step is not the limit. Only 1 of ArchGraph's 52 failed answers had all the gold evidence.
 
 **6. Inference Scaling: Trading Cost and Latency for Hidden-Hop Discovery**
-- Designed ArchGraph-RAG to spend additional inference on graph traversal, cross-paper expansion, and LLM reranking to uncover evidence missed by conventional retrieval.
+- Designed ArchGraph to spend additional inference on graph traversal, cross-paper expansion, and LLM reranking to uncover evidence missed by conventional retrieval.
 - On the repeated 50-question benchmark, improved all-gold evidence coverage from 38.6% to 54.6%, with a +4.7-point strict accuracy improvement over Hybrid RAG (95% CI: −4.7 to +14.7).
 - On the larger 153-question evaluation, matched Hybrid RAG's 83.7% accuracy, outperforming HippoRAG 2 by 24.2 points, at 43% higher cost and 89% higher median latency than Hybrid RAG.
+- Two LLM reranker calls over up to ~35 passages at 2,000 characters each consume about 24k tokens and much of each ~20 s query; this overhead buys the hidden-hop gains, and reducing it is the largest open efficiency improvement.
 - The trade-off exposes the next optimization target: adaptive inference, selectively invoking expensive graph expansion and reranking when additional evidence is needed.
 
 ## Documentation

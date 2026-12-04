@@ -203,6 +203,13 @@ body.is-corpus .corpus-view { display: block; animation: rise .28s ease both; }
 .cite:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: var(--text); }
 .hl.cite, .hl.chip { outline: 2px solid var(--hl); background: rgba(255, 216, 77, .16) !important; }
 .cite-pop { margin: 12px 0 6px; }
+.cite-num { font: 600 10px var(--mono); color: var(--muted); margin-left: 1px; padding: 0 1px; cursor: pointer; vertical-align: super; line-height: 0; }
+.cite-num + .cite-num { margin-left: 4px; }
+.cite-num:hover { color: var(--text); }
+.hl.cite-num { color: var(--hl); outline: none; background: none !important; }
+.cite-refs { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 18px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, .07); }
+.cite-ref { display: inline-flex; align-items: center; gap: 4px; }
+.cite-ref-n { font: 600 10px var(--mono); color: var(--muted); }
 .pdf-excerpt { background: #10141c; border: 1px solid var(--line2); border-left: 3px solid var(--blue2);
   border-radius: 11px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
 .pdf-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }

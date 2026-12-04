@@ -30,4 +30,4 @@ export_chunks -> (blind drafting) -> validate_drafts / chain_check -> (verificat
 run (3 systems, 5 API keys) -> results/ -> report / report_repeats        audit, diag_retrieval -> audit_report
 ```
 
-Every command is `python -m scripts.benchmark.v2.<name>`; `launch.ps1`, `repeats.ps1` and `monitor.ps1` start the five-key runs.
+Every command is `python -m scripts.benchmark.v2.<name>`; `launch.ps1` and `repeats.ps1` start the multi-key runs; `report_repeats` and `report_single` summarise them; `judge` grades saved answers.

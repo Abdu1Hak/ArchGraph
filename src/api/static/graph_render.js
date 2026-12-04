@@ -1,4 +1,4 @@
-// Left screen: "Search Subgraph" (this query's traversal) and "Full 50-Paper Graph" (GET /graph/full),
+// Left screen: "Search Subgraph" (this query's traversal) and "Full 35-Paper Graph" (GET /graph/full),
 // with the current search's seeds and winning path drawn on top. Inspector, filter, fit, chunk highlight.
 "use strict";
 

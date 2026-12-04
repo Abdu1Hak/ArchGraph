@@ -91,7 +91,7 @@ function archivePreviousTurn() {
     el("div", { class: "answer-card" },
       el("div", { class: "answer-head" },
         el("span", { class: "logo-dot" }),
-        el("span", {}, "ArchGraph-RAG"),
+        el("span", {}, "ArchGraph"),
         el("span", { class: "meta" }, `${MODE_LABELS[turn.response.mode] || turn.response.backend} · ${modelLabel(u.generator_model || "")}`)),
       el("div", { class: "answer" }, ansHtml),
       pop)

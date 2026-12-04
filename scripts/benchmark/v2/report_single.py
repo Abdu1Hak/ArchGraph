@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 V2 = ROOT / "data" / "benchmark" / "v2"
-NAMES = {"S1_HYBRID": "Hybrid RAG", "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph-RAG"}
+NAMES = {"S1_HYBRID": "Hybrid RAG", "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph"}
 
 
 def boot(d: list[float], n: int = 10000) -> tuple[float, float]:
@@ -58,7 +58,7 @@ def main() -> int:
                 continue
             d = [runs["S4_ARCHGRAPH"][q]["strict"] - runs[b][q]["strict"] for q in ids]
             lo, hi = boot(d)
-            print(f"  ArchGraph-RAG minus {NAMES[b]:11s} {100 * st.mean(d):+5.1f} points [{100 * lo:+.1f}, {100 * hi:+.1f}]"
+            print(f"  ArchGraph minus {NAMES[b]:11s} {100 * st.mean(d):+5.1f} points [{100 * lo:+.1f}, {100 * hi:+.1f}]"
                   f"   ArchGraph-only passes {sum(x > 0 for x in d)}, baseline-only {sum(x < 0 for x in d)}")
     return 0
 

@@ -753,6 +753,23 @@ function citePill(id, opts = {}) {
   }, `${paper} · ${sec}`);
 }
 
+// Numbered superscript for an answer citation; numbers follow first appearance (shared map per answer).
+function citeNum(id, opts) {
+  const nums = opts.citeNums;
+  if (!nums.has(id)) nums.set(id, nums.size + 1);
+  return el("sup", {
+    class: "cite-num", "data-chunk": id, title: id,
+    onclick: () => App.highlight(id, { source: opts.source || "answer", container: opts.container || null }),
+  }, String(nums.get(id)));
+}
+
+// One line of numbered chunk tags under the answer, in the same order as the superscripts.
+function citeRefs(opts) {
+  if (!opts.citeNums || !opts.citeNums.size) return null;
+  return el("div", { class: "cite-refs" },
+    [...opts.citeNums].map(([id, n]) => el("span", { class: "cite-ref" }, el("span", { class: "cite-ref-n" }, String(n)), citePill(id, opts))));
+}
+
 const INLINE_TOKEN_RE = new RegExp([
   `(\\[\\s*${CHUNK_ID_PAT_SRC}(?:\\s*[,;]\\s*(?:and\\s+)?${CHUNK_ID_PAT_SRC})*\\s*\\])`,
   "(\\${2}[\\s\\S]+?\\${2})",
@@ -784,6 +801,7 @@ function inline(text, opts = {}) {
       } else {
         const ids = tok.slice(1, -1).match(SINGLE_ID_IN_GROUP_RE) || [tok.slice(1, -1).trim()];
         ids.forEach((cid, idx) => {
+          if (opts.citeNums) { out.push(citeNum(cid, opts)); return; }
           if (idx > 0) out.push(" ");
           out.push(citePill(cid, opts));
         });
@@ -958,7 +976,17 @@ function showCitation(id, targetBox = null) {
 window.buildAnswerNodes = function (j, opts = {}) {
   const nodes = [];
   if (j.refused) nodes.push(el("p", { class: "refused" }, "Refused: out of scope or the subject is not in the indexed corpus."));
-  nodes.push(renderMarkdownLite(j.answer, opts));
+  const o = { ...opts, citeNums: new Map() };
+  const body = renderMarkdownLite(j.answer, o);
+  // "[a] [b]" -> adjacent superscripts "1,2": drop the whitespace between consecutive citation numbers.
+  body.querySelectorAll && body.querySelectorAll("sup.cite-num").forEach((s) => {
+    const prev = s.previousSibling;
+    if (prev && prev.nodeType === 3 && !prev.textContent.trim() && prev.previousSibling && prev.previousSibling.classList
+        && prev.previousSibling.classList.contains("cite-num")) prev.remove();
+  });
+  nodes.push(body);
+  const refs = citeRefs(o);
+  if (refs) nodes.push(refs);
   return nodes;
 };
 

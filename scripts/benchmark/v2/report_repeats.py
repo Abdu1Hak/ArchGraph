@@ -23,8 +23,7 @@ from src.evaluation.stats import paired_bootstrap
 
 ROOT = Path(__file__).resolve().parents[3]
 V2 = ROOT / "data" / "benchmark" / "v2"
-NAMES = {"S0_ORACLE": "Oracle (gold)", "S1_HYBRID": "Hybrid RAG", "S1B_HYBRID2P": "Hybrid 2-pass",
-         "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph-RAG"}
+NAMES = {"S1_HYBRID": "Hybrid RAG", "S2_HIPPORAG2": "HippoRAG 2", "S4_ARCHGRAPH": "ArchGraph"}
 
 
 def load(tag: str) -> dict[str, dict[str, dict]]:
@@ -87,10 +86,10 @@ def main() -> int:
         for m in metrics:
             print(f"\npaired bootstrap over questions, {m} pass (mean difference, 95% interval):")
             for s in systems:
-                if s in ("S4_ARCHGRAPH", "S0_ORACLE"):
+                if s == "S4_ARCHGRAPH":
                     continue
                 d, lo, hi = paired_bootstrap(per_q[(m, "S4_ARCHGRAPH")], per_q[(m, s)])
-                print(f"  ArchGraph-RAG minus {NAMES[s]:14s} {100 * d:+5.1f} points  [{100 * lo:+.1f}, {100 * hi:+.1f}]")
+                print(f"  ArchGraph minus {NAMES[s]:14s} {100 * d:+5.1f} points  [{100 * lo:+.1f}, {100 * hi:+.1f}]")
     if has_judged:
         agree = [float((x["strict"] >= 1) == (x["judged"] >= 1)) for r in runs for s in systems for x in (r[s][q] for q in qs)]
         lex_only = sum(1 for r in runs for s in systems for q in qs if r[s][q]["strict"] >= 1 and r[s][q]["judged"] < 1)

@@ -68,11 +68,6 @@ class GraphVectorEngine:
         final_k: int = 6,
         vector_candidate_k: Optional[int] = None,
         vector_use_question: bool = False,
-        coverage_selector: Optional[Any] = None,
-        path_pool: bool = False,
-        bridge_resolver: Optional[Any] = None,
-        bridge_slots: int = 2,
-        bridge_rerank: bool = False,
         pool_rerank: bool = False,
         pool_vector_k: int = 20,
         mention_expander: Optional[Any] = None,
@@ -98,21 +93,6 @@ class GraphVectorEngine:
         self.final_k = final_k
         self.vector_candidate_k = vector_candidate_k
         self.vector_use_question = vector_use_question  # search with the user question, not the router rewrite
-        # coverage_selector (src/retrieval/evidence_selector.py): when set, the final passages are chosen by one
-        # LLM call that must cover every part of the question, from the first-stage vector candidates plus the
-        # graph candidates, with the selected graph paths given as hints. Takes precedence over unified_rerank.
-        self.coverage_selector = coverage_selector
-        # path_pool: add EVERY chunk cited by the top-3 selected graph paths (up to 12, in hop order) to the final
-        # candidate pool, instead of only the 8 the lexical scorer picks, so the final selector/reranker decides.
-        self.path_pool = path_pool
-        # bridge_resolver (src/retrieval/bridge_resolver.py): after the first retrieval pass, one LLM call decides
-        # whether the passages cover every part of the question; if not it names the missing bridge entity as 1-2
-        # search queries, and the best hits of a second search take `bridge_slots` of the final passage slots.
-        self.bridge_resolver = bridge_resolver
-        self.bridge_slots = bridge_slots
-        # bridge_rerank: instead of giving the earliest second-search hits `bridge_slots` reserved slots, rerank
-        # current passages + second-search hits together against the question plus the named missing fact.
-        self.bridge_rerank = bridge_rerank
         self.router = router
         self.reranker = reranker or TokenInteractionReranker()
         self.catalog = catalog or CypherTemplateCatalog(reranker=self.reranker)
@@ -987,13 +967,10 @@ class GraphVectorEngine:
                 })
             eg_trace["latency_ms"] = round((time.perf_counter() - t_eg0) * 1000, 3)
 
-        if self.coverage_selector is not None:
-            unified_trace = self._coverage_select_merge(question, res, vec_query)
-        elif self.pool_rerank:
+        if self.pool_rerank:
             unified_trace = self._pool_rerank_merge(question, res, vec_query, d.metadata_filters or None)
         else:
             unified_trace = self._unified_rerank_merge(question, res) if self.unified_rerank else None
-        bridge_trace = self._bridge_resolve_merge(question, res) if self.bridge_resolver is not None else None
         vec_ids = {c.chunk_id for c in res.vector_chunks}
         graph_ids = {c.chunk_id for c in res.supporting_chunks}
         res.pipeline_trace = {
@@ -1018,131 +995,7 @@ class GraphVectorEngine:
         }
         if unified_trace is not None:
             res.pipeline_trace["unified_rerank"] = unified_trace
-        if bridge_trace is not None:
-            res.pipeline_trace["bridge_resolver"] = bridge_trace
         return res
-
-    def _bridge_resolve_merge(self, question: str, res: RetrievalResult) -> Dict[str, Any]:
-        """Second retrieval pass driven by the bridge resolver; see `bridge_resolver` in __init__."""
-        from collections import Counter
-
-        br = self.bridge_resolver
-        t0 = time.perf_counter()
-        in_g = {c.chunk_id for c in res.supporting_chunks}
-        pool: Dict[str, RetrievedChunk] = {}
-        for c in list(res.vector_chunks) + list(res.supporting_chunks):
-            pool.setdefault(c.chunk_id, c)
-        ranked = sorted(pool.values(), key=lambda c: -c.score)[: self.final_k]
-        counts: Counter = Counter()
-        for c in ranked:
-            for eid in c.entity_ids:
-                if not str(eid).startswith("paper::") and self.router.graph.has_entity(eid):
-                    counts[eid] += 1
-        hints = [self._entity_meta(e)["canonical_name"] for e, _ in counts.most_common(15)]
-        queries, trace = br.resolve(question, [c.context_prefixed_text for c in ranked], hints)
-        out: Dict[str, Any] = {"ran": bool(queries), "queries": queries, "complete": trace["complete"],
-                               "missing": trace["missing"], "fallback": trace["fallback"], "added": [], "entity_hints": len(hints)}
-        if not queries:
-            out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 3)
-            return out
-        keep = ranked[: max(1, self.final_k - self.bridge_slots)]
-        keep_ids = {c.chunk_id for c in keep}
-        reranker = getattr(self.router.vectors, "default_reranker", None)
-        if self.bridge_rerank and reranker is not None:
-            # No reserved slots: the second-pass hits compete with the current passages in one rerank whose query
-            # names the missing fact, so a hit enters only if it beats an existing passage on that fact.
-            cur_ids = {c.chunk_id for c in ranked}
-            cand = list(ranked)
-            for q in queries:
-                for c in self.router.vectors.search_hybrid_rrf(q, top_k=10):
-                    if c.chunk_id not in cur_ids:
-                        cur_ids.add(c.chunk_id)
-                        cand.append(replace(c, mode="bridge_pass2"))
-            rq = f"{question}\nStill needed: {trace['missing'] or '; '.join(queries)} (search: {'; '.join(queries)})"
-            scores = reranker.score(rq, [c.context_prefixed_text for c in cand])
-            top = sorted(zip(cand, scores), key=lambda t: -t[1])[: self.final_k]
-            new = [replace(c, score=float(s), rank=r) for r, (c, s) in enumerate(top, 1)]
-            res.supporting_chunks = [c for c in new if c.chunk_id in in_g]
-            res.vector_chunks = [c for c in new if c.chunk_id not in in_g]
-            out["added"] = [c.chunk_id for c in new if c.mode == "bridge_pass2"]
-            out["mode"] = "rerank"
-            out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 3)
-            return out
-        lists = [[c for c in self.router.vectors.search_hybrid_rrf(q, top_k=8) if c.chunk_id not in keep_ids] for q in queries]
-        extra: List[RetrievedChunk] = []
-        seen: set = set()
-        for rank in range(8):
-            for lst in lists:
-                if rank < len(lst) and lst[rank].chunk_id not in seen and len(extra) < self.bridge_slots:
-                    extra.append(replace(lst[rank], score=0.5, rank=len(keep) + len(extra) + 1, mode="bridge_pass2"))
-                    seen.add(lst[rank].chunk_id)
-        res.supporting_chunks = [c for c in keep if c.chunk_id in in_g]
-        res.vector_chunks = [c for c in keep if c.chunk_id not in in_g] + extra
-        out["added"] = [c.chunk_id for c in extra]
-        out["latency_ms"] = round((time.perf_counter() - t0) * 1000, 3)
-        return out
-
-    def _path_chunks(self, res: RetrievalResult, limit: int = 12) -> List[RetrievedChunk]:
-        """Chunks cited by the top-3 selected paths, in hop order, deduplicated (empty unless `path_pool`)."""
-        tr = res.template_result
-        if not self.path_pool or tr is None or not tr.paths:
-            return []
-        ids: List[str] = []
-        for path in tr.paths[:3]:
-            for h in path:
-                for cid in h.get("source_chunk_ids") or []:
-                    if cid not in ids:
-                        ids.append(cid)
-        ids = ids[:limit]
-        by_id = {c.chunk_id: c for c in self.router.vectors.fetch_chunks_by_ids(ids)}
-        return [by_id[i] for i in ids if i in by_id]
-
-    def _coverage_select_merge(self, question: str, res: RetrievalResult, vec_query: str) -> Optional[Dict[str, Any]]:
-        """Choose the final passages with one coverage-aware LLM call over vector + graph candidates.
-
-        Pool (prior order): the reranked vector chunks, the graph-lane chunks, then the remaining first-stage
-        hybrid candidates. The selected graph paths are given to the selector as hints about which parts the
-        question has. Selected chunks are returned to the lane they came from, scored by selection order so the
-        prompt lists the most important passage first.
-        """
-        sel = self.coverage_selector
-        t0 = time.perf_counter()
-        in_v = {c.chunk_id for c in res.vector_chunks}
-        in_g = {c.chunk_id for c in res.supporting_chunks}
-        pool: Dict[str, RetrievedChunk] = {}
-        for c in list(res.vector_chunks) + list(res.supporting_chunks):
-            pool.setdefault(c.chunk_id, c)
-        depth = int(self.vector_candidate_k or 20)
-        for c in self.router.vectors.search_hybrid_rrf(vec_query, top_k=depth):
-            if c.chunk_id not in pool:
-                pool[c.chunk_id] = c
-                in_v.add(c.chunk_id)
-        for c in self._path_chunks(res):
-            if c.chunk_id not in pool:
-                pool[c.chunk_id] = c
-            in_g.add(c.chunk_id)
-        ids = list(pool)[: sel.max_candidates]
-        hints: List[str] = []
-        tr = res.template_result
-        if tr is not None and tr.paths:
-            for path in tr.paths[:3]:
-                for h in path:
-                    txt = verbalize_hop(h)
-                    if txt and txt not in hints:
-                        hints.append(txt)
-        picked, trace = sel.select(question, [pool[i].context_prefixed_text for i in ids], k=self.final_k, hints=hints)
-        chosen = [ids[i] for i in picked]
-        n = max(len(chosen), 1)
-        res.vector_chunks = [replace(pool[i], score=round(1.0 - 0.05 * r / n, 4), rank=r + 1)
-                             for r, i in enumerate(chosen) if i in in_v]
-        res.supporting_chunks = [replace(pool[i], score=round(1.0 - 0.05 * r / n, 4), rank=r + 1)
-                                 for r, i in enumerate(chosen) if i in in_g]
-        kept = set(chosen)
-        return {
-            "mode": "coverage_selector", "latency_ms": round((time.perf_counter() - t0) * 1000, 3),
-            "pool": len(ids), "kept": len(kept), "graph_kept": len(kept & in_g), "vector_kept": len(kept & in_v),
-            "hints": len(hints), "needs": trace.get("needs", []), "fallback": trace.get("fallback", False),
-        }
 
     def _pool_rerank_merge(self, question: str, res: RetrievalResult, vec_query: str,
                            filters: Any = None) -> Optional[Dict[str, Any]]:
@@ -1166,10 +1019,6 @@ class GraphVectorEngine:
             if c.chunk_id not in pool:
                 pool[c.chunk_id] = c
                 in_v.add(c.chunk_id)
-        for c in self._path_chunks(res):
-            if c.chunk_id not in pool:
-                pool[c.chunk_id] = c
-            in_g.add(c.chunk_id)
         notes: Dict[str, str] = {}
         expanded: List[str] = []
         if self.mention_expander is not None:
@@ -1229,10 +1078,6 @@ class GraphVectorEngine:
         pool: Dict[str, RetrievedChunk] = {}
         for c in list(res.vector_chunks) + list(res.supporting_chunks):
             pool.setdefault(c.chunk_id, c)
-        for c in self._path_chunks(res):
-            if c.chunk_id not in pool:
-                pool[c.chunk_id] = c
-            in_g.add(c.chunk_id)
         ids = list(pool)
         cap = getattr(reranker, "max_candidates", None)
         if cap is not None and len(ids) > int(cap):

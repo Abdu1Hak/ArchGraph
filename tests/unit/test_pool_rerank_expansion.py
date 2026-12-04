@@ -1,4 +1,4 @@
-"""Mention-link expansion, pool rerank, bridge rerank, Hybrid second pass and reranker prompt v2 (no network)."""
+"""Mention-link expansion, pool rerank and reranker prompt v2 (no network)."""
 from __future__ import annotations
 
 import json
@@ -6,8 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.evaluation.competitor_baselines import LiveHybridVectorBaseline
-from src.generation.synthesizer import OfflineGroundedGeneratorLLM
 from src.ingestion.offline_demo import build_offline_corpus
 from src.retrieval.engine import GraphVectorEngine
 from src.retrieval.mention_expansion import ExpansionCandidate, MentionExpander
@@ -114,35 +112,6 @@ def test_pool_rerank_scores_full_vector_pool_plus_tagged_expansion_and_keeps_fin
     kept = {c.chunk_id for c in res.vector_chunks} | {c.chunk_id for c in res.supporting_chunks}
     assert len(kept) <= 6 and target in kept and target in trace["expansion_kept"]
     assert rrf20 <= exp.seen[1]                                    # expansion never re-adds pool chunks
-
-
-def test_bridge_rerank_has_no_reserved_slots_and_queries_the_missing_fact(corpus, monkeypatch):
-    rr = _RecordingReranker()
-    monkeypatch.setattr(corpus.vectors, "default_reranker", rr, raising=False)
-
-    class _BR:
-        def resolve(self, question, passages, hints):
-            return ["grouped query attention heads"], {"complete": False, "missing": "the GQA head count", "fallback": False}
-
-    eng = _engine(corpus, bridge_resolver=_BR(), bridge_rerank=True, final_k=6)
-    res = eng.retrieve(Q, graph_top_k=3, vector_top_k=6)
-    q, _ = rr.calls[-1]
-    assert "Still needed: the GQA head count" in q
-    assert res.pipeline_trace["bridge_resolver"]["mode"] == "rerank"
-    assert len({c.chunk_id for c in res.vector_chunks} | {c.chunk_id for c in res.supporting_chunks}) <= 6
-
-
-# ---------------------------------------------------------------- Hybrid second pass (equal-budget control)
-
-def test_hybrid_second_pass_reranks_twice_over_a_larger_pool(corpus):
-    rr = _RecordingReranker()
-    hyb = LiveHybridVectorBaseline(corpus.vectors, OfflineGroundedGeneratorLLM(), reranker=rr, top_k=6,
-                                   candidate_k=20, second_pass=True, second_pass_k=10)
-    hits = hyb.retrieve_hits(Q)
-    assert len(rr.calls) == 2 and len(rr.calls[1][1]) > 20 and all(q == Q for q, _ in rr.calls)
-    assert len(hits) == 6 and all(h.mode == "hybrid_2pass" for h in hits)
-    one = LiveHybridVectorBaseline(corpus.vectors, OfflineGroundedGeneratorLLM(), reranker=_RecordingReranker(), top_k=6)
-    assert len(one.retrieve_hits(Q)) == 6
 
 
 # ---------------------------------------------------------------- reranker prompt version
