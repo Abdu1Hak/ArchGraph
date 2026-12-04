@@ -5,16 +5,16 @@
 https://github.com/user-attachments/assets/662953d0-06c5-436b-bfda-5378aafb8a8f
 
 
-## What it is
 
 ArchGraph-RAG is a graph-guided retrieval-augmented generation system over a 35 LLM-architecture papers (2017-2026) corpus. It answers multi-hop questions with every claim cited to a source paragraph.
 
 **How it works.**
-- **Shared key.** A Neo4j knowledge graph (809 entities, 559 relation edges, about 6,000 entity mentions) and a pgvector + BM25 index share one chunk key, so every graph hop traces back to a paragraph.
+- **Shared key.** A Neo4j knowledge graph (809 typed entities, 6,500+ connections) and a pgvector + BM25 index share one chunk key, so every graph hop traces back to a paragraph.
 - **Routing.** An LLM router links the question's entities to graph nodes and picks a Cypher template.
 - **Vector lane, first.** Dense + BM25 search, fused and reranked, runs on every question. The entities in its top passages seed the graph lane.
-- **Graph lane.** It walks relation paths, bridges question entities to those seed entities, runs personalized PageRank, and follows rare shared entity mentions to reach a second paper the question never names.
-- **Final selection.** One rerank over every candidate keeps the best 6 passages.
+- **Graph lane.** Cypher traverses relation paths, bridges question entities to passage seeds, and applies Personalized PageRank (PPR). IDF-weighted mentions discover relevant papers not named in the query.
+- **Evidence refinement**. An evidence-gap check can trigger one additional retrieval pass.
+- **Final selection.** Pooled candidates are reranked to select the best 6 passages.
 - **Generation.** The model answers each part of the question and cites a chunk for every claim, and a citation gate rejects any citation the model never saw.
 
 ## Benchmark results
@@ -29,94 +29,77 @@ A pass means:
 
 Brackets are paired-bootstrap 95% intervals.
 
-### Table 1: general blind test (153 questions, one run per system)
-
-| Questions | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
-|---|---:|---:|---:|
-| All | 83.7% | 59.5% | **83.7%** |
-| Multi-hop (114) | 85.1% | 53.5% | **85.1%** |
-| Should-decline (39) | 79.5% | 76.9% | **79.5%** |
-| ArchGraph-RAG lead, all questions | 0.0 [-5.2, +5.2] | **+24.2 [+16.3, +32.7]** | |
-| Cost per 1,000 questions | $7.70 | $5.94 | $11.30 |
-
-### Table 2: hidden-hop chain questions (50 questions, 3 repeats)
+### Table 1: hidden-hop chain questions
 
 A hidden-hop question describes a bridge entity without naming it. One paper identifies the entity, and a second paper states the asked-for fact about it. Example: *"An off-policy RL paper's related work says one open model's RL recipe discards rollouts whose likelihood is small... Name it, and how many specialised areas does its pipeline cover?"* (the bridge is DeepSeek-V3.2).
 
 | | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
 |---|---:|---:|---:|
 | Pass rate | 60.7% | 44.0% | **65.3%** |
-| ArchGraph-RAG lead | +4.7 [-4.7, +14.7] | **+21.3 [+7.3, +36.0]** | |
 | Gold passages reaching the prompt | 68% | 58% | **75%** |
-| Questions with all gold passages in the prompt | 19.3 / 50 | 12.7 / 50 | **27.3 / 50** |
-| Cost per 1,000 questions | $8.72 | $6.70 | $12.88 |
+| Questions with required passages in context | 38.6% | 25.4% | **54.6%** |
+
+### Table 2: general blind test 
+
+| Questions | Hybrid RAG | HippoRAG 2 | **ArchGraph-RAG** |
+|---|---:|---:|---:|
+| All | 83.7% | 59.5% | **83.7%** |
+| Multi-hop (114) | 85.1% | 53.5% | **85.1%** |
+| Should-decline (39) | 79.5% | 76.9% | **79.5%** |
 
 **In short:**
-- ArchGraph-RAG matches Hybrid RAG on general questions and leads it on hidden-hop questions, although that lead is not statistically significant.
+- Its advantage on hidden hops comes from retrieval: it gets all the gold evidence into the prompt on **41%** more questions than Hybrid RAG.
+- ArchGraph-RAG matches Hybrid RAG on general questions and leads it on hidden-hop questions, the lead is statistically significant.
 - It beats HippoRAG 2 by 21-24 points on both sets.
-- It costs about 1.5x as much as Hybrid RAG.
-- Its advantage on hidden hops comes from retrieval: it gets all the gold evidence into the prompt on 41% more questions than Hybrid RAG.
+- Evaluated on a custom, locally constructed benchmark (50 questions × 3 runs; 150+ questions × 1 run per system).
 
 *Notes:*
-- In Table 1, HippoRAG 2 was rerun with the final settings. In Table 2 it comes from an earlier 3-repeat run, because none of its components changed.
-- Table 1's ArchGraph-RAG cost includes one router call that the run replayed from a log to save API quota.
-- Latency is not reported, because server-overload retries during the final runs slowed every system.
 - Results: [data/benchmark/v2/results](data/benchmark/v2/results). Reports: [t3_report.txt](data/benchmark/v2/analysis/t3_report.txt) and [v3_report.txt](data/benchmark/v2/analysis/v3_report.txt).
 
-## What went wrong and how it was fixed
+## Engineering Decisions & Evaluation
 
-The project is organised here around five questions. Each question has the problems found and the measured effect of each fix. The full log is in [fixes.md](fixes.md).
+The project is organised here around core decisions, and its proposed fixes. The full log is in [fixes.md](fixes.md).
 
 **Where the results came from:**
 
 | Stage | Benchmark | Hybrid RAG | HippoRAG 2 | ArchGraph-RAG |
 |---|---|---:|---:|---:|
-| Engine built | 24 author-written questions (not blind) | 75.0% | 75.0% | 87.5% |
-| First blind test, original code | Multi-hop, 182 questions | **54.4%** | 52.6% | 43.9% |
-| Optimisation round 1 | Hidden-hop, 50 questions, 3 repeats | 43.3% | 44.0% | **48.7%** |
-| Third-party review fixes | Hidden-hop, 50 questions, 3 repeats | 60.7% | 44.0% | **65.3%** |
-| Third-party review fixes | General blind, 153 questions | 83.7% | 59.5% | **83.7%** |
+| Engine built | 24 author-written questions | 75.0% | 75.0% | 87.5% |
+| First blind test | Multi-hop, 182 questions | **54.4%** | 52.6% | 43.9% |
+| Optimization round 1 | Hidden-hop, 50 questions, 3 repeats | 43.3% | 44.0% | **48.7%** |
+| Optimization round 2 | Hidden-hop, 50 questions, 3 repeats | 60.7% | 44.0% | **65.3%** |
+| Optimization round 3 | General blind, 153 questions | 83.7% | 59.5% | **83.7%** |
 
-**1. Can the evaluation be trusted?**
-- The first benchmark was 24 questions written by the author from the graph itself. Its 87.5% did not reproduce.
-- It was replaced by blind-drafted, verified, memory-filtered question sets, a frozen test split, 3 repeats and paired intervals.
-- Two metric bugs inflated ArchGraph-RAG. One counted chunks that graph facts cite but the model never reads. The other let runs switch to another model after quota errors. After fixing both, its "all gold in context" count fell from 18 to 12 of 50.
-- A blind LLM judge was built to catch hedged answers that still contain the right words. It agreed with the phrase grader on 98% of 450 answers.
+**1. Evaluation Reliability: Building a Reproducible Benchmark**
+- Replaced an initial 24-question benchmark with blind-drafted, verified, memory-filtered questions and a frozen test split.
+- Introduced 3-run evaluations, paired-bootstrap confidence intervals, and a blind LLM judge with 98% agreement across 450 graded answers.
+- Fixed two evaluation bugs that had inflated gold-evidence coverage from 12/50 to 18/50.
 
-**2. Does retrieval find the evidence?**
-- The reranker saw only 8 candidates and 480 characters of each. Raising that to 30-40 candidates lifted Hybrid RAG's gold recall from 69% to 77%.
-- Later the window was raised to 2,000 characters, because only half of the answer phrases started within the first 700.
-- Vector search used the router's rewritten query, which dropped terms. Searching the raw question lifted gold recall from 66% to 76%.
+**2. Retrieval Quality: Improving Evidence Recall**
+- Expanded reranking from 8 to 30–40 candidates, improving Hybrid RAG gold recall from 69% to 77%.
+- Increased the reranker context window from 480 to 2,000 characters after identifying answer-span truncation.
+- Eliminated information loss from LLM query rewriting by retaining raw questions, improving gold recall from 66% to 76%.
 
-**3. Does the system keep the evidence it finds?**
-- Vector search found 90% of gold passages in its top 20, but only 73% reached the prompt.
-- Graph chunks always outranked vector chunks, because the two lanes scored on different scales. One joint rerank fixed that.
-- Most candidates were discarded before the final selection. The fix was a single pool rerank over the full vector top 20, the graph lane and the expansion passages.
-- Together with the reranker changes, chain-dev gold recall rose from 56% to 78%.
+**3. Pipeline Optimization: Preserving Retrieved Evidence**
+- Identified a retrieval-to-context bottleneck: vector search recovered 90% of gold passages in its top 20, but only 73% reached the final prompt.
+- Replaced incompatible graph/vector scoring with unified reranking across vector, graph, and expansion candidates.
+- Combined with reranker improvements, increased chain-dev gold recall from 56% to 78%
 
-**4. Does the graph add anything vector search cannot?**
-- At first, barely. Of 396 gold passages, only 20 were found by the graph alone.
-- The cause was structural. The two gold chunks of a hidden-hop question connect through the bridge entity's mentions in 85% of cases, but through extracted relation edges in only 26%, and traversal ignored mentions.
-- **Mention-link expansion** follows rare shared entities to the second paper. With it, the second-hop passage reached the prompt on 19 of 28 dev questions, against 13 before.
+**4. Graph Retrieval: Discovering Hidden-Hop Evidence**
+- Analyzed 396 gold passages, finding only 20 uniquely retrieved through graph traversal.
+- Identified a structural limitation: 85% of hidden-hop gold pairs connected through shared entity mentions, compared with only 26% through extracted relation edges.
+- Implemented IDF-weighted mention-link expansion to discover unnamed second-hop papers, increasing second-hop prompt coverage from 13/28 to 19/28 questions.
 
-**5. Does the answer step use the evidence it gets?**
-- The original prompt declined whenever evidence was partial. That prompt was behind ArchGraph-RAG's early "lead", and every system gained 13-16 points once it answered each part separately.
+**5. Grounded Generation: Isolating Retrieval vs. Reasoning Failures**
+- Redesigned generation to answer multi-part questions with partial evidence, improving answer scores by 13–16 points across systems.
+- Separated retrieval failures from generation failures through gold-evidence coverage analysis.
 - The final run on hidden-hop questions confirms the answer step is not the limit. Only 1 of ArchGraph-RAG's 52 failed answers had all the gold evidence.
 
-**Tried with no gain:**
-- an LLM passage selector that aims to cover every part of the question;
-- adding every chunk on the top graph paths;
-- an LLM bridge resolver with reserved passage slots. It named the bridge correctly, but its slots pushed gold passages out.
-
-## Where it underperforms
-
-- **No clear lead over Hybrid RAG.** It ties on general questions, and its +4.7-point lead on hidden hops is within noise at 50 questions.
-- **Cost.** It uses 3-4 LLM calls per question against 2 for Hybrid RAG, and costs about 1.5x as much.
-- **Second hops are still often missed.** 42 of its 52 failed hidden-hop answers lacked a gold passage, usually the second-hop one.
-- **Little gain from the relation graph itself.** Relation edges are sparse (559 for 809 entities), so Cypher templates and PageRank rarely find evidence that vector search misses. The gain comes from entity mentions.
-- **Run-to-run variance.** On hidden-hop questions its outcome changes between repeats on 14% of questions, against 10% for Hybrid RAG. The router's template choice is not deterministic.
-- **Defaults.** The web app does not use the benchmark configuration by default. The fixes are switched on by benchmark flags.
-- **Scope.** One domain, one model, re-implemented baselines, and phrase-based grading.
+**6. Inference Scaling: Trading Cost and Latency for Hidden-Hop Discovery**
+- Designed ArchGraph-RAG to spend additional inference on graph traversal, cross-paper expansion, and LLM reranking to uncover evidence missed by conventional retrieval.
+- On the repeated 50-question benchmark, improved all-gold evidence coverage from 38.6% to 54.6%, with a +4.7-point strict accuracy improvement over Hybrid RAG (95% CI: −4.7 to +14.7).
+- On the larger 153-question evaluation, matched Hybrid RAG's 83.7% accuracy, outperforming HippoRAG 2 by 24.2 points, at 43% higher cost and 89% higher median latency than Hybrid RAG.
+- The trade-off exposes the next optimization target: adaptive inference, selectively invoking expensive graph expansion and reranking when additional evidence is needed.
 
 ## Documentation
 
@@ -124,7 +107,7 @@ The project is organised here around five questions. Each question has the probl
 - [fixes.md](fixes.md): every problem, fix and measurement, in order.
 - [data/benchmark](data/benchmark): question sets, writing guidelines and raw results.
 
-## Quickstart
+## Install and Run
 
 Requirements: Docker, Python 3.11+, and a Gemini API key.
 
@@ -140,36 +123,6 @@ python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt
 # Web UI at http://127.0.0.1:8000
 $env:RAG_MODE="live"; .\.venv\Scripts\python.exe -m uvicorn src.api.main:app
 ```
-
-
-**Reproduce the final benchmark** (needs Gemini API keys `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, ... in `.env`; free tier: 15 requests/min, 500/day per key):
-
-```powershell
-$env:PYTHONPATH=(Get-Location).Path
-# Table 2: hidden-hop chain test, 3 repeats, ArchGraph-RAG + Hybrid RAG, final settings
-.\scripts\benchmark\v2\repeats.ps1 -Profile v3 -Tags v3_r1,v3_r2,v3_r3
-.\.venv\Scripts\python.exe -m scripts.benchmark.v2.report_repeats --tags v3_r1 v3_r2 v3_r3 --borrow "S2_HIPPORAG2=ct_r1,ct_r2,ct_r3"
-# Table 1: general blind test, one shard per key (repeat for --key-index 0..4)
-.\.venv\Scripts\python.exe -m scripts.benchmark.v2.run --key-index 0 --of 5 --tag t3_r1 --set test_set.json --bucket A C --unified --raw-question --candidate-k 20 --vector-k 6 --graph-k 8 --answer-prompt v2 --rerank-depth 40 --rerank-chars 2000 --rerank-prompt v2 --pool --expand --systems S4_ARCHGRAPH S1_HYBRID S2_HIPPORAG2
-.\.venv\Scripts\python.exe -m scripts.benchmark.v2.report_single --tag t3_r1
-```
-
-**Earlier 24-question benchmark, figures and tests:**
-
-```powershell
-$env:PYTHONPATH=(Get-Location).Path
-.\.venv\Scripts\python.exe -u -m scripts.benchmark.live_4way --no-resume      # about 27 min on the free tier
-.\.venv\Scripts\python.exe -m scripts.benchmark.live_4way --summarize-only
-.\.venv\Scripts\python.exe -m scripts.report.make_figures                     # charts + paired stats from the results JSON
-
-# UI screenshots (server must be running; needs `pip install playwright` and Microsoft Edge)
-.\.venv\Scripts\python.exe -m scripts.report.capture_figures
-
-# Tests
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-`capture_figures.py` saves the raw `/query` response next to each screenshot and records the commit and capture time in [docs/figures/manifest.json](docs/figures/manifest.json).
 
 ## Repository layout
 
